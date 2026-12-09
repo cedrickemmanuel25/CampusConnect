@@ -1,0 +1,238 @@
+/* ACC-07 Web — éléments propres aux étapes (Figma 86:7461 : search, proof, review, invitation-valid). */
+.form {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.loading {
+  margin: 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-14);
+  line-height: 18px;
+}
+
+/* Résultats de recherche : choix de 480 × 58, rayon 12, écart 9 px. */
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.result {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 58px;
+  padding: 10px 14px;
+  border: var(--cc-border-hairline) solid var(--cc-color-border-subtle);
+  border-radius: var(--cc-radius-md);
+  background: var(--cc-color-surface-white);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--cc-duration-base) var(--cc-easing-out);
+}
+.result:hover {
+  border-color: var(--cc-color-brand-cobalt);
+}
+.resultName {
+  color: var(--cc-color-text-primary);
+  font-size: var(--cc-font-size-15);
+  font-weight: 700;
+  line-height: 19px;
+}
+.resultStatus {
+  margin-top: 2px;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-11);
+  font-weight: 500;
+  line-height: 14px;
+}
+.buttonSpace {
+  display: block;
+  height: 54px;
+}
+.searchReset {
+  margin-top: 19px;
+}
+
+/* Justificatif : zone de 480 × 166, contour #A8C4FF, rayon 18. */
+.fileInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 166px;
+  margin-top: 28px;
+  padding: 25px 16px 20px;
+  border: var(--cc-border-hairline) solid var(--cc-color-border-upload);
+  border-radius: var(--cc-radius-r18);
+  background: var(--cc-color-surface-white);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color var(--cc-duration-base) var(--cc-easing-out);
+}
+.dropzone:hover,
+.fileInput:focus-visible + .dropzone {
+  border-color: var(--cc-color-brand-cobalt);
+}
+.fileInput:focus-visible + .dropzone {
+  outline: 2px solid var(--cc-color-brand-cobalt);
+  outline-offset: 2px;
+}
+.dropzone[aria-busy='true'] {
+  cursor: progress;
+  opacity: 0.6;
+}
+.dropSymbol {
+  color: var(--cc-color-brand-cobalt);
+  font-size: var(--cc-font-size-30);
+  font-weight: 700;
+  line-height: 38px;
+}
+.dropTitle {
+  max-width: 100%;
+  margin-top: 15px;
+  overflow: hidden;
+  color: var(--cc-color-text-primary);
+  font-size: var(--cc-font-size-16);
+  font-weight: 700;
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dropText {
+  margin-top: 14px;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-12);
+  line-height: 15px;
+}
+.replace {
+  margin-top: 11px;
+}
+
+/* Récapitulatif : cartes de 480 × 77, rayon 12, écart 10 px. */
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: -5px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.summaryRow {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 77px;
+  padding: 11px 14px 12px;
+  border: var(--cc-border-hairline) solid var(--cc-color-border-subtle);
+  border-radius: var(--cc-radius-md);
+  background: var(--cc-color-surface-white);
+}
+.summaryLabel {
+  padding-right: 72px;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-12);
+  font-weight: 700;
+  line-height: 15px;
+}
+.summaryValue {
+  margin-top: 8px;
+  color: var(--cc-color-text-primary);
+  font-size: var(--cc-font-size-13);
+  font-weight: 500;
+  line-height: 16px;
+  overflow-wrap: anywhere;
+}
+.summaryEdit {
+  position: absolute;
+  top: 0;
+  right: 0;
+  min-width: 44px;
+  min-height: 34px;
+  padding: 10px 14px 10px 8px;
+  border: 0;
+  background: none;
+  color: var(--cc-color-brand-cobalt);
+  font: inherit;
+  font-size: var(--cc-font-size-11);
+  font-weight: 700;
+  line-height: 14px;
+  text-align: right;
+  cursor: pointer;
+}
+
+.info,
+.error {
+  margin: 19px 0 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-12);
+  font-weight: 500;
+  line-height: 15px;
+}
+.error {
+  color: var(--cc-color-status-danger);
+}
+.dropzone ~ .error {
+  margin-top: 17px;
+}
+
+/* Invitation nominative : carte de 480 × 180, rayon 18. */
+.invitation {
+  display: flex;
+  flex-direction: column;
+  min-height: 180px;
+  margin-top: 22px;
+  padding: 16px;
+  border: var(--cc-border-hairline) solid var(--cc-color-border-subtle);
+  border-radius: var(--cc-radius-r18);
+  background: var(--cc-color-surface-white);
+}
+.invitation p {
+  margin: 0;
+}
+.invitationMarker {
+  color: var(--cc-color-brand-cobalt);
+  font-size: var(--cc-font-size-11);
+  font-weight: 700;
+  line-height: 14px;
+  text-transform: uppercase;
+}
+.invitation .invitationName {
+  margin-top: 18px;
+  color: var(--cc-color-text-primary);
+  font-size: var(--cc-font-size-18);
+  font-weight: 700;
+  line-height: 23px;
+}
+.invitation .invitationPlace {
+  margin-top: 17px;
+  color: var(--cc-color-text-primary);
+  font-size: var(--cc-font-size-15);
+  font-weight: 500;
+  line-height: 19px;
+}
+.invitation .invitationDetail {
+  margin-top: 14px;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-14);
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.result:focus-visible,
+.summaryEdit:focus-visible {
+  outline: 2px solid var(--cc-color-brand-cobalt);
+  outline-offset: 2px;
+}

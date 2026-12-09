@@ -1,0 +1,13 @@
+<svg width="82" height="82" viewBox="0 0 82 82" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Pictogramme neutre" clip-path="url(#clip0_54659_13541)">
+<circle id="Halo" cx="41" cy="41" r="41" fill="#EAF1FF"/>
+<g id="Ic&#195;&#180;ne / phone">
+<path id="Icon" d="M41.0001 50.4974H41.0159M33.0834 25.1641H48.9167C50.6656 25.1641 52.0834 26.5818 52.0834 28.3307V53.6641C52.0834 55.413 50.6656 56.8307 48.9167 56.8307H33.0834C31.3345 56.8307 29.9167 55.413 29.9167 53.6641V28.3307C29.9167 26.5818 31.3345 25.1641 33.0834 25.1641Z" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1E1E1E"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_54659_13541">
+<rect width="82" height="82" fill="white"/>
+</clipPath>
+</defs>
+</svg>

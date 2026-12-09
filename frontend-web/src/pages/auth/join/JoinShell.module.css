@@ -1,0 +1,272 @@
+/* ACC-07 / ACC-08 Web — zone de contenu de 650 × 900 (Figma 86:7402, 99:8820). */
+.page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  height: 108px;
+  padding: 14px 64px 0;
+  border-bottom: var(--cc-border-hairline) solid var(--cc-color-border-subtle);
+  background: var(--cc-color-surface-white);
+}
+.logo {
+  display: inline-flex;
+  border-radius: var(--cc-radius-sm);
+}
+.logo img {
+  width: 188px;
+  height: auto;
+}
+.quit {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  margin-top: 15px;
+  padding: 0 0 0 var(--cc-space-4);
+  color: var(--cc-color-brand-cobalt);
+  font-size: var(--cc-font-size-13);
+  font-weight: 700;
+  line-height: 16px;
+  text-decoration: none;
+}
+
+.column {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: min(480px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 30px 0 42px;
+}
+.withMarker {
+  padding-top: 19px;
+}
+
+.progressText {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--cc-space-4);
+  margin: 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-11);
+  font-weight: 500;
+  line-height: 14px;
+}
+.progressStep {
+  color: var(--cc-color-brand-cobalt);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.bars {
+  display: flex;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.bar,
+.barDone {
+  flex: 1;
+  height: 5px;
+  border-radius: var(--cc-radius-pill);
+  background: var(--cc-color-border-subtle);
+}
+.barDone {
+  background: var(--cc-color-brand-cobalt);
+}
+
+.marker {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 0;
+  color: var(--cc-color-text-tertiary);
+  font-size: var(--cc-font-size-11);
+  font-weight: 700;
+  line-height: 14px;
+}
+.markerBar {
+  width: 23px;
+  height: 4px;
+  border-radius: var(--cc-radius-r2);
+  background: var(--cc-color-brand-solar);
+}
+
+.title,
+.titleFlow {
+  margin: 15px 0 0;
+  color: var(--cc-color-text-primary);
+  font-family: var(--cc-font-display);
+  font-size: var(--cc-font-size-31);
+  font-weight: 700;
+  line-height: 39px;
+}
+.titleFlow {
+  margin-top: 7px;
+  color: var(--cc-color-text-ink);
+  font-size: var(--cc-font-size-30);
+  line-height: 38px;
+}
+
+.intro {
+  margin: 33px 0 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-14);
+  line-height: 18px;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  margin-top: 30px;
+}
+.flow .body {
+  margin-top: 8px;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 32px;
+}
+/* Sans lien secondaire, le bouton garde sa place de la maquette (754 px). */
+.actions > :only-child {
+  margin-bottom: 50px;
+}
+.flow .actions {
+  gap: 12px;
+  margin-top: 38px;
+  padding-top: 0;
+}
+.flow .actions > :only-child {
+  margin-bottom: 0;
+}
+
+/* Champ « Access / ACC-07 / Champ Web ». */
+.field {
+  display: flex;
+  flex-direction: column;
+}
+.field + .field {
+  margin-top: 24px;
+}
+.label {
+  color: var(--cc-color-text-primary);
+  font-size: var(--cc-font-size-13);
+  font-weight: 700;
+  line-height: 16px;
+}
+.input {
+  width: 100%;
+  height: 52px;
+  margin-top: 6px;
+  padding: 0 14px;
+  border: var(--cc-border-hairline) solid var(--cc-color-border-subtle);
+  border-radius: var(--cc-radius-md);
+  background: var(--cc-color-surface-white);
+  color: var(--cc-color-text-primary);
+  font: inherit;
+  font-size: var(--cc-font-size-14);
+  font-weight: 500;
+  line-height: 18px;
+  transition: border-color var(--cc-duration-base) var(--cc-easing-out);
+}
+.input::placeholder {
+  color: var(--cc-color-text-secondary);
+  opacity: 1;
+}
+.input:focus {
+  border-color: var(--cc-color-brand-cobalt);
+  outline: 0;
+  box-shadow: 0 0 0 1px var(--cc-color-brand-cobalt);
+}
+.input[aria-invalid='true'] {
+  border-color: var(--cc-color-status-danger);
+}
+.input:read-only {
+  cursor: default;
+}
+.input:read-only:focus {
+  border-color: var(--cc-color-border-subtle);
+  box-shadow: 0 0 0 2px var(--cc-color-surface-blue-soft);
+}
+.input:disabled {
+  background: var(--cc-color-surface-porcelain);
+  color: var(--cc-color-text-secondary);
+}
+.message,
+.messageWarning {
+  margin: 6px 0 0;
+  color: var(--cc-color-status-danger);
+  font-size: var(--cc-font-size-12);
+  font-weight: 500;
+  line-height: 15px;
+}
+.messageWarning {
+  color: var(--cc-color-text-on-solar);
+}
+
+/* Blocs d'état (« Visuel / Confirmation » 96 px). */
+.status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.statusVisual {
+  max-width: 100%;
+  height: auto;
+  margin-top: 15px;
+}
+.statusHeading,
+.statusHeadingLarge {
+  margin: 20px 0 0;
+  color: var(--cc-color-text-primary);
+  font-size: var(--cc-font-size-18);
+  font-weight: 700;
+  line-height: 23px;
+}
+.statusHeadingLarge {
+  margin-top: 27px;
+  font-size: var(--cc-font-size-20);
+  line-height: 25px;
+}
+.statusText {
+  margin: 30px 0 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-14);
+  line-height: 18px;
+}
+.statusHeadingLarge + .statusText {
+  margin-top: 35px;
+}
+
+.logo:focus-visible,
+.quit:focus-visible {
+  outline: 2px solid var(--cc-color-brand-cobalt);
+  outline-offset: 2px;
+}
+
+@media (max-width: 479px) {
+  .header {
+    padding: 14px 20px 0;
+  }
+  .logo img {
+    width: 160px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .input {
+    transition: none;
+  }
+}

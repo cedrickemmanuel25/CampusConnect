@@ -1,0 +1,867 @@
+/*
+ * ACC-12 Mes tickets et nouvelle demande d'aide, Web 1440 × 900 (Figma 54624:13303) : mesures relevées
+ * sur all (54624:13317), sent-all-base (13611), replyError (13540), sendError (16621), success (16723)
+ * et les overlays 560 px (16691, 16707, 16775). Tokens --cc-* uniquement.
+ */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--cc-color-surface-white);
+  color: var(--cc-color-text-primary);
+}
+
+/* Bandeau : logo (43, 12), séparateur (224, 25), rubrique (248, 29), retour au centre d'aide */
+.topbar {
+  display: flex;
+  align-items: center;
+  height: 88px;
+  padding: 0 46px 0 43px;
+  border-bottom: var(--cc-border-hairline) solid var(--cc-color-border-subtle);
+}
+.logo {
+  display: block;
+  align-self: flex-start;
+  margin-top: 12px;
+  line-height: 0;
+}
+.topSep {
+  width: 1px;
+  height: 35px;
+  margin: 0 23px 0 26px;
+  background: var(--cc-color-border-subtle);
+}
+.section {
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-15);
+  font-weight: 700;
+  line-height: 18.9px;
+}
+.helpLink {
+  display: grid;
+  place-items: center;
+  width: 314px;
+  height: 44px;
+  margin-left: auto;
+  border-radius: var(--cc-radius-sm);
+  color: var(--cc-color-brand-cobalt);
+  font-size: var(--cc-font-size-13);
+  font-weight: 700;
+  line-height: 16.4px;
+  text-decoration: none;
+}
+/* ACC-11 : lien 294 × 44 (x 1100) */
+.helpLinkNarrow {
+  width: 294px;
+}
+.helpLink:hover,
+.back:hover span,
+.link:hover {
+  text-decoration: underline;
+}
+
+.main {
+  flex: 1;
+  width: min(1272px, 100% - 48px);
+  margin: 0 auto;
+  /* La dernière action la plus basse (formulaire, y 834) reste au-dessus du filet du pied (y 850) */
+  padding-bottom: 16px;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0 50px;
+  padding: 16px 0 18px;
+  border-top: var(--cc-border-hairline) solid var(--cc-color-border-subtle);
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-12);
+  font-weight: 500;
+  line-height: 15.1px;
+}
+
+.helpLink:focus-visible,
+.logo:focus-visible,
+.back:focus-visible,
+.tab:focus-visible,
+.row:focus-visible,
+.primary:focus-visible,
+.secondary:focus-visible,
+.danger:focus-visible,
+.plain:focus-visible,
+.field:focus-visible,
+.select:focus-visible,
+.attach:focus-visible,
+.link:focus-visible,
+.choice:focus-visible {
+  outline: 2px solid var(--cc-color-brand-cobalt);
+  outline-offset: 2px;
+}
+
+/* En-tête de liste : titre Sora 34 (y 153), signature (207), chapô (226), « + Nouveau ticket » */
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 65px;
+}
+.title {
+  margin: 0;
+  font-family: var(--cc-font-display);
+  font-size: var(--cc-font-size-34);
+  font-weight: 700;
+  line-height: 42.8px;
+}
+.mark {
+  display: block;
+  width: 30px;
+  height: 3px;
+  margin-top: 11px;
+  border-radius: var(--cc-radius-r2);
+  background: var(--cc-color-brand-solar);
+}
+.lead {
+  margin: 16px 0 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-13);
+  font-weight: 500;
+  line-height: 16.4px;
+}
+.newButton {
+  width: 232px;
+  margin-top: 8px;
+}
+
+/* Boutons (rayon 8) */
+.primary,
+.secondary,
+.danger,
+.plain {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-height: 48px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: var(--cc-radius-sm);
+  font: inherit;
+  font-size: var(--cc-font-size-13);
+  font-weight: 700;
+  line-height: 16.4px;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.primary {
+  background: var(--cc-color-brand-cobalt);
+  color: var(--cc-color-surface-white);
+}
+.secondary {
+  border: var(--cc-border-hairline) solid var(--cc-color-border-subtle);
+  background: var(--cc-color-surface-white);
+  color: var(--cc-color-brand-cobalt);
+}
+.danger {
+  background: var(--cc-color-surface-danger-soft);
+  color: var(--cc-color-status-danger);
+}
+.plain {
+  background: transparent;
+  color: var(--cc-color-brand-cobalt);
+}
+.primary:disabled,
+.danger:disabled,
+.secondary:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+/* Filtres (y 288) : 104 / 115 / 120 / 120, écart 10 */
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin-top: 46px;
+  padding-bottom: 14px;
+  border-bottom: var(--cc-border-hairline) solid var(--cc-color-border-subtle);
+}
+.tab {
+  position: relative;
+  height: 43px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--cc-radius-r7);
+  background: transparent;
+  color: var(--cc-color-text-secondary);
+  font: inherit;
+  font-size: var(--cc-font-size-13);
+  font-weight: 700;
+  line-height: 16.4px;
+  cursor: pointer;
+}
+.tab[aria-selected='true'] {
+  background: var(--cc-color-surface-blue-soft);
+  color: var(--cc-color-brand-cobalt);
+}
+.tab[aria-selected='true']::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  border-radius: var(--cc-radius-r2);
+  background: var(--cc-color-brand-solar);
+  content: '';
+}
+
+/* Tableau : en-têtes (y 366), lignes de 88 px (y 395) */
+.columns,
+.row {
+  display: grid;
+  /* Tuile à x 99, objet à 158, dernière activité à 874, statut à 1214, flèche à 1336 */
+  grid-template-columns: 59px minmax(0, 1fr) 340px 122px 18px;
+  align-items: center;
+  padding: 0 2px 0 15px;
+}
+.columns {
+  margin-top: 20px;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-12);
+  font-weight: 700;
+  line-height: 15.1px;
+}
+.columns span:first-child {
+  grid-column: 2;
+}
+.rows {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.row {
+  box-sizing: border-box;
+  min-height: 88px;
+  border-bottom: var(--cc-border-hairline) solid var(--cc-color-border-subtle);
+  color: inherit;
+  text-decoration: none;
+}
+.row:hover {
+  background: var(--cc-color-surface-porcelain);
+}
+.rowMain {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 12px 0;
+}
+.ref {
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-11);
+  font-weight: 700;
+  line-height: 13.9px;
+}
+.subject {
+  overflow: hidden;
+  margin-top: 5px;
+  font-size: var(--cc-font-size-16);
+  font-weight: 700;
+  line-height: 20.2px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.meta {
+  margin-top: 6px;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-11-5);
+  font-weight: 500;
+  line-height: 14.5px;
+}
+.row .meta {
+  margin-top: 6px;
+}
+.rowDate {
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-11-5);
+  font-weight: 500;
+  line-height: 14.5px;
+}
+
+.badge {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 106px;
+  height: 27px;
+  border-radius: var(--cc-radius-r6);
+  font-size: var(--cc-font-size-11);
+  font-weight: 700;
+  line-height: 13.9px;
+}
+.badgeWide {
+  width: 108px;
+}
+.badge_open {
+  background: var(--cc-color-surface-solar-soft);
+  color: var(--cc-color-status-warning-text);
+}
+.badge_progress {
+  background: var(--cc-color-surface-progress-soft);
+  color: var(--cc-color-status-progress-text);
+}
+.badge_closed {
+  background: var(--cc-color-surface-success-soft);
+  color: var(--cc-color-status-success);
+}
+
+.listArea {
+  /* « Seules vos demandes sont affichées. » à y 806 sous trois lignes */
+  min-height: 413px;
+}
+.note {
+  margin: 20px 0 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-12);
+  font-weight: 500;
+  line-height: 15.1px;
+}
+.more {
+  width: 320px;
+  margin-top: 20px;
+}
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+  padding: 72px 0 24px;
+  text-align: center;
+}
+.empty h2 {
+  margin: 0;
+  font-family: var(--cc-font-display);
+  font-size: var(--cc-font-size-23);
+  font-weight: 700;
+  line-height: 29px;
+}
+.empty p {
+  margin: 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-13);
+  font-weight: 500;
+  line-height: 16.4px;
+}
+.empty .secondary {
+  width: 320px;
+  margin-top: 24px;
+}
+.status {
+  padding: 48px 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-13);
+}
+
+/* Détail : « ← Mes tickets » (y 105), référence (158), objet Sora 32 (184), statut (232), contexte (276) */
+.back {
+  display: inline-flex;
+  gap: 12px;
+  align-items: center;
+  height: 44px;
+  margin-top: 17px;
+  padding-right: 8px;
+  border-radius: var(--cc-radius-r6);
+  color: var(--cc-color-brand-cobalt);
+  font-size: var(--cc-font-size-13);
+  font-weight: 700;
+  line-height: 16.4px;
+  text-decoration: none;
+}
+.detailRef {
+  margin: 9px 0 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-12);
+  font-weight: 700;
+  line-height: 15.1px;
+}
+.detailTitle {
+  margin: 11px 0 0;
+  font-family: var(--cc-font-display);
+  font-size: var(--cc-font-size-32);
+  font-weight: 700;
+  line-height: 40.3px;
+}
+.detailHead .badge {
+  margin-top: 8px;
+}
+.detailMeta {
+  margin: 17px 0 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-12);
+  font-weight: 500;
+  line-height: 15.1px;
+}
+.detail {
+  display: grid;
+  grid-template-columns: minmax(0, 790px) 428px;
+  justify-content: space-between;
+  gap: 54px;
+  margin-top: 24px;
+}
+.thread {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.message {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  column-gap: 11px;
+  box-sizing: border-box;
+  min-height: 93px;
+  padding: 9px 16px 16px 12px;
+  border: var(--cc-border-hairline) solid var(--cc-color-border-subtle);
+  border-radius: var(--cc-radius-r10);
+}
+.messageAgent {
+  border-color: var(--cc-color-surface-blue-soft);
+  background: var(--cc-color-surface-blue-soft);
+}
+.message img {
+  margin-top: 3px;
+}
+.author {
+  display: block;
+  font-size: var(--cc-font-size-12);
+  font-weight: 700;
+  line-height: 15.1px;
+}
+.when {
+  display: block;
+  margin-top: 4px;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-10-5);
+  font-weight: 500;
+  line-height: 13.2px;
+}
+.body {
+  margin: 6px 0 0;
+  font-size: var(--cc-font-size-12-5);
+  font-weight: 500;
+  line-height: 15.8px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Maquette : boutons ancrés à 728 (colonne 315 → 828), réponse juste au-dessus
+   de l'emplacement réservé au message d'erreur (674 → 722). */
+.detailMain {
+  display: flex;
+  flex-direction: column;
+  min-height: 513px;
+}
+.detailMain .thread {
+  margin-bottom: 17px;
+}
+.reply {
+  margin-top: auto;
+}
+.textarea,
+.field,
+.select {
+  box-sizing: border-box;
+  width: 100%;
+  border: var(--cc-border-hairline) solid var(--cc-color-border-subtle);
+  border-radius: var(--cc-radius-r9);
+  background: var(--cc-color-surface-white);
+  color: var(--cc-color-text-primary);
+  font: inherit;
+  font-size: var(--cc-font-size-13);
+  font-weight: 500;
+  line-height: 16.4px;
+}
+.textarea {
+  display: block;
+  min-height: 95px;
+  padding: 12px;
+  resize: vertical;
+}
+.textarea::placeholder,
+.field::placeholder {
+  color: var(--cc-color-text-secondary);
+}
+.textarea[aria-invalid='true'],
+.field[aria-invalid='true'],
+.select[aria-invalid='true'] {
+  border-color: var(--cc-color-status-danger);
+}
+.error {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  box-sizing: border-box;
+  min-height: 48px;
+  margin: 10px 0 0;
+  /* Maquette : texte à +10, pictogramme à +13 */
+  padding: 10px 14px 10px 11px;
+  border-radius: var(--cc-radius-sm);
+  background: var(--cc-color-surface-danger-soft);
+  color: var(--cc-color-status-danger);
+  font-size: var(--cc-font-size-12);
+  font-weight: 700;
+  line-height: 15.1px;
+}
+.detailActions {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  margin-top: 6px;
+}
+.detailActions > * {
+  width: 245px;
+  min-height: 46px;
+}
+/* Ticket clôturé (54624:13744) : note 633 → 703, bouton 765 → 813 */
+.closedNote {
+  margin-top: auto;
+  padding: 12px 14px 20px;
+  border-radius: var(--cc-radius-r10);
+  background: var(--cc-color-surface-porcelain);
+}
+.closedNote strong {
+  display: block;
+  font-size: var(--cc-font-size-13);
+  line-height: 16.4px;
+}
+.closedNote span {
+  display: block;
+  margin-top: 7px;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-11-5);
+  font-weight: 500;
+  line-height: 14.5px;
+}
+.closedNote + .detailActions {
+  margin-top: 62px;
+  margin-bottom: 15px;
+}
+
+.info {
+  align-self: start;
+  padding: 18px 20px 20px;
+  border: var(--cc-border-hairline) solid var(--cc-color-border-subtle);
+  border-radius: var(--cc-radius-md);
+}
+.info h2 {
+  margin: 0 0 20px;
+  font-family: var(--cc-font-display);
+  font-size: var(--cc-font-size-19);
+  font-weight: 700;
+  line-height: 23.9px;
+}
+.info dl {
+  margin: 0;
+}
+.info dl > div + div {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: var(--cc-border-hairline) solid var(--cc-color-border-subtle);
+}
+.info dt {
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-12);
+  font-weight: 500;
+  line-height: 15.1px;
+}
+.info dd {
+  margin: 6px 0 0;
+  font-size: var(--cc-font-size-14);
+  font-weight: 700;
+  line-height: 17.6px;
+}
+
+/* Nouvelle demande : titre (y 153) sous « ← Mes tickets », formulaire 760 px, conseils 456 px (x 900) */
+.formHead {
+  padding-top: 4px;
+}
+.form {
+  display: grid;
+  grid-template-columns: minmax(0, 760px) 456px;
+  justify-content: space-between;
+  gap: 56px;
+  margin-top: 22px;
+}
+.context {
+  margin: 0 0 23px;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-12);
+  font-weight: 700;
+  line-height: 15.1px;
+  white-space: pre;
+}
+.label {
+  display: block;
+  margin-bottom: 9px;
+  font-size: var(--cc-font-size-12);
+  font-weight: 700;
+  line-height: 15.1px;
+}
+.group + .group {
+  margin-top: 16px;
+}
+.field,
+.select {
+  height: 42px;
+  padding: 0 12px;
+}
+.select {
+  text-align: left;
+  cursor: pointer;
+}
+.select:not([data-value]) {
+  color: var(--cc-color-text-secondary);
+}
+.form .textarea {
+  min-height: 106px;
+}
+.attachGroup {
+  /* 22 px sur la maquette, moins l'arrondi cumulé des hauteurs de ligne (15,1 px) */
+  margin-top: 21px;
+}
+.attach {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: 46px;
+  padding: 0 13px;
+  border: var(--cc-border-hairline) solid var(--cc-color-border-subtle);
+  border-radius: var(--cc-radius-r9);
+  background: var(--cc-color-surface-white);
+  color: var(--cc-color-brand-cobalt);
+  font: inherit;
+  font-size: var(--cc-font-size-12);
+  font-weight: 700;
+  line-height: 15.1px;
+  cursor: pointer;
+}
+.attach .link {
+  margin-left: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.fileInput,
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.error img {
+  flex: none;
+  margin-top: 3px;
+}
+.errorSlot {
+  display: flow-root;
+  /* Emplacement du message (y 699, 48 px) réservé : boutons fixes à y 786 */
+  min-height: 59px;
+}
+.errorSlot .error {
+  margin: 11px 0 0;
+}
+.privacy {
+  margin: 11px 0 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-11-5);
+  font-weight: 500;
+  line-height: 14.5px;
+}
+.formActions {
+  display: flex;
+  gap: 15px;
+  margin-top: 14px;
+}
+.formActions .primary {
+  width: 260px;
+}
+.formActions .plain {
+  width: 150px;
+}
+.tips {
+  align-self: start;
+  margin-top: 38px;
+  padding: 20px 20px 25px;
+  border-radius: var(--cc-radius-md);
+  background: var(--cc-color-surface-porcelain);
+}
+.tips h2 {
+  margin: 18px 0 0;
+  font-family: var(--cc-font-display);
+  font-size: var(--cc-font-size-18);
+  font-weight: 700;
+  line-height: 22.7px;
+}
+.tips p {
+  margin: 12px 0 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-14);
+  font-weight: 500;
+  line-height: 17.6px;
+}
+.tips p + p {
+  margin-top: 43px;
+  font-size: var(--cc-font-size-12);
+  font-weight: 700;
+  line-height: 15.1px;
+}
+
+/* Demande envoyée (icône y 230, titre 324, référence 396, texte 438, boutons 498 et 670) */
+.success {
+  display: grid;
+  justify-items: center;
+  padding-top: 81px;
+  text-align: center;
+}
+.success h1 {
+  margin: 30px 0 0;
+  font-family: var(--cc-font-display);
+  font-size: var(--cc-font-size-32);
+  font-weight: 700;
+  line-height: 40.3px;
+}
+.successRef {
+  margin: 32px 0 0;
+  color: var(--cc-color-brand-cobalt);
+  font-size: var(--cc-font-size-15);
+  font-weight: 700;
+  line-height: 18.9px;
+}
+.successText {
+  margin: 23px 0 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-13);
+  font-weight: 500;
+  line-height: 16.4px;
+}
+.success .primary,
+.success .secondary {
+  width: 320px;
+}
+.success .primary {
+  margin-top: 44px;
+}
+.success .secondary {
+  margin-top: 124px;
+}
+
+/* Panneaux 560 px (rayon 12), sans voile */
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+.dialog {
+  box-sizing: border-box;
+  width: min(560px, 100%);
+  padding: 38px 24px 16px;
+  border: var(--cc-border-hairline) solid var(--cc-color-border-subtle);
+  border-radius: var(--cc-radius-md);
+  background: var(--cc-color-surface-white);
+  box-shadow: var(--cc-shadow-overlay);
+}
+.dialog h2 {
+  margin: 0;
+  font-family: var(--cc-font-display);
+  font-size: var(--cc-font-size-20);
+  font-weight: 700;
+  line-height: 25.2px;
+}
+.dialog p {
+  margin: 19px 0 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-13);
+  font-weight: 500;
+  line-height: 16.4px;
+}
+.dialogActions {
+  display: grid;
+  gap: 9px;
+  margin-top: 45px;
+}
+.dialogActions > * {
+  width: 100%;
+  min-height: 44px;
+}
+.choice {
+  box-sizing: border-box;
+  min-height: 46px;
+  border: var(--cc-border-hairline) solid var(--cc-color-border-subtle);
+  border-radius: var(--cc-radius-sm);
+  background: var(--cc-color-surface-white);
+  color: var(--cc-color-brand-cobalt);
+  font: inherit;
+  font-size: var(--cc-font-size-13);
+  font-weight: 700;
+  line-height: 16.4px;
+  cursor: pointer;
+}
+.choice[aria-pressed='true'] {
+  border-color: var(--cc-color-brand-cobalt);
+  background: var(--cc-color-surface-blue-soft);
+}
+
+@media (max-width: 1100px) {
+  .detail,
+  .form {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .columns {
+    display: none;
+  }
+  .row {
+    grid-template-columns: 58px minmax(0, 1fr) 122px;
+  }
+  .rowDate,
+  .row > img:last-child {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .topbar {
+    padding: 0 16px;
+  }
+  .topSep,
+  .section {
+    display: none;
+  }
+  .helpLink {
+    width: auto;
+    padding: 0 8px;
+  }
+  .head {
+    flex-direction: column;
+  }
+  .footer {
+    flex-direction: column;
+    margin: 0 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page * {
+    transition: none !important;
+  }
+}

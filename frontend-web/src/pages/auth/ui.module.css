@@ -1,0 +1,378 @@
+/* Composants « Auth / Web » — mesures relevées sur ACC-02 → ACC-05 Web (carte 440 px, contenu 374 px). */
+
+.stage {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  padding: var(--cc-space-8) var(--cc-space-6);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  width: min(440px, 100%);
+  min-height: 660px;
+  padding: 24px 33px 35px;
+  border: var(--cc-border-hairline) solid var(--cc-color-border-subtle);
+  border-radius: var(--cc-radius-xl);
+  background: var(--cc-color-surface-white);
+  box-shadow: var(--cc-shadow-md-soft);
+}
+
+.logo,
+.logoCompact {
+  display: inline-flex;
+  align-self: flex-start;
+  border-radius: var(--cc-radius-sm);
+}
+.logo img {
+  width: 214px;
+  height: auto;
+}
+.logoCompact img {
+  width: 190px;
+  height: auto;
+}
+
+.back {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cc-color-brand-cobalt);
+  font: inherit;
+  font-size: var(--cc-font-size-13);
+  font-weight: 700;
+  line-height: 16px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.marker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: -1px 0 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-11);
+  font-weight: 700;
+  line-height: 14px;
+  text-transform: uppercase;
+}
+.markerBar {
+  flex: none;
+  width: 25px;
+  height: 3px;
+  border-radius: var(--cc-radius-r2);
+  background: var(--cc-color-brand-solar);
+}
+
+.title,
+.titleLogin {
+  margin: 6px 0 0;
+  color: var(--cc-color-text-primary);
+  font-family: var(--cc-font-display);
+  font-weight: 700;
+}
+.title {
+  font-size: var(--cc-font-size-28);
+  line-height: 35px;
+}
+.titleLogin {
+  margin-top: 27px;
+  font-size: var(--cc-font-size-35);
+  line-height: 44px;
+}
+
+.intro {
+  margin: 4px 0 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-13);
+  line-height: 16px;
+}
+
+/* Champs « Auth / Web / Identifiant | Mot de passe » : libellé 12 px gras, surface 56 px, rayon 13. */
+.field {
+  display: flex;
+  flex-direction: column;
+}
+.label {
+  color: var(--cc-color-text-primary);
+  font-size: var(--cc-font-size-12);
+  font-weight: 700;
+  line-height: 15px;
+}
+.control {
+  position: relative;
+  margin-top: 7px;
+}
+.input {
+  width: 100%;
+  height: 56px;
+  padding: 0 14px;
+  border: var(--cc-border-hairline) solid var(--cc-color-border-subtle);
+  border-radius: 13px;
+  background: var(--cc-color-surface-white);
+  color: var(--cc-color-text-primary);
+  font: inherit;
+  font-size: var(--cc-font-size-14);
+  line-height: 18px;
+  transition: border-color var(--cc-duration-base) var(--cc-easing-out);
+}
+.input::placeholder {
+  color: var(--cc-color-text-secondary);
+  opacity: 1;
+}
+.input:focus {
+  border-color: var(--cc-color-brand-cobalt);
+  outline: 0;
+  box-shadow: 0 0 0 1px var(--cc-color-brand-cobalt);
+}
+.input[aria-invalid='true'] {
+  border-color: var(--cc-color-status-danger);
+}
+.inputWithAction {
+  padding-right: 56px;
+}
+.eye {
+  position: absolute;
+  top: 1px;
+  right: 0;
+  display: grid;
+  width: 48px;
+  height: 54px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 0 13px 13px 0;
+  background: none;
+  color: var(--cc-color-text-tertiary);
+  cursor: pointer;
+}
+.eyeOn svg {
+  opacity: 0.45;
+}
+.hint {
+  margin: 6px 0 0;
+  font-size: var(--cc-font-size-11);
+  line-height: 14px;
+}
+.hint-neutral {
+  color: var(--cc-color-text-secondary);
+}
+.hint-success {
+  color: var(--cc-color-status-success);
+}
+.hint-danger {
+  color: var(--cc-color-status-danger-strong);
+}
+.hint-warning {
+  color: var(--cc-color-text-on-solar);
+}
+
+.notice {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: var(--cc-radius-sm);
+  font-size: var(--cc-font-size-12);
+  font-weight: 500;
+  line-height: 15px;
+}
+.notice-danger {
+  background: var(--cc-color-surface-danger-soft);
+  color: var(--cc-color-status-danger-strong);
+}
+.notice-warning {
+  background: var(--cc-color-surface-solar-soft);
+  color: var(--cc-color-text-on-solar);
+}
+
+.primary {
+  display: inline-flex;
+  align-self: center;
+  align-items: center;
+  justify-content: center;
+  width: min(288px, 100%);
+  height: 54px;
+  padding: 0 var(--cc-space-4);
+  border: 0;
+  border-radius: var(--cc-radius-r10);
+  background: var(--cc-color-brand-cobalt);
+  color: var(--cc-color-text-on-brand);
+  font: inherit;
+  font-size: var(--cc-font-size-15);
+  font-weight: 700;
+  line-height: 19px;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--cc-duration-base) var(--cc-easing-out);
+}
+.primary:hover:not(:disabled) {
+  background: var(--cc-color-interaction-cobalt-hover);
+}
+.primary:active:not(:disabled) {
+  background: var(--cc-color-interaction-cobalt-pressed);
+}
+.primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.primary[aria-busy='true'] {
+  cursor: progress;
+}
+
+.textAction {
+  display: inline-flex;
+  align-self: center;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 var(--cc-space-2);
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--cc-font-size-13);
+  line-height: 16px;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.text-brand {
+  color: var(--cc-color-brand-cobalt);
+  font-weight: 700;
+}
+.text-muted {
+  color: var(--cc-color-text-secondary);
+  font-weight: 700;
+}
+.textAction:disabled {
+  cursor: default;
+}
+
+/* Blocs d'état centrés (Statut / Jeton, confirmations). */
+.status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.statusMarker {
+  margin: 24px 0 0;
+  color: var(--cc-color-brand-cobalt);
+  font-size: var(--cc-font-size-11);
+  font-weight: 700;
+  line-height: 14px;
+  text-transform: uppercase;
+}
+.statusMarkerWarning {
+  color: var(--cc-color-text-on-solar);
+}
+.statusTitle {
+  margin: 14px 0 0;
+  color: var(--cc-color-text-primary);
+  font-family: var(--cc-font-display);
+  font-size: var(--cc-font-size-28);
+  font-weight: 700;
+  line-height: 35px;
+}
+.status > p:not(.statusMarker) {
+  max-width: 358px;
+  margin: 12px 0 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-14);
+  line-height: 18px;
+}
+
+.badge {
+  display: grid;
+  width: 76px;
+  height: 76px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--cc-color-surface-blue-soft);
+  color: var(--cc-color-brand-cobalt);
+  font-family: var(--cc-font-display);
+  font-size: var(--cc-font-size-32);
+  font-weight: 700;
+  line-height: 40px;
+}
+.badgeWarning {
+  background: var(--cc-color-surface-solar-soft);
+  color: var(--cc-color-text-on-solar);
+}
+
+.track {
+  position: relative;
+  display: block;
+  width: 104px;
+  height: 4px;
+  overflow: hidden;
+  border-radius: var(--cc-radius-r2);
+  background: var(--cc-color-surface-blue-soft);
+}
+.trackSignal {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  gap: 4px;
+  height: 4px;
+  animation: track 1.4s var(--cc-easing-in-out) infinite;
+}
+.trackSignal::before {
+  content: '';
+  width: 42px;
+  height: 4px;
+  border-radius: var(--cc-radius-r2);
+  background: var(--cc-color-brand-cobalt);
+}
+.trackAccent {
+  width: 9px;
+  height: 4px;
+  border-radius: var(--cc-radius-r2);
+  background: var(--cc-color-brand-solar);
+}
+@keyframes track {
+  from {
+    transform: translateX(-56px);
+  }
+  to {
+    transform: translateX(104px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trackSignal {
+    left: 14px;
+    animation: none;
+  }
+}
+
+.logo:focus-visible,
+.logoCompact:focus-visible,
+.back:focus-visible,
+.eye:focus-visible,
+.primary:focus-visible,
+.textAction:focus-visible {
+  outline: 2px solid var(--cc-color-brand-cobalt);
+  outline-offset: 2px;
+}
+
+@media (max-width: 479px) {
+  .stage {
+    padding: var(--cc-space-4);
+  }
+  .card {
+    min-height: 0;
+    padding: 24px 20px 28px;
+  }
+}

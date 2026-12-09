@@ -1,0 +1,240 @@
+/*
+ * PUB-06 — Informations légales. Mesures de l'export Figma (Desktop 1440 / Tablette 768 / Mobile Web 390).
+ * Desktop : contenu de 1216 (marges 112) ; Tablette 688 et Mobile Web 342 comme le conteneur commun.
+ */
+@media (min-width: 1024px) {
+  .inner:is(div) {
+    padding-inline: 112px;
+  }
+}
+
+/* ===================== Onglets des documents (DOC|n) ===================== */
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 920px;
+  margin: 18px auto 0;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 var(--cc-space-1);
+  border-bottom: 2px solid var(--cc-color-border-subtle);
+  color: var(--cc-color-text-primary);
+  font-size: var(--cc-font-size-16);
+  font-weight: 700;
+  line-height: var(--cc-line-height-auto);
+  text-align: center;
+  text-decoration: none;
+}
+
+.tab:hover {
+  color: var(--cc-color-brand-cobalt);
+}
+
+.tabActive {
+  border-bottom-color: var(--cc-color-brand-cobalt);
+  color: var(--cc-color-brand-cobalt);
+}
+
+/* ===================== Sommaire + document ===================== */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 272fr) minmax(0, 752fr);
+  column-gap: min(192px, 13.4vw);
+  align-items: start;
+  margin-top: 46px;
+}
+
+.tocTitle {
+  margin: 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--cc-color-border-subtle);
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-14);
+  font-weight: 700;
+  line-height: var(--cc-line-height-auto);
+}
+
+.toc ol {
+  display: grid;
+  row-gap: 2px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toc a {
+  display: block;
+  min-height: 43px;
+  padding: var(--cc-space-2) 15px var(--cc-space-2) 0;
+  color: var(--cc-color-brand-cobalt);
+  font-size: var(--cc-font-size-14);
+  font-weight: 700;
+  line-height: var(--cc-line-height-auto);
+  text-decoration: none;
+}
+
+.toc a:hover {
+  text-decoration: underline;
+}
+
+.documentTitle {
+  margin: 0;
+  color: var(--cc-color-text-primary);
+  font-family: var(--cc-font-display);
+  font-size: var(--cc-font-size-45);
+  font-weight: 700;
+  line-height: var(--cc-line-height-auto);
+}
+
+.summary {
+  margin: 12px 0 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-17);
+  font-weight: 500;
+  line-height: var(--cc-line-height-auto);
+}
+
+.date {
+  margin: 18px 0 0;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--cc-color-border-subtle);
+  color: var(--cc-color-brand-cobalt);
+  font-size: var(--cc-font-size-13);
+  font-weight: 700;
+  line-height: var(--cc-line-height-auto);
+}
+
+/* ARTICLE|n : titre, corps et filet. */
+.article {
+  padding: 28px 0 22px;
+  border-bottom: 1px solid var(--cc-color-border-subtle);
+}
+
+.date + .article {
+  padding-top: 29px;
+}
+
+.articleTitle {
+  margin: 0;
+  color: var(--cc-color-text-primary);
+  font-family: var(--cc-font-display);
+  font-size: var(--cc-font-size-25);
+  font-weight: 700;
+  line-height: var(--cc-line-height-auto);
+}
+
+.articleBody {
+  margin: 14px 0 0;
+  color: var(--cc-color-text-primary);
+  font-size: var(--cc-font-size-17);
+  font-weight: 500;
+  line-height: var(--cc-line-height-auto);
+}
+
+/* NAV|contact : encadré entièrement cliquable vers PUB-04. */
+.contact {
+  display: flex;
+  flex-direction: column;
+  margin: 36px 0 48px;
+  padding: 20px 20px 22px;
+  border-radius: var(--cc-radius-md);
+  background: var(--cc-color-surface-blue-soft);
+  text-decoration: none;
+}
+
+.contactTitle {
+  color: var(--cc-color-text-primary);
+  font-family: var(--cc-font-display);
+  font-size: var(--cc-font-size-24);
+  font-weight: 700;
+  line-height: var(--cc-line-height-auto);
+}
+
+.contactText {
+  margin-top: 10px;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-14);
+  font-weight: 500;
+  line-height: var(--cc-line-height-auto);
+}
+
+.contactLink {
+  margin-top: 18px;
+  color: var(--cc-color-brand-cobalt);
+  font-size: var(--cc-font-size-14);
+  font-weight: 700;
+  line-height: var(--cc-line-height-auto);
+}
+
+.contact:hover .contactLink {
+  text-decoration: underline;
+}
+
+/* ===================== Tablette ===================== */
+@media (max-width: 1023px) {
+  .tabs {
+    max-width: none;
+  }
+
+  .layout {
+    display: block;
+  }
+
+  .toc {
+    padding-bottom: 29px;
+  }
+
+  .document {
+    margin-top: 32px;
+  }
+
+  .documentTitle {
+    font-size: var(--cc-font-size-39);
+  }
+}
+
+/* ===================== Mobile Web ===================== */
+@media (max-width: 767px) {
+  .tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--cc-space-1) var(--cc-space-2);
+  }
+
+  .tab {
+    min-height: 40px;
+    font-size: var(--cc-font-size-13);
+  }
+
+  .layout {
+    margin-top: 42px;
+  }
+
+  .toc a {
+    font-size: var(--cc-font-size-13);
+  }
+
+  .documentTitle {
+    font-size: var(--cc-font-size-29);
+  }
+
+  .summary {
+    font-size: var(--cc-font-size-14);
+  }
+
+  .articleTitle {
+    font-size: var(--cc-font-size-20);
+  }
+
+  .articleBody {
+    font-size: var(--cc-font-size-15);
+  }
+
+  .contactTitle {
+    font-size: var(--cc-font-size-20);
+  }
+}

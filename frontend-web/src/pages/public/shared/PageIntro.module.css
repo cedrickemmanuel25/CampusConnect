@@ -1,0 +1,81 @@
+/*
+ * Bandeau d'introduction des pages publiques documentaires : « Présentation du centre juridique » (PUB-06),
+ * repris par la page « À propos ». Mesures de l'export Figma (Desktop 1440 / Tablette 768 / Mobile Web 390).
+ */
+.intro {
+  padding: var(--cc-space-6) 0 65px;
+  background: var(--cc-color-surface-porcelain);
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--cc-space-1-5);
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-12);
+  font-weight: 500;
+  line-height: var(--cc-line-height-auto);
+}
+
+.breadcrumb a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  color: var(--cc-color-brand-cobalt);
+  text-decoration: underline;
+}
+
+.accent {
+  display: block;
+  width: 40px;
+  height: var(--cc-space-1);
+  margin-top: 25px;
+  border-radius: var(--cc-radius-r2);
+  background: var(--cc-color-brand-solar);
+}
+
+.title {
+  margin: 13px 0 0;
+  color: var(--cc-color-text-primary);
+  font-family: var(--cc-font-display);
+  font-size: var(--cc-font-size-56);
+  font-weight: 700;
+  line-height: var(--cc-line-height-auto);
+}
+
+.lead {
+  margin: var(--cc-space-2) 0 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-17);
+  font-weight: 500;
+  line-height: var(--cc-line-height-auto);
+}
+
+/* ===================== Tablette ===================== */
+@media (max-width: 1023px) {
+  .title {
+    font-size: var(--cc-font-size-43);
+  }
+
+  .lead {
+    margin-top: 25px;
+  }
+}
+
+/* ===================== Mobile Web ===================== */
+@media (max-width: 767px) {
+  .intro {
+    padding-bottom: 34px;
+  }
+
+  .title {
+    font-size: var(--cc-font-size-32);
+  }
+
+  .lead {
+    margin-top: 47px;
+    font-size: var(--cc-font-size-14);
+  }
+}

@@ -1,0 +1,517 @@
+/* Page « À propos » — maquette image fournie par le porteur (KNOWN_ISSUES E13). */
+
+/* ---------- Commun ---------- */
+.section {
+  padding: var(--cc-space-22) 0;
+}
+
+.tinted {
+  background: var(--cc-color-surface-porcelain);
+}
+
+.sectionTitle {
+  margin: var(--cc-space-5) 0 0;
+  color: var(--cc-color-text-primary);
+  font-family: var(--cc-font-display);
+  font-size: var(--cc-font-size-40);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.body {
+  margin: var(--cc-space-5) 0 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-17);
+  line-height: 1.65;
+}
+
+.label {
+  margin: 0;
+  color: var(--cc-color-brand-cobalt);
+  font-size: var(--cc-font-size-12);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cc-space-2);
+  min-height: var(--cc-space-11);
+  margin-top: var(--cc-space-4);
+  color: var(--cc-color-brand-cobalt);
+  font-size: var(--cc-font-size-15);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.textLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.textLink:focus-visible,
+.inPageList a:focus-visible,
+.breadcrumb a:focus-visible {
+  outline: 2px solid var(--cc-color-brand-cobalt);
+  outline-offset: 3px;
+}
+
+/* Titre à gauche, texte à droite. */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: var(--cc-space-20);
+  align-items: start;
+}
+
+.splitHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--cc-space-12);
+  align-items: end;
+  margin-bottom: var(--cc-space-12);
+}
+
+.headText {
+  max-width: 480px;
+  margin: 0;
+  justify-self: end;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-16);
+  line-height: 1.65;
+}
+
+/* ---------- Présentation ---------- */
+.hero {
+  padding: var(--cc-space-8) 0 var(--cc-space-16);
+}
+
+.breadcrumb {
+  display: flex;
+  gap: var(--cc-space-2);
+  color: var(--cc-color-text-primary);
+  font-size: var(--cc-font-size-13);
+  font-weight: 600;
+}
+
+.breadcrumb a {
+  color: var(--cc-color-text-secondary);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  color: var(--cc-color-brand-cobalt);
+}
+
+.breadcrumb [aria-hidden='true'] {
+  color: var(--cc-color-text-tertiary);
+}
+
+.heroHead {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: var(--cc-space-16);
+  align-items: end;
+  margin-top: var(--cc-space-14);
+}
+
+.heroTitle {
+  margin: var(--cc-space-5) 0 0;
+  color: var(--cc-color-text-primary);
+  font-family: var(--cc-font-display);
+  font-size: var(--cc-font-size-60);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.accent {
+  display: block;
+  color: var(--cc-color-brand-cobalt);
+}
+
+.heroLead {
+  margin: 0 0 var(--cc-space-2);
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-17);
+  line-height: 1.65;
+}
+
+.feature {
+  display: grid;
+  grid-template-columns: minmax(0, 13fr) minmax(0, 6fr);
+  margin-top: var(--cc-space-12);
+  overflow: hidden;
+  border: var(--cc-border-hairline) solid var(--cc-color-border-subtle);
+  border-radius: var(--cc-radius-md);
+  background: var(--cc-color-surface-porcelain);
+}
+
+.featurePhoto {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 12 / 5;
+  object-fit: cover;
+}
+
+.ambition {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: var(--cc-space-12) var(--cc-space-10);
+}
+
+.ambitionTitle {
+  margin: var(--cc-space-6) 0 0;
+  color: var(--cc-color-text-primary);
+  font-family: var(--cc-font-display);
+  font-size: var(--cc-font-size-36);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.ambitionText {
+  margin: var(--cc-space-6) 0 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-15);
+  line-height: 1.6;
+}
+
+/* ---------- Dans cette page ---------- */
+.inPage {
+  border-block: var(--cc-border-hairline) solid var(--cc-color-border-subtle);
+  background: var(--cc-color-surface-white);
+}
+
+.inPageInner {
+  display: flex;
+  align-items: center;
+  gap: var(--cc-space-12);
+  min-height: var(--cc-space-16);
+}
+
+.inPageLabel {
+  flex: none;
+  margin: 0;
+  color: var(--cc-color-text-primary);
+  font-size: var(--cc-font-size-14);
+  font-weight: 700;
+}
+
+.inPageList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cc-space-2) var(--cc-space-10);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.inPageList a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cc-space-11);
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-14);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color var(--cc-duration-base) var(--cc-easing-out);
+}
+
+.inPageList a:hover {
+  color: var(--cc-color-brand-cobalt);
+}
+
+/* ---------- Le projet ---------- */
+.prose {
+  padding-top: var(--cc-space-10);
+}
+
+.prose p {
+  margin: 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-17);
+  line-height: 1.7;
+}
+
+.prose p + p {
+  margin-top: var(--cc-space-5);
+}
+
+/* ---------- Notre vision ---------- */
+.vision {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--cc-space-16);
+  align-items: center;
+}
+
+.visionPhoto {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--cc-radius-md);
+  object-fit: cover;
+}
+
+/* ---------- Nos principes ---------- */
+.principles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  border-block: var(--cc-border-hairline) solid var(--cc-color-border-subtle);
+  list-style: none;
+}
+
+.principle {
+  padding: var(--cc-space-8) var(--cc-space-8) var(--cc-space-10);
+}
+
+.principle:first-child {
+  padding-left: 0;
+}
+
+.principle + .principle {
+  border-left: var(--cc-border-hairline) solid var(--cc-color-border-subtle);
+}
+
+.principleBar {
+  display: block;
+  width: var(--cc-space-6);
+  height: 3px;
+  border-radius: 2px;
+  background: var(--cc-color-brand-solar);
+}
+
+.principleTitle {
+  margin: var(--cc-space-6) 0 0;
+  color: var(--cc-color-text-primary);
+  font-family: var(--cc-font-display);
+  font-size: var(--cc-font-size-22);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.principleText {
+  margin: var(--cc-space-3) 0 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-15);
+  line-height: 1.65;
+}
+
+/* ---------- Notre communauté ---------- */
+.community {
+  margin: var(--cc-space-2) 0 0;
+  border-bottom: var(--cc-border-hairline) solid var(--cc-color-border-subtle);
+}
+
+.communityRow {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: var(--cc-space-6);
+  align-items: baseline;
+  padding: var(--cc-space-5) 0;
+  border-top: var(--cc-border-hairline) solid var(--cc-color-border-subtle);
+}
+
+.communityRow dt {
+  color: var(--cc-color-text-primary);
+  font-family: var(--cc-font-display);
+  font-size: var(--cc-font-size-16);
+  font-weight: 700;
+}
+
+.communityRow dd {
+  margin: 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-15);
+  line-height: 1.6;
+}
+
+/* ---------- Construisons la suite ---------- */
+.cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cc-space-12);
+}
+
+.cta .body {
+  max-width: 560px;
+}
+
+.ctaActions {
+  display: flex;
+  flex: none;
+  gap: var(--cc-space-3);
+}
+
+.ctaButton {
+  gap: var(--cc-space-2);
+  padding-inline: var(--cc-space-6);
+  font-size: var(--cc-font-size-14);
+}
+
+.ctaSecondary {
+  color: var(--cc-color-text-primary);
+}
+
+/* ===================== Tablette ===================== */
+@media (max-width: 1023px) {
+  .section {
+    padding: var(--cc-space-16) 0;
+  }
+
+  .sectionTitle {
+    font-size: var(--cc-font-size-32);
+  }
+
+  .body,
+  .prose p {
+    font-size: var(--cc-font-size-16);
+  }
+
+  .split,
+  .splitHead,
+  .heroHead,
+  .vision {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--cc-space-6);
+  }
+
+  .headText {
+    justify-self: start;
+  }
+
+  .splitHead {
+    margin-bottom: var(--cc-space-10);
+  }
+
+  .heroHead {
+    margin-top: var(--cc-space-10);
+  }
+
+  .heroTitle {
+    font-size: var(--cc-font-size-46);
+  }
+
+  .feature {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .featurePhoto {
+    aspect-ratio: 16 / 9;
+  }
+
+  .ambition {
+    padding: var(--cc-space-8);
+  }
+
+  .ambitionTitle {
+    font-size: var(--cc-font-size-30);
+  }
+
+  .inPageInner {
+    gap: var(--cc-space-6);
+  }
+
+  .inPageList {
+    gap: 0 var(--cc-space-6);
+  }
+
+  .prose {
+    padding-top: 0;
+  }
+
+  .principles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .principle,
+  .principle:first-child {
+    padding: var(--cc-space-6) 0;
+  }
+
+  .principle + .principle {
+    border-top: var(--cc-border-hairline) solid var(--cc-color-border-subtle);
+    border-left: 0;
+  }
+
+  .cta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--cc-space-8);
+  }
+}
+
+/* ===================== Mobile Web ===================== */
+@media (max-width: 767px) {
+  .section {
+    padding: var(--cc-space-14) 0;
+  }
+
+  .sectionTitle {
+    font-size: var(--cc-font-size-28);
+  }
+
+  .hero {
+    padding-bottom: var(--cc-space-12);
+  }
+
+  .heroTitle {
+    font-size: var(--cc-font-size-36);
+  }
+
+  .heroLead {
+    font-size: var(--cc-font-size-16);
+  }
+
+  .feature {
+    margin-top: var(--cc-space-8);
+  }
+
+  .featurePhoto {
+    aspect-ratio: 4 / 3;
+  }
+
+  .ambition {
+    padding: var(--cc-space-6);
+  }
+
+  .ambitionTitle {
+    font-size: var(--cc-font-size-28);
+  }
+
+  .inPageInner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding-block: var(--cc-space-4);
+  }
+
+  .inPageList {
+    gap: 0 var(--cc-space-5);
+  }
+
+  .communityRow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--cc-space-1);
+  }
+
+  .ctaActions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .ctaButton {
+    width: 100%;
+  }
+}

@@ -1,0 +1,293 @@
+/*
+ * Pages d'état plein écran ACC-14 (Access Recovery, 54655:13033) et ACC-15 (Service Continuity,
+ * 54659:13390), Web 1440 × 900. Mesures relevées dans l'export ; tokens --cc-* uniquement.
+ * Variante « access » : pictogramme 96, titre 34, boutons 510 × 52.
+ * Variante « service » : pictogramme 82, titre 32, boutons 520 × 48.
+ */
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--cc-color-surface-white);
+  color: var(--cc-color-text-primary);
+  font-family: var(--cc-font-body);
+}
+.logo {
+  display: block;
+  align-self: center;
+  width: 200px;
+  height: auto;
+  margin-top: 48px;
+}
+.service .logo {
+  margin-top: 42px;
+}
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(510px, 100% - 48px);
+  margin: 0 auto;
+  padding-bottom: 40px;
+}
+.service .main {
+  width: min(520px, 100% - 48px);
+}
+.picto {
+  display: block;
+  margin-top: 56px;
+}
+.service .picto {
+  margin-top: 36px;
+}
+/* Bloc texte : l'encadré commence toujours au même endroit (y 520 / y 490), quelle que soit la longueur du titre. */
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-height: 232px;
+  margin-top: 19px;
+  text-align: center;
+}
+.service .text {
+  min-height: 242px;
+}
+.marker {
+  margin: 0;
+  color: var(--cc-color-brand-cobalt);
+  font-size: var(--cc-font-size-11);
+  font-weight: 700;
+  line-height: 13.9px;
+  letter-spacing: 0;
+}
+.title {
+  margin: 16px 0 0;
+  font-family: var(--cc-font-display);
+  font-size: var(--cc-font-size-34);
+  font-weight: 700;
+  line-height: 42.8px;
+}
+.service .title {
+  font-size: var(--cc-font-size-32);
+  line-height: 40.3px;
+}
+.bar {
+  width: 32px;
+  height: 3px;
+  margin-top: 18px;
+  border-radius: var(--cc-radius-r2);
+  background: var(--cc-color-brand-solar);
+}
+.description {
+  margin: 21px 0 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-14);
+  font-weight: 500;
+  line-height: 17.6px;
+}
+.box {
+  box-sizing: border-box;
+  width: 100%;
+  border-radius: var(--cc-radius-md);
+  background: var(--cc-color-surface-porcelain);
+}
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  width: 100%;
+  margin-top: 37px;
+}
+.service .actions {
+  gap: 14px;
+  margin-top: 45px;
+}
+.button,
+.secondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 12px;
+  border: 1px solid var(--cc-color-brand-cobalt);
+  border-radius: var(--cc-radius-sm);
+  background: var(--cc-color-brand-cobalt);
+  color: var(--cc-color-surface-white);
+  font: inherit;
+  font-size: var(--cc-font-size-14);
+  font-weight: 700;
+  line-height: 17.6px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.secondary {
+  border-color: var(--cc-color-border-subtle);
+  background: var(--cc-color-surface-white);
+  color: var(--cc-color-brand-cobalt);
+}
+.service .button,
+.service .secondary {
+  min-height: 48px;
+  font-size: var(--cc-font-size-13);
+  line-height: 16.4px;
+}
+.button:hover {
+  filter: brightness(0.94);
+}
+.secondary:hover {
+  background: var(--cc-color-surface-porcelain);
+}
+.button:focus-visible,
+.secondary:focus-visible {
+  outline: 2px solid var(--cc-color-brand-cobalt);
+  outline-offset: 2px;
+}
+.button:disabled,
+.secondary:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0 48px;
+  padding: 16px 0 18px;
+  border-top: 1px solid var(--cc-color-border-subtle);
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-12);
+  font-weight: 500;
+  line-height: 15.1px;
+}
+.footer p {
+  margin: 0;
+}
+
+/* Encadré « Information sécurisée » d'ACC-14 (510 × 78, icône 22, texte 12). */
+.secure {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  min-height: 78px;
+  padding: 13px 14px;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-12);
+  font-weight: 500;
+  line-height: 15.1px;
+}
+.secure img {
+  flex: none;
+  margin-top: 3px;
+}
+.secure p {
+  margin: 0;
+}
+
+/* ACC-15 : repère « REPRISE CONFIRMÉE ». */
+.markerSuccess {
+  color: var(--cc-color-status-success);
+}
+
+/* Encadré « État du service » d'ACC-15 (520 × 100) : intitulé, valeur, filet, dernière actualisation. */
+.serviceBox {
+  display: flex;
+  flex-direction: column;
+  min-height: 100px;
+  padding: 13px 14px 17px;
+  text-align: left;
+}
+.serviceLabel {
+  margin: 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-11);
+  font-weight: 700;
+  line-height: 13.9px;
+}
+.serviceValue {
+  margin: 7px 0 0;
+  font-size: var(--cc-font-size-14);
+  font-weight: 700;
+  line-height: 17.6px;
+}
+.serviceRefresh {
+  margin: 0;
+  padding-top: 10px;
+  margin-top: 6px;
+  border-top: 1px solid var(--cc-color-border-subtle);
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-11);
+  font-weight: 500;
+  line-height: 13.9px;
+}
+
+/* Progression d'ACC-15 checking : piste 520 × 5, une seule tentative en cours. */
+.progress {
+  width: 100%;
+  margin-top: 75px;
+}
+.progressTrack {
+  position: relative;
+  display: block;
+  height: 5px;
+  overflow: hidden;
+  border-radius: var(--cc-radius-pill);
+  background: var(--cc-color-border-subtle);
+}
+.progressSignal {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 48%;
+  border-radius: inherit;
+  background: var(--cc-color-brand-cobalt);
+  animation: progress 1.4s var(--cc-easing-in-out) infinite;
+}
+.progressText {
+  margin: 10px 0 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-12);
+  font-weight: 500;
+  line-height: 15.1px;
+}
+@keyframes progress {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(210%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .progressSignal {
+    animation: none;
+  }
+}
+
+/* Lien sans cadre (« Aide » pendant la vérification). */
+.link {
+  composes: secondary;
+  border-color: transparent;
+  background: transparent;
+}
+
+@media (max-width: 640px) {
+  .logo {
+    width: 155px;
+  }
+  .title {
+    font-size: var(--cc-font-size-27);
+    line-height: 34px;
+  }
+  .text {
+    min-height: 0;
+    margin-bottom: 32px;
+  }
+  .footer {
+    flex-direction: column;
+    gap: 4px;
+    margin: 0 24px;
+  }
+}

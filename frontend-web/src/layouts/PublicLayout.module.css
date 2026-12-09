@@ -1,0 +1,50 @@
+.page {
+  min-height: 100vh;
+  background: var(--cc-color-surface-white);
+}
+
+.main {
+  padding-top: var(--cc-layout-public-header);
+  animation: page-in var(--cc-duration-base) var(--cc-easing-out);
+}
+
+.main:focus {
+  outline: none;
+}
+
+/* Les sections ciblées par une ancre ne passent pas sous l'en-tête fixe. */
+.main :global([id]) {
+  scroll-margin-top: var(--cc-layout-public-header);
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.skip {
+  position: absolute;
+  top: var(--cc-space-2);
+  left: var(--cc-space-2);
+  z-index: 20;
+  padding: var(--cc-space-2) var(--cc-space-3);
+  background: var(--cc-color-surface-white);
+  color: var(--cc-color-brand-cobalt);
+  font-weight: 700;
+  transform: translateY(-200%);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+@media (max-width: 1023px) {
+  .main {
+    padding-top: var(--cc-layout-public-header-compact);
+  }
+
+  .main :global([id]) {
+    scroll-margin-top: var(--cc-layout-public-header-compact);
+  }
+}

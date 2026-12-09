@@ -1,0 +1,299 @@
+/* Mesures : SECTION|hero-scene-* — Desktop 1440×812, Tablette 768×952, Mobile Web 390×772. */
+/*
+ * Défilement immersif : la piste mesure 3 pas d'écran + la hauteur de la scène ; la scène reste fixée
+ * (sticky) pendant que l'on fait défiler les 4 états. --hero-step / --hero-stage / --hero-top sont posés
+ * par HeroScenes.tsx (hauteur d'écran sous l'en-tête, hauteur réelle de la scène, point de fixation).
+ */
+.track {
+  position: relative;
+  height: calc(3 * var(--hero-step, 100svh) + var(--hero-stage, 100svh));
+  background: var(--cc-color-surface-porcelain);
+}
+
+/* Ancres des scènes (#accueil, #scene-2…4) : une par pas de défilement. */
+.anchor {
+  position: absolute;
+  top: calc(var(--i) * var(--hero-step, 100svh));
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.stage {
+  position: sticky;
+  top: var(--hero-top, var(--cc-layout-public-header));
+  display: flex;
+  flex-direction: column;
+  /* La scène occupe exactement l'écran sous l'en-tête : sur un écran moins haut que la maquette (812),
+     seule la rangée de photographies se réduit, titres, textes et commandes restent visibles. */
+  --hero-avail: calc(100svh - var(--cc-layout-public-header));
+  height: var(--hero-avail);
+  min-height: 520px;
+  background: var(--cc-color-surface-porcelain);
+}
+
+/* Fondu des titres et textes à chaque changement de scène. */
+.fade {
+  animation: scene-in var(--cc-duration-slow) var(--cc-easing-in-out);
+}
+
+@keyframes scene-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--cc-space-2));
+  }
+}
+
+.inner {
+  container-type: inline-size;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  /* Espacements de la maquette (scène de 812 px), réduits en proportion sur un écran moins haut. */
+  padding-top: min(var(--cc-space-7), calc(var(--hero-avail) * 28 / 812));
+  padding-bottom: min(var(--cc-space-7), calc(var(--hero-avail) * 28 / 812));
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--cc-color-brand-cobalt);
+  font-size: var(--cc-font-size-11);
+  font-weight: 700;
+  line-height: var(--cc-line-height-auto);
+  text-align: center;
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cc-space-1);
+  margin: min(var(--cc-space-7), calc(var(--hero-avail) * 28 / 812)) 0 0;
+  font-family: var(--cc-font-display);
+  /* 68 px dans la maquette (scène de 812 px) ; réduit en proportion sur un écran moins haut. */
+  font-size: min(var(--cc-font-size-68), calc(var(--hero-avail) * 68 / 812));
+  font-weight: 700;
+  line-height: var(--cc-line-height-auto);
+  text-align: center;
+}
+
+.line1 {
+  color: var(--cc-color-text-primary);
+}
+
+.line2 {
+  color: var(--cc-color-brand-cobalt);
+}
+
+.accent {
+  width: var(--cc-space-10);
+  height: var(--cc-space-1);
+  margin-top: min(var(--cc-space-2), calc(var(--hero-avail) * 8 / 812));
+  background: var(--cc-color-brand-solar);
+  border-radius: var(--cc-radius-r2);
+}
+
+/* Rangée de 4 photographies : l'active est agrandie (Desktop 610×345, autres 207,3×234,6 sur 1280).
+   Hauteur de la rangée = proportion de la maquette (unités de conteneur), réductible si l'écran est bas ;
+   largeur et hauteur s'animent (SMART_ANIMATE 450 ms). */
+.photos {
+  /* Rangée aux proportions de la maquette (1280×345) : si l'écran est bas, elle rétrécit en hauteur et,
+     par le ratio, en largeur — les photographies ne sont jamais aplaties. */
+  flex: 0 1 auto;
+  height: 26.953cqw;
+  min-height: 96px;
+  aspect-ratio: 1280 / 345;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--cc-space-4);
+  margin-top: min(var(--cc-space-3), calc(var(--hero-avail) * 12 / 812));
+}
+
+.photo {
+  position: relative;
+  flex: 207.3 1 0;
+  height: 68%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--cc-color-surface-white);
+  border: 0;
+  border-radius: var(--cc-radius-r10);
+  cursor: pointer;
+  transition:
+    flex-grow var(--cc-duration-slow) var(--cc-easing-in-out),
+    height var(--cc-duration-slow) var(--cc-easing-in-out);
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.active {
+  flex-grow: 610;
+  height: 100%;
+  cursor: default;
+}
+
+.caption {
+  position: absolute;
+  left: var(--cc-space-3-5);
+  bottom: var(--cc-space-3);
+  display: flex;
+  align-items: center;
+  width: min(220px, calc(100% - 2 * var(--cc-space-3-5)));
+  height: calc(var(--cc-space-8) + var(--cc-space-0-5));
+  padding-left: calc(var(--cc-space-2) + 1px);
+  background: var(--cc-color-surface-white);
+  border-radius: var(--cc-radius-r5);
+  color: var(--cc-color-text-primary);
+  font-size: var(--cc-font-size-12);
+  font-weight: 700;
+  line-height: var(--cc-line-height-auto);
+  text-align: left;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity var(--cc-duration-base) var(--cc-easing-out);
+}
+
+.active .caption {
+  opacity: 1;
+  transition-delay: var(--cc-duration-slow);
+}
+
+.text {
+  margin: min(var(--cc-space-5), calc(var(--hero-avail) * 20 / 812)) 0 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-15);
+  font-weight: 500;
+  line-height: var(--cc-line-height-auto);
+  text-align: center;
+}
+
+.ctas {
+  display: flex;
+  justify-content: center;
+  gap: var(--cc-space-3-5);
+  margin-top: min(var(--cc-space-7), calc(var(--hero-avail) * 28 / 812));
+}
+
+.join {
+  width: 260px;
+}
+
+.discover {
+  width: 255px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade {
+    animation: none;
+  }
+
+  .photo,
+  .caption {
+    transition: none;
+  }
+}
+
+/* Tablette : titre 48, photographies portrait (active 350×470, autres 102,7×338,4). */
+@media (max-width: 1023px) {
+  .stage {
+    --hero-avail: calc(100svh - var(--cc-layout-public-header-compact));
+  }
+
+  .title {
+    margin-top: calc(var(--cc-space-8) + var(--cc-space-0-5));
+    font-size: min(var(--cc-font-size-48), calc(var(--hero-avail) * 48 / 952));
+  }
+
+  .accent {
+    margin-top: var(--cc-space-1);
+  }
+
+  .photos {
+    height: 68.314cqw;
+    aspect-ratio: 688 / 470;
+    gap: var(--cc-space-2-5);
+    margin-top: calc(var(--cc-space-12) + var(--cc-space-1));
+  }
+
+  .photo {
+    flex-grow: 102.7;
+    height: 72%;
+    border-radius: var(--cc-radius-r6);
+  }
+
+  .active {
+    flex-grow: 350;
+    height: 100%;
+  }
+
+  .text {
+    margin-top: calc(var(--cc-space-4) + var(--cc-space-0-5));
+  }
+
+  .ctas {
+    margin-top: var(--cc-space-8);
+  }
+}
+
+/* Mobile Web : titre 33, actions empilées, sans légende ni compteur. */
+@media (max-width: 767px) {
+  .title {
+    margin-top: calc(var(--cc-space-4) + var(--cc-space-0-5) + 1px);
+    font-size: min(var(--cc-font-size-33), calc(var(--hero-avail) * 33 / 772));
+  }
+
+  .photos {
+    height: 82.456cqw;
+    aspect-ratio: 342 / 282;
+    gap: var(--cc-space-1-5);
+    margin-top: calc(var(--cc-space-12) + var(--cc-space-1-5));
+  }
+
+  .photo {
+    flex-grow: 40.7;
+    height: 65%;
+  }
+
+  .active {
+    flex-grow: 202;
+    height: 100%;
+  }
+
+  .caption {
+    display: none;
+  }
+
+  .text {
+    margin-top: calc(var(--cc-space-8) + var(--cc-space-0-5));
+    font-size: var(--cc-font-size-12);
+  }
+
+  .ctas {
+    flex-direction: column;
+    gap: var(--cc-space-1-5);
+    width: 100%;
+    margin-top: var(--cc-space-4);
+  }
+
+  .join,
+  .discover {
+    width: 100%;
+  }
+
+  .join {
+    min-height: calc(var(--cc-space-11) + var(--cc-space-0-5));
+  }
+
+  .discover {
+    min-height: var(--cc-space-11);
+  }
+}

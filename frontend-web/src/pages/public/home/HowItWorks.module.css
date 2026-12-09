@@ -1,0 +1,360 @@
+/*
+ * PUB-01 SECTION|about — « Comment ça marche ? » (Desktop 1440 / Tablette 768 / Mobile Web 390).
+ * Extrait de HomePage.module.css sans changement de valeur ; réutilisé par la page « À propos ».
+ */
+.about {
+  padding: 46px 0 65px;
+  background: var(--cc-color-surface-porcelain);
+}
+
+.aboutGrid {
+  display: grid;
+  grid-template-columns: 460px minmax(0, 1fr);
+  column-gap: 43px;
+  align-items: start;
+}
+
+.eyebrowSmall {
+  gap: var(--cc-space-3);
+  font-size: var(--cc-font-size-11);
+}
+
+.eyebrowSmall > span {
+  width: 36px;
+}
+
+.aboutTitle {
+  margin: var(--cc-space-6) 0 0;
+  color: var(--cc-color-text-primary);
+  font-family: var(--cc-font-display);
+  font-size: var(--cc-font-size-54);
+  font-weight: 700;
+  line-height: var(--cc-line-height-auto);
+}
+
+.aboutSubtitle {
+  margin: var(--cc-space-3) 0 0;
+  color: var(--cc-color-brand-cobalt);
+  font-family: var(--cc-font-display);
+  font-size: var(--cc-font-size-23);
+  font-weight: 700;
+  line-height: var(--cc-line-height-auto);
+}
+
+.aboutText {
+  margin: var(--cc-space-6) 0 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-16);
+  font-weight: 500;
+  line-height: var(--cc-line-height-auto);
+}
+
+.aboutPhoto {
+  display: block;
+  width: 100%;
+  height: 536px;
+  margin-top: var(--cc-space-14);
+  object-fit: cover;
+  border-radius: var(--cc-radius-r18);
+}
+
+.aboutCaption {
+  margin: var(--cc-space-6) 0 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-11);
+  font-weight: 700;
+  line-height: var(--cc-line-height-auto);
+}
+
+.stepsColumn {
+  padding-top: 50px;
+}
+
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Étape : pastille 48 | texte (375) | aperçu 295×185 ; pas de 332 px entre étapes. */
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 375px) minmax(0, 1fr);
+  grid-template-areas:
+    'num title preview'
+    'num text preview'
+    'num action preview';
+  grid-template-rows: auto auto auto;
+  column-gap: 29px;
+  padding-bottom: 85px;
+}
+
+.step + .step {
+  margin-top: 23px;
+}
+
+/* Séparateur 700×1 Border/Subtle, aligné sur la colonne de texte. */
+.step::after {
+  content: '';
+  position: absolute;
+  left: 77px;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--cc-color-border-subtle);
+}
+
+.step:last-child {
+  padding-bottom: 0;
+}
+
+.step:last-child::after {
+  display: none;
+}
+
+/* « Fil conducteur Solar » 3 px : relie le centre de chaque pastille à la suivante. */
+.step::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  left: 22px;
+  top: 22px;
+  bottom: -45px;
+  width: 3px;
+  background: var(--cc-color-brand-solar);
+  border-radius: var(--cc-radius-r2);
+}
+
+.step:last-child::before {
+  bottom: auto;
+  height: 30px;
+}
+
+.stepNum {
+  position: relative;
+  z-index: 1;
+  grid-area: num;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--cc-color-brand-cobalt);
+  color: var(--cc-color-text-on-brand);
+  font-family: var(--cc-font-display);
+  font-size: var(--cc-font-size-18);
+  font-weight: 700;
+  line-height: var(--cc-line-height-auto);
+}
+
+.stepNumSolar {
+  background: var(--cc-color-brand-solar);
+  color: var(--cc-color-text-primary);
+}
+
+.stepTitle {
+  grid-area: title;
+  min-height: calc(2 * 1.26em);
+  margin: 2px 0 13px;
+  color: var(--cc-color-text-primary);
+  font-family: var(--cc-font-display);
+  font-size: var(--cc-font-size-24);
+  font-weight: 700;
+  line-height: var(--cc-line-height-auto);
+}
+
+.stepText {
+  grid-area: text;
+  min-height: calc(3 * 1.26em);
+  margin: 0 0 var(--cc-space-10-5);
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-15);
+  font-weight: 500;
+  line-height: var(--cc-line-height-auto);
+}
+
+.stepPreview {
+  grid-area: preview;
+  justify-self: end;
+  margin-top: 10px;
+}
+
+.stepPreview img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.stepAction {
+  grid-area: action;
+  justify-self: start;
+  min-width: 250px;
+}
+
+.stepsNote {
+  margin: 127px 0 0 77px;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-12);
+  font-weight: 500;
+  line-height: var(--cc-line-height-auto);
+}
+
+/* ===================== Tablette ===================== */
+@media (max-width: 1023px) {
+  .about {
+    padding-bottom: 65px;
+  }
+
+  .aboutGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .aboutTitle {
+    font-size: var(--cc-font-size-44);
+  }
+
+  .aboutSubtitle {
+    margin-top: var(--cc-space-4);
+    font-size: var(--cc-font-size-21);
+  }
+
+  .aboutText {
+    margin-top: 39px;
+    font-size: var(--cc-font-size-14);
+  }
+
+  .aboutPhoto {
+    height: 280px;
+    margin-top: 57px;
+  }
+
+  .aboutCaption {
+    display: none;
+  }
+
+  .stepsColumn {
+    padding-top: 45px;
+  }
+
+  .step {
+    grid-template-columns: 48px minmax(0, 352px) minmax(0, 1fr);
+    column-gap: 18px;
+    padding-bottom: 11px;
+  }
+
+  .step + .step {
+    margin-top: 11px;
+  }
+
+  .step::after {
+    left: 66px;
+  }
+
+  .step::before {
+    bottom: -35px;
+  }
+
+  .stepTitle {
+    margin-bottom: 10px;
+    font-size: var(--cc-font-size-21);
+  }
+
+  .stepText {
+    min-height: calc(3 * 1.26em);
+    margin-bottom: 64px;
+    font-size: var(--cc-font-size-13);
+  }
+
+  .stepPreview {
+    margin-top: var(--cc-space-2);
+  }
+
+  .stepPreview img {
+    width: 250px;
+  }
+
+  .stepAction {
+    min-width: 260px;
+  }
+
+  .stepsNote {
+    margin: 48px 0 0 66px;
+  }
+}
+
+/* ===================== Mobile Web ===================== */
+@media (max-width: 767px) {
+  .about {
+    padding-bottom: 63px;
+  }
+
+  .aboutTitle {
+    font-size: var(--cc-font-size-31);
+  }
+
+  .aboutSubtitle {
+    margin-top: var(--cc-space-2-5);
+    font-size: var(--cc-font-size-17);
+  }
+
+  .aboutText {
+    margin-top: 18px;
+  }
+
+  .aboutPhoto {
+    height: 238px;
+    margin-top: 42px;
+  }
+
+  .stepsColumn {
+    padding-top: 42px;
+  }
+
+  /* Mobile : titre, texte, aperçu 276×148 puis bouton ; pas de séparateur. */
+  .step {
+    grid-template-columns: 48px minmax(0, 1fr);
+    grid-template-areas:
+      'num title'
+      'num text'
+      'num preview'
+      'num action';
+    column-gap: 17px;
+    padding-bottom: 0;
+  }
+
+  .step + .step {
+    margin-top: 2px;
+  }
+
+  .step::after {
+    display: none;
+  }
+
+  .step::before {
+    bottom: -26px;
+  }
+
+  .stepTitle {
+    margin-bottom: 6px;
+    font-size: var(--cc-font-size-19);
+  }
+
+  .stepText {
+    margin-bottom: var(--cc-space-10-5);
+    font-size: var(--cc-font-size-12-5);
+  }
+
+  .stepPreview {
+    justify-self: start;
+    margin: 0 0 var(--cc-space-2);
+  }
+
+  .stepPreview img {
+    width: 276px;
+  }
+
+  .stepsNote {
+    margin: 34px 0 0 65px;
+  }
+}

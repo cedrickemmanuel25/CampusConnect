@@ -1,0 +1,44 @@
+.dialog {
+  width: min(var(--cc-layout-public-menu-width), calc(100vw - 2 * var(--cc-space-6)));
+  max-height: calc(100dvh - 2 * var(--cc-space-6));
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  background: var(--cc-color-surface-white);
+  border: var(--cc-border-hairline) solid var(--cc-color-border-subtle);
+  border-radius: var(--cc-radius-r14);
+  color: var(--cc-color-text-primary);
+}
+
+/* Maquette : aucune couche de fond derrière la superposition. */
+.dialog::backdrop {
+  background: transparent;
+}
+
+.dialog[open] {
+  animation: fade-in var(--cc-duration-base) var(--cc-easing-out);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.panel {
+  padding: calc(var(--cc-space-4) + var(--cc-space-0-5)) var(--cc-space-5) var(--cc-space-5);
+}
+
+.title {
+  margin: 0 0 var(--cc-space-2-5);
+  font-family: var(--cc-font-display);
+  font-size: var(--cc-font-size-22);
+  font-weight: 700;
+  line-height: var(--cc-line-height-auto);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cc-space-1-5);
+}

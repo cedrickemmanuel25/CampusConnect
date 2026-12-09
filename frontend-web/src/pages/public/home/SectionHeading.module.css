@@ -1,0 +1,18 @@
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--cc-space-3-5);
+  margin: 0;
+  color: var(--cc-color-brand-cobalt);
+  font-size: var(--cc-font-size-12);
+  font-weight: 700;
+  line-height: var(--cc-line-height-auto);
+}
+
+.bar {
+  flex: none;
+  width: 34px;
+  height: var(--cc-space-1);
+  background: var(--cc-color-brand-solar);
+  border-radius: var(--cc-radius-r2);
+}

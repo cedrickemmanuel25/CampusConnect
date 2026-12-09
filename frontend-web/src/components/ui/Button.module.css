@@ -1,0 +1,78 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--cc-space-2-5);
+  border: var(--cc-border-hairline) solid transparent;
+  border-radius: var(--cc-radius-sm);
+  font-family: var(--cc-font-body);
+  font-size: var(--cc-font-size-13);
+  font-weight: 700;
+  line-height: var(--cc-line-height-auto);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--cc-duration-base) var(--cc-easing-out),
+    border-color var(--cc-duration-base) var(--cc-easing-out),
+    color var(--cc-duration-base) var(--cc-easing-out);
+}
+
+.primary {
+  background: var(--cc-color-brand-cobalt);
+  color: var(--cc-color-text-on-brand);
+}
+
+.primary:hover {
+  background: var(--cc-color-interaction-cobalt-hover);
+}
+
+.primary:active {
+  background: var(--cc-color-interaction-cobalt-pressed);
+}
+
+.secondary {
+  background: var(--cc-color-surface-white);
+  border-color: var(--cc-color-border-subtle);
+  color: var(--cc-color-brand-cobalt);
+}
+
+.secondary:hover,
+.ghost:hover {
+  background: var(--cc-color-surface-blue-soft);
+}
+
+.ghost {
+  background: transparent;
+  color: var(--cc-color-brand-cobalt);
+}
+
+.h48 {
+  min-height: var(--cc-space-12);
+}
+
+.h46 {
+  min-height: calc(var(--cc-space-11) + var(--cc-space-0-5));
+}
+
+.h44 {
+  min-height: var(--cc-space-11);
+}
+
+.h42 {
+  min-height: calc(var(--cc-space-10) + var(--cc-space-0-5));
+}
+
+.h40 {
+  min-height: var(--cc-space-10);
+}
+
+.soft {
+  border-radius: var(--cc-radius-r7);
+}
+
+.block {
+  display: flex;
+  width: 100%;
+}

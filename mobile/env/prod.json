@@ -1,0 +1,6 @@
+{
+  "APP_ENV": "prod",
+  "API_BASE_URL": "https://api.example.invalid",
+  "API_PREFIX": "/api/v1",
+  "WEB_BASE_URL": "https://web.example.invalid"
+}

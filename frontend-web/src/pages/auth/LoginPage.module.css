@@ -1,0 +1,114 @@
+/* ACC-02 Web — espacements relevés sur 37:185 (carte 440 × 660, contenu 374 px). */
+.top {
+  margin-top: 5px;
+}
+
+.intro {
+  margin: 7px 0 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-14);
+  line-height: 18px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 25px;
+}
+
+.forgot {
+  align-self: flex-end;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: -3px;
+  color: var(--cc-color-brand-cobalt);
+  font-size: var(--cc-font-size-12);
+  font-weight: 700;
+  line-height: 15px;
+  text-decoration: none;
+}
+
+/* Le lien « oublié » et le message ont des écarts propres (13 / 7 / 8 px) dans la maquette. */
+.forgot + p {
+  margin-top: -9px;
+}
+.submit {
+  margin-top: -6px;
+}
+
+.join {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 10px;
+  min-height: 48px;
+  margin: 16px 0 0;
+  color: var(--cc-color-text-primary);
+  font-size: var(--cc-font-size-13);
+  line-height: 16px;
+}
+.joinLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--cc-color-brand-cobalt);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.help {
+  display: inline-flex;
+  align-self: center;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  margin-top: 2px;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-12);
+  line-height: 15px;
+  text-decoration: none;
+}
+.help svg {
+  color: var(--cc-color-text-tertiary);
+}
+
+.forgot:focus-visible,
+.joinLink:focus-visible,
+.help:focus-visible {
+  outline: 2px solid var(--cc-color-brand-cobalt);
+  outline-offset: 2px;
+  border-radius: var(--cc-radius-r2);
+}
+.forgot:hover,
+.joinLink:hover,
+.help:hover {
+  text-decoration: underline;
+}
+
+/* État « session » : contrôle d'une session existante (39:772). */
+.session {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 80px;
+  text-align: center;
+}
+.sessionTitle {
+  margin: 0;
+  color: var(--cc-color-text-primary);
+  font-family: var(--cc-font-display);
+  font-size: var(--cc-font-size-28);
+  font-weight: 700;
+  line-height: 35px;
+}
+.sessionText {
+  margin: 13px 0 38px;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-14);
+  line-height: 18px;
+}

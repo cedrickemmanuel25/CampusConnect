@@ -1,0 +1,120 @@
+/*
+ * PUB-05 — Aide publique. Mesures de l'export Figma (Desktop 1440 / Tablette 768 / Mobile Web 390).
+ * L'introduction de la maquette passe sous l'en-tête fixe : les retraits sont comptés depuis le bas de l'en-tête.
+ */
+.intro {
+  padding: 76px 0 14px;
+  text-align: center;
+}
+
+.accent {
+  display: block;
+  width: 44px;
+  height: var(--cc-space-1);
+  margin: 0 auto;
+  border-radius: var(--cc-radius-r2);
+  background: var(--cc-color-brand-solar);
+}
+
+.title {
+  margin: 17px 0 0;
+  color: var(--cc-color-text-primary);
+  font-family: var(--cc-font-display);
+  font-size: var(--cc-font-size-60);
+  font-weight: 700;
+  line-height: var(--cc-line-height-auto);
+}
+
+.lead {
+  margin: var(--cc-space-1) 0 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-17);
+  font-weight: 500;
+  line-height: var(--cc-line-height-auto);
+}
+
+/* « Recherche interactive P05-H » : 960 centré (Desktop), 704 (Tablette), 342 (Mobile Web). */
+.searchWrap {
+  width: min(960px, calc(100% - 64px));
+  margin: 0 auto;
+}
+
+/* « Besoin d'aide supplémentaire ? » */
+.more {
+  padding: 63px 0 33px;
+  text-align: center;
+}
+
+.moreText {
+  margin: 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-17);
+  font-weight: 500;
+  line-height: var(--cc-line-height-auto);
+}
+
+.moreLink {
+  display: inline-block;
+  margin-top: 23px;
+  color: var(--cc-color-brand-cobalt);
+  font-size: var(--cc-font-size-15);
+  font-weight: 700;
+  line-height: var(--cc-line-height-auto);
+  text-decoration: none;
+}
+
+.moreLink:hover {
+  text-decoration: underline;
+}
+
+/* ===================== Tablette ===================== */
+@media (max-width: 1023px) {
+  .intro {
+    padding: 92px 0 24px;
+  }
+
+  .title {
+    font-size: var(--cc-font-size-43);
+  }
+
+  .lead {
+    margin-top: var(--cc-space-2);
+  }
+
+  .more {
+    padding-top: 67px;
+  }
+}
+
+/* ===================== Mobile Web ===================== */
+@media (max-width: 767px) {
+  .intro {
+    padding: 48px 0 9px;
+  }
+
+  .title {
+    margin-top: 15px;
+    font-size: var(--cc-font-size-34);
+  }
+
+  .lead {
+    margin-top: 0;
+    font-size: var(--cc-font-size-14);
+  }
+
+  .searchWrap {
+    width: calc(100% - 48px);
+  }
+
+  .more {
+    padding: 53px 0 57px;
+  }
+
+  .moreText {
+    font-size: var(--cc-font-size-15);
+  }
+
+  .moreLink {
+    margin-top: 25px;
+  }
+}

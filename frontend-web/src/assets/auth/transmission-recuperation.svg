@@ -1,0 +1,30 @@
+<svg width="160" height="160" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Transmission / Animation" clip-path="url(#clip0_59_3322)">
+<circle id="Halo ext&#195;&#169;rieur" cx="80" cy="80" r="79.25" stroke-width="1.5" stroke="#C8D9FC"/>
+<circle id="Halo int&#195;&#169;rieur" cx="80" cy="80" r="67" fill="#EAF1FF"/>
+<circle id="Anneau" cx="80" cy="80" r="51.25" fill="white" stroke-width="1.5" stroke="#2563EB"/>
+<g id="Enveloppe">
+<g id="Enveloppe vectorielle">
+<g id="envelope">
+<path id="Vector" d="M108 63H52C48.134 63 45 66.134 45 70V100C45 103.866 48.134 107 52 107H108C111.866 107 115 103.866 115 100V70C115 66.134 111.866 63 108 63Z" fill="#2563EB"/>
+<path id="Vector_2" d="M50 69L75.8 87.1C78.6 89.1 81.4 89.1 84.2 87.1L110 69" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path id="Vector_3" d="M50 101L67 86M93 86L110 101" stroke-width="2.5" stroke-linecap="round" stroke="white"/>
+</g>
+<g id="recovery-accent">
+<path id="Vector_4" d="M109 68C113.418 68 117 64.4183 117 60C117 55.5817 113.418 52 109 52C104.582 52 101 55.5817 101 60C101 64.4183 104.582 68 109 68Z" fill="#F59E0B"/>
+</g>
+</g>
+</g>
+<circle id="Signal 0" cx="80" cy="6" r="4" fill="#F59E0B"/>
+<circle id="Signal 1" cx="144.086" cy="43" r="4" fill="#2563EB"/>
+<circle id="Signal 2" cx="144.086" cy="117" r="4" fill="#2563EB"/>
+<circle id="Signal 3" cx="80" cy="154" r="4" fill="#F59E0B"/>
+<circle id="Signal 4" cx="15.9141" cy="117" r="4" fill="#2563EB"/>
+<circle id="Signal 5" cx="15.9141" cy="43" r="4" fill="#2563EB"/>
+</g>
+<defs>
+<clipPath id="clip0_59_3322">
+<rect width="160" height="160" fill="white"/>
+</clipPath>
+</defs>
+</svg>

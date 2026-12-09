@@ -1,0 +1,324 @@
+## users — Identité globale (p182)
+C: email : VARCHAR(191) | password_hash : VARCHAR(255) | first_name : VARCHAR(100) | last_name : VARCHAR(100) | phone : VARCHAR(32) ? | status : VARCHAR(24) | email_verified_at : DATETIME(6) ?
+K: UQ(email)
+## institutions — Établissement (p182)
+C: code : VARCHAR(32) | name : VARCHAR(191) | type : VARCHAR(32) | city : VARCHAR(100) | contact_email : VARCHAR(191) | status : VARCHAR(24)
+K: UQ(code)
+## institution_settings — Configuration locale (p182)
+C: institution_id : BIGINT UNSIGNED | timezone : VARCHAR(64) | settings : JSON
+K: institution_id → institutions.id | UQ(institution_id,id) | UQ(institution_id)
+## institution_users — Rattachement (p182)
+C: institution_id : BIGINT UNSIGNED | user_id : BIGINT UNSIGNED | status : VARCHAR(24)
+K: institution_id → institutions.id | user_id → users.id | UQ(institution_id,id) | UQ(institution_id,user_id)
+## roles — Catalogue de rôles (p182)
+C: code : VARCHAR(64) | label : VARCHAR(100) | scope : VARCHAR(16)
+K: UQ(code)
+## permissions — Catalogue de (p182)
+C: code : VARCHAR(100) | description : VARCHAR(255)
+K: UQ(code)
+## permissions —  (p182)
+C: 
+K: 
+## role_permissions — Permissions du rôle (p182)
+C: role_id : BIGINT UNSIGNED | permission_id : BIGINT UNSIGNED
+K: role_id → roles.id | permission_id → permissions.id | UQ(role_id,permission_id)
+## role_assignments — Habilitation locale (p182)
+C: institution_id : BIGINT UNSIGNED | membership_id : BIGINT UNSIGNED | role_id : BIGINT UNSIGNED | scope_data : JSON ? | expires_at : DATETIME(6) ?
+K: institution_id → institutions.id | (institution_id, membership_id) → | institution_users(institution_id,id) | role_id → roles.id | UQ(institution_id,id) | IDX(institution_id,membership_id)
+## central_assignments — Habilitation centrale (p182)
+C: user_id : BIGINT UNSIGNED | role_id : BIGINT UNSIGNED | expires_at : DATETIME(6) ?
+K: user_id → users.id | role_id → roles.id | UQ(user_id,role_id)
+## invitations — Invitation nominative Organisation et scolarité (p183)
+C: institution_id : BIGINT UNSIGNED | email : VARCHAR(191) | token_hash : VARCHAR(255) | role_id : BIGINT UNSIGNED | expires_at : DATETIME(6) | used_at : DATETIME(6) ?
+K: institution_id → institutions.id | role_id → roles.id | UQ(institution_id,id) | UQ(token_hash)
+## faculties — Faculté (p183)
+C: institution_id : BIGINT UNSIGNED | code : VARCHAR(32) | name : VARCHAR(191) | status : VARCHAR(24)
+K: institution_id → institutions.id | UQ(institution_id,id) | UQ(institution_id,code)
+## departments — Département (p183)
+C: institution_id : BIGINT UNSIGNED | faculty_id : BIGINT UNSIGNED ? | code : VARCHAR(32) | name : VARCHAR(191) | status : VARCHAR(24)
+K: institution_id → institutions.id | (institution_id, faculty_id) → | faculties(institution_id,id) | UQ(institution_id,id) | UQ(institution_id,code)
+## programs — Filière (p183)
+C: institution_id : BIGINT UNSIGNED | department_id : BIGINT UNSIGNED | code : VARCHAR(32) | name : VARCHAR(191) | diploma : VARCHAR(100) | status : VARCHAR(24)
+K: institution_id → institutions.id | (institution_id, department_id) → | departments(institution_id,id) | UQ(institution_id,id) | UQ(institution_id,code)
+## academic_levels — Niveau (p183)
+C: institution_id : BIGINT UNSIGNED | code : VARCHAR(32) | name : VARCHAR(100)
+K: institution_id → institutions.id | UQ(institution_id,id) | UQ(institution_id,code)
+## academic_years — Année académique (p183)
+C: institution_id : BIGINT UNSIGNED | code : VARCHAR(32) | starts_on : DATE | ends_on : DATE | status : VARCHAR(24)
+K: institution_id → institutions.id | UQ(institution_id,id) | UQ(institution_id,code)
+## semesters — Semestre (p183)
+C: institution_id : BIGINT UNSIGNED | year_id : BIGINT UNSIGNED | code : VARCHAR(32) | starts_on : DATE | ends_on : DATE
+K: institution_id → institutions.id | (institution_id, year_id) → | academic_years(institution_id,id) | UQ(institution_id,id) | UQ(institution_id,year_id,code)
+## curricula — Version de programme (p183)
+C: institution_id : BIGINT UNSIGNED | program_id : BIGINT UNSIGNED | level_id : BIGINT UNSIGNED | revision : INT UNSIGNED | status : VARCHAR(24)
+K: institution_id → institutions.id | (institution_id, program_id) → | programs(institution_id,id) | (institution_id, level_id) → | academic_levels(institution_id,id) | UQ(institution_id,id) | UQ(institution_id,program_id,level_id,revision)
+## teaching_units — Unité d’enseignement (p183)
+C: institution_id : BIGINT UNSIGNED | curriculum_id : BIGINT UNSIGNED | code : VARCHAR(32) | name : VARCHAR(191) | semester_number : INT UNSIGNED
+K: institution_id → institutions.id | (institution_id, curriculum_id) → | curricula(institution_id,id) | UQ(institution_id,id) | UQ(institution_id,curriculum_id,code)
+## subjects — Matière de catalogue (p184)
+C: institution_id : BIGINT UNSIGNED | code : VARCHAR(32) | name : VARCHAR(191)
+K: institution_id → institutions.id | UQ(institution_id,id) | UQ(institution_id,code)
+## curriculum_subjects — Matière du programme (p184)
+C: institution_id : BIGINT UNSIGNED | unit_id : BIGINT UNSIGNED | subject_id : BIGINT UNSIGNED | credits : DECIMAL(9,3) | coefficient : DECIMAL(9,3)
+K: institution_id → institutions.id | (institution_id, unit_id) → | teaching_units(institution_id,id) | (institution_id, subject_id) → | subjects(institution_id,id) | UQ(institution_id,id) | UQ(institution_id,unit_id,subject_id)
+## classes — Groupe annuel (p184)
+C: institution_id : BIGINT UNSIGNED | year_id : BIGINT UNSIGNED | curriculum_id : BIGINT UNSIGNED | code : VARCHAR(32) | capacity : INT UNSIGNED ? | status : VARCHAR(24)
+K: institution_id → institutions.id | (institution_id, year_id) → | academic_years(institution_id,id) | (institution_id, curriculum_id) → | curricula(institution_id,id) | UQ(institution_id,id) | UQ(institution_id,year_id,code)
+## students — Dossier étudiant (p184)
+C: institution_id : BIGINT UNSIGNED | membership_id : BIGINT UNSIGNED ? | matricule : VARCHAR(64) | first_name : VARCHAR(100) | last_name : VARCHAR(100) | source_ref : VARCHAR(100) ? | status : VARCHAR(24)
+K: institution_id → institutions.id | (institution_id, membership_id) → | institution_users(institution_id,id) | UQ(institution_id,id) | UQ(institution_id,matricule) | UQ(institution_id,membership_id) | UQ(institution_id,source_ref)
+## teachers — Profil enseignant (p184)
+C: institution_id : BIGINT UNSIGNED | membership_id : BIGINT UNSIGNED | professional_code : VARCHAR(64) ? | speciality : VARCHAR(191) ? | status : VARCHAR(24)
+K: institution_id → institutions.id | (institution_id, membership_id) → | institution_users(institution_id,id) | UQ(institution_id,id) | UQ(institution_id,membership_id)
+## enrollments — Inscription (p184)
+C: institution_id : BIGINT UNSIGNED | student_id : BIGINT UNSIGNED | class_id : BIGINT UNSIGNED | starts_on : DATE | ends_on : DATE ? | status : VARCHAR(24)
+K: institution_id → institutions.id | (institution_id, student_id) → | students(institution_id,id) | (institution_id, class_id) → | classes(institution_id,id) | UQ(institution_id,id) | UQ(institution_id,student_id,class_id) | IDX(institution_id,class_id,status)
+## course_assignments — Affectation (p184)
+C: institution_id : BIGINT UNSIGNED | class_id : BIGINT UNSIGNED | curriculum_subject_id : BIGINT UNSIGNED | teacher_id : BIGINT UNSIGNED | semester_id : BIGINT UNSIGNED | hours : DECIMAL(9,3) | status : VARCHAR(24)
+K: institution_id → institutions.id | (institution_id, class_id) → | classes(institution_id,id) | (institution_id, curriculum_subject_id) | → | curriculum_subjects(institution_id,id) | (institution_id, teacher_id) → | teachers(institution_id,id) | (institution_id, semester_id) → | semesters(institution_id,id) | UQ(institution_id,id) | IDX(institution_id,class_id,semester_id) | IDX(institution_id,teacher_id,semester_id)
+## classrooms — Salle (p185)
+C: institution_id : BIGINT UNSIGNED | code : VARCHAR(32) | capacity : INT UNSIGNED | status : VARCHAR(24)
+K: institution_id → institutions.id | UQ(institution_id,id) | UQ(institution_id,code)
+## schedules — Séance Évaluations, notes et (p185)
+C: institution_id : BIGINT UNSIGNED | assignment_id : BIGINT UNSIGNED | classroom_id : BIGINT UNSIGNED ? | starts_at : DATETIME(6) | ends_at : DATETIME(6) | type : VARCHAR(24) | remote_url : VARCHAR(500) ? | status : VARCHAR(24) | revision : INT UNSIGNED | pédagogie
+K: institution_id → institutions.id | (institution_id, assignment_id) → | course_assignments(institution_id,id) | (institution_id, classroom_id) → | classrooms(institution_id,id) | UQ(institution_id,id) | IDX(institution_id,classroom_id,starts_at) | IDX(institution_id,assignment_id,starts_at)
+## grading_rules — Règlement versionné (p185)
+C: institution_id : BIGINT UNSIGNED | curriculum_id : BIGINT UNSIGNED | revision : INT UNSIGNED | rule_data : JSON | status : VARCHAR(24)
+K: institution_id → institutions.id | (institution_id, curriculum_id) → | curricula(institution_id,id) | UQ(institution_id,id) | UQ(institution_id,curriculum_id,revision)
+## assessments — Évaluation (p185)
+C: institution_id : BIGINT UNSIGNED | assignment_id : BIGINT UNSIGNED | schedule_id : BIGINT UNSIGNED ? | title : VARCHAR(191) | max_score : DECIMAL(9,3) | weight : DECIMAL(9,3) | session : VARCHAR(32) | mode : VARCHAR(24) | status : VARCHAR(24) | opens_at : DATETIME(6) ? | closes_at : DATETIME(6) ? | duration_minutes : INT UNSIGNED ?
+K: institution_id → institutions.id | (institution_id, assignment_id) → | course_assignments(institution_id,id) | (institution_id, schedule_id) → | schedules(institution_id,id) | UQ(institution_id,id) | IDX(institution_id,assignment_id,status)
+## grade_batches — Lot de notes (p185)
+C: institution_id : BIGINT UNSIGNED | assessment_id : BIGINT UNSIGNED | status : VARCHAR(24) | revision : INT UNSIGNED | submitted_by : BIGINT UNSIGNED ? | validated_by : BIGINT UNSIGNED ? | validated_at : DATETIME(6) ? | published_at : DATETIME(6) ?
+K: institution_id → institutions.id | (institution_id, assessment_id) → | assessments(institution_id,id) | (institution_id, submitted_by) → | institution_users(institution_id,id) | (institution_id, validated_by) → | institution_users(institution_id,id) | UQ(institution_id,id) | UQ(institution_id,assessment_id)
+## grades — Note courante (p186)
+C: institution_id : BIGINT UNSIGNED | batch_id : BIGINT UNSIGNED | enrollment_id : BIGINT UNSIGNED | score : DECIMAL(9,3) ? | absence_status : VARCHAR(24) | revision : INT UNSIGNED | entered_by : BIGINT UNSIGNED
+K: institution_id → institutions.id | (institution_id, batch_id) → | grade_batches(institution_id,id) | (institution_id, enrollment_id) → | enrollments(institution_id,id) | (institution_id, entered_by) → | institution_users(institution_id,id) | UQ(institution_id,id) | UQ(institution_id,batch_id,enrollment_id)
+## grade_corrections — Demande et historique de correction (p186)
+C: institution_id : BIGINT UNSIGNED | grade_id : BIGINT UNSIGNED | requested_by : BIGINT UNSIGNED | decided_by : BIGINT UNSIGNED ? | old_score : DECIMAL(9,3) ? | new_score : DECIMAL(9,3) ? | old_absence : VARCHAR(24) | new_absence : VARCHAR(24) | reason : TEXT | status : VARCHAR(24) | decided_at : DATETIME(6) ?
+K: institution_id → institutions.id | (institution_id, grade_id) → | grades(institution_id,id) | (institution_id, requested_by) → | institution_users(institution_id,id) | (institution_id, decided_by) → | institution_users(institution_id,id) | UQ(institution_id,id) | IDX(institution_id,grade_id,created_at)
+## result_publications — Instantané publié / relevé (p186)
+C: institution_id : BIGINT UNSIGNED | enrollment_id : BIGINT UNSIGNED | semester_id : BIGINT UNSIGNED | rule_id : BIGINT UNSIGNED | revision : INT UNSIGNED | result_data : JSON | published_at : DATETIME(6) | published_by : BIGINT UNSIGNED | file_id : BIGINT UNSIGNED ?
+K: institution_id → institutions.id | (institution_id, enrollment_id) → | enrollments(institution_id,id) | (institution_id, semester_id) → | semesters(institution_id,id) | (institution_id, rule_id) → | grading_rules(institution_id,id) | (institution_id, published_by) → | institution_users(institution_id,id) | file_id → files.id | UQ(institution_id,id) | UQ(institution_id,enrollment_id,semester_id,revision)
+## quiz_questions — Question d’évaluation (p186)
+C: institution_id : BIGINT UNSIGNED | assessment_id : BIGINT UNSIGNED | position : INT UNSIGNED | kind : VARCHAR(24) | prompt : TEXT | options : JSON ? | answer_key : JSON ? | points : DECIMAL(9,3)
+K: institution_id → institutions.id | (institution_id, assessment_id) → | assessments(institution_id,id) | UQ(institution_id,id) | UQ(institution_id,assessment_id,position)
+## quiz_attempts — Tentative (p186)
+C: institution_id : BIGINT UNSIGNED | assessment_id : BIGINT UNSIGNED | enrollment_id : BIGINT UNSIGNED | started_at : DATETIME(6) | deadline_at : DATETIME(6) | submitted_at : DATETIME(6) ? | status : VARCHAR(24) | score : DECIMAL(9,3) ?
+K: institution_id → institutions.id | (institution_id, assessment_id) → | assessments(institution_id,id) | (institution_id, enrollment_id) → | enrollments(institution_id,id) | UQ(institution_id,id) | UQ(institution_id,assessment_id,enrollment_id)
+## quiz_answers — Réponse (p187)
+C: institution_id : BIGINT UNSIGNED | attempt_id : BIGINT UNSIGNED | question_id : BIGINT UNSIGNED | answer_data : JSON | score : DECIMAL(9,3) ?
+K: institution_id → institutions.id | (institution_id, attempt_id) → | quiz_attempts(institution_id,id) | (institution_id, question_id) → | quiz_questions(institution_id,id) | UQ(institution_id,id) | UQ(institution_id,attempt_id,question_id)
+## files — Objet privé et métadonnées (p187)
+C: institution_id : BIGINT UNSIGNED ? | owner_user_id : BIGINT UNSIGNED | storage_key : VARCHAR(191) | original_name : VARCHAR(191) | mime : VARCHAR(100) | size_bytes : BIGINT UNSIGNED | scan_status : VARCHAR(24)
+K: institution_id → institutions.id | owner_user_id → users.id | UQ(storage_key) | IDX(institution_id,owner_user_id)
+## teaching_resources — Support ou devoir (p187)
+C: institution_id : BIGINT UNSIGNED | assignment_id : BIGINT UNSIGNED | author_id : BIGINT UNSIGNED | title : VARCHAR(191) | description : TEXT | kind : VARCHAR(24) | file_id : BIGINT UNSIGNED ? | external_url : VARCHAR(500) ? | status : VARCHAR(24) | revision : INT UNSIGNED | due_at : DATETIME(6) ?
+K: institution_id → institutions.id | (institution_id, assignment_id) → | course_assignments(institution_id,id) | (institution_id, author_id) → | institution_users(institution_id,id) | file_id → files.id | UQ(institution_id,id) | IDX(institution_id,assignment_id,status)
+## resource_submissions — Remise de devoir (p187)
+C: institution_id : BIGINT UNSIGNED | resource_id : BIGINT UNSIGNED | enrollment_id : BIGINT UNSIGNED | file_id : BIGINT UNSIGNED | submitted_at : DATETIME(6) | feedback : TEXT ?
+K: institution_id → institutions.id | (institution_id, resource_id) → | teaching_resources(institution_id,id) | (institution_id, enrollment_id) → | enrollments(institution_id,id) | file_id → files.id | UQ(institution_id,id) | UQ(institution_id,resource_id,enrollment_id)
+## library_items — Notice documentaire (p187)
+C: institution_id : BIGINT UNSIGNED | title : VARCHAR(191) | author : VARCHAR(191) | domain : VARCHAR(100) | license : VARCHAR(191) | file_id : BIGINT UNSIGNED ? | external_url : VARCHAR(500) ? | access_rule : JSON | status : VARCHAR(24)
+K: institution_id → institutions.id | file_id → files.id | UQ(institution_id,id) | IDX(institution_id,title)
+## community_groups — Groupe communautaire (p188)
+C: institution_id : BIGINT UNSIGNED | class_id : BIGINT UNSIGNED ? | program_id : BIGINT UNSIGNED ? | level_id : BIGINT UNSIGNED ? | name : VARCHAR(191) | visibility : VARCHAR(24) | kind : VARCHAR(24) | status : VARCHAR(24)
+K: institution_id → institutions.id | (institution_id, class_id) → | classes(institution_id,id) | (institution_id, program_id) → | programs(institution_id,id) | (institution_id, level_id) → | academic_levels(institution_id,id) | UQ(institution_id,id) | IDX(institution_id,kind,status)
+## group_members — Adhésion (p188)
+C: institution_id : BIGINT UNSIGNED | group_id : BIGINT UNSIGNED | membership_id : BIGINT UNSIGNED | status : VARCHAR(24)
+K: institution_id → institutions.id | (institution_id, group_id) → | community_groups(institution_id,id) | (institution_id, membership_id) → | institution_users(institution_id,id) | UQ(institution_id,id) | UQ(institution_id,group_id,membership_id)
+## posts — Publication (p188)
+C: institution_id : BIGINT UNSIGNED | group_id : BIGINT UNSIGNED | author_id : BIGINT UNSIGNED | kind : VARCHAR(24) | body : TEXT | file_id : BIGINT UNSIGNED ? | status : VARCHAR(24)
+K: institution_id → institutions.id | (institution_id, group_id) → | community_groups(institution_id,id) | (institution_id, author_id) → | institution_users(institution_id,id) | file_id → files.id | UQ(institution_id,id) | IDX(institution_id,group_id,created_at)
+## comments — Commentaire (p188)
+C: institution_id : BIGINT UNSIGNED | post_id : BIGINT UNSIGNED | author_id : BIGINT UNSIGNED | body : TEXT | status : VARCHAR(24)
+K: institution_id → institutions.id | (institution_id, post_id) → | posts(institution_id,id) | (institution_id, author_id) → | institution_users(institution_id,id) | UQ(institution_id,id) | IDX(institution_id,post_id,created_at)
+## reactions — Réaction (p188)
+C: institution_id : BIGINT UNSIGNED | post_id : BIGINT UNSIGNED | membership_id : BIGINT UNSIGNED | kind : VARCHAR(24)
+K: institution_id → institutions.id | (institution_id, post_id) → | posts(institution_id,id) | (institution_id, membership_id) → | institution_users(institution_id,id) | UQ(institution_id,id) | UQ(institution_id,post_id,membership_id,kind)
+## conversations — Conversation (p188)
+C: institution_id : BIGINT UNSIGNED | group_id : BIGINT UNSIGNED ? | kind : VARCHAR(24) | private_pair_key : VARCHAR(191) ? | status : VARCHAR(24)
+K: institution_id → institutions.id | (institution_id, group_id) → | community_groups(institution_id,id) | UQ(institution_id,id) | UQ(institution_id,private_pair_key)
+## conversation_members — Participant (p189)
+C: institution_id : BIGINT UNSIGNED | conversation_id : BIGINT UNSIGNED | membership_id : BIGINT UNSIGNED | status : VARCHAR(24) | last_read_at : DATETIME(6) ?
+K: institution_id → institutions.id | (institution_id, conversation_id) → | conversations(institution_id,id) | (institution_id, membership_id) → | institution_users(institution_id,id) | UQ(institution_id,id) | UQ(institution_id,conversation_id,membership_id)
+## messages — Message (p189)
+C: institution_id : BIGINT UNSIGNED | conversation_id : BIGINT UNSIGNED | sender_id : BIGINT UNSIGNED | body : TEXT ? | file_id : BIGINT UNSIGNED ? | client_key : VARCHAR(64) | status : VARCHAR(24)
+K: institution_id → institutions.id | (institution_id, conversation_id) → | conversations(institution_id,id) | (institution_id, sender_id) → | institution_users(institution_id,id) | file_id → files.id | UQ(institution_id,id) | UQ(institution_id,conversation_id,sender_id,client_key) | IDX(institution_id,conversation_id,created_at)
+## contact_blocks — Blocage (p189)
+C: institution_id : BIGINT UNSIGNED | blocker_id : BIGINT UNSIGNED | blocked_id : BIGINT UNSIGNED
+K: institution_id → institutions.id | (institution_id, blocker_id) → | institution_users(institution_id,id) | (institution_id, blocked_id) → | institution_users(institution_id,id) | UQ(institution_id,id) | UQ(institution_id,blocker_id,blocked_id)
+## moderation_reports — Signalement (p189)
+C: institution_id : BIGINT UNSIGNED | reporter_id : BIGINT UNSIGNED | target_type : VARCHAR(32) | target_id : BIGINT UNSIGNED | reason : TEXT | assigned_to : BIGINT UNSIGNED ? | status : VARCHAR(24) | decision : TEXT ?
+K: institution_id → institutions.id | (institution_id, reporter_id) → | institution_users(institution_id,id) | (institution_id, assigned_to) → | institution_users(institution_id,id) | UQ(institution_id,id) | IDX(institution_id,status,created_at)
+## announcements — Annonce et audience (p189)
+C: institution_id : BIGINT UNSIGNED ? | class_id : BIGINT UNSIGNED ? | author_id : BIGINT UNSIGNED | title : VARCHAR(191) | body : TEXT | audience : VARCHAR(24) | status : VARCHAR(24) | published_at : DATETIME(6) ? | expires_at : DATETIME(6) ?
+K: institution_id → institutions.id | class_id → classes.id | author_id → users.id | IDX(institution_id,status,published_at)
+## events — Événement (p190)
+C: institution_id : BIGINT UNSIGNED | class_id : BIGINT UNSIGNED ? | organizer_id : BIGINT UNSIGNED | title : VARCHAR(191) | description : TEXT | venue : VARCHAR(255) | starts_at : DATETIME(6) | ends_at : DATETIME(6) | capacity : INT UNSIGNED ? | registration_closes_at : DATETIME(6) ? | status : VARCHAR(24)
+K: institution_id → institutions.id | (institution_id, class_id) → | classes(institution_id,id) | (institution_id, organizer_id) → | institution_users(institution_id,id) | UQ(institution_id,id) | IDX(institution_id,starts_at)
+## event_registrations — Inscription événement Insertion professionnelle (p190)
+C: institution_id : BIGINT UNSIGNED | event_id : BIGINT UNSIGNED | membership_id : BIGINT UNSIGNED | status : VARCHAR(24)
+K: institution_id → institutions.id | (institution_id, event_id) → | events(institution_id,id) | (institution_id, membership_id) → | institution_users(institution_id,id) | UQ(institution_id,id) | UQ(institution_id,event_id,membership_id)
+## companies — Entreprise vérifiée (p190)
+C: name : VARCHAR(191) | registration_ref : VARCHAR(100) ? | contact_email : VARCHAR(191) | status : VARCHAR(24) | verified_by : BIGINT UNSIGNED ? | verified_at : DATETIME(6) ?
+K: verified_by → users.id | IDX(status,name)
+## company_users — Recruteur habilité (p190)
+C: company_id : BIGINT UNSIGNED | user_id : BIGINT UNSIGNED | status : VARCHAR(24)
+K: company_id → companies.id | user_id → users.id | UQ(company_id,user_id)
+## professional_profiles — Profil professionnel privé (p190)
+C: user_id : BIGINT UNSIGNED | headline : VARCHAR(191) | skills : JSON | summary : TEXT ?
+K: user_id → users.id | UQ(user_id)
+## resumes — CV versionné (p190)
+C: user_id : BIGINT UNSIGNED | file_id : BIGINT UNSIGNED | label : VARCHAR(191) | revision : INT UNSIGNED
+K: user_id → users.id | file_id → files.id | IDX(user_id,created_at)
+## offers — Offre de stage ou emploi (p190)
+C: company_id : BIGINT UNSIGNED | author_id : BIGINT UNSIGNED | title : VARCHAR(191) | kind : VARCHAR(24) | location : VARCHAR(191) | description : TEXT | expires_at : DATETIME(6) | status : VARCHAR(24) | external_url : VARCHAR(500) ?
+K: company_id → companies.id | author_id → users.id | IDX(status,expires_at)
+## applications — Candidature (p191)
+C: offer_id : BIGINT UNSIGNED | user_id : BIGINT UNSIGNED | resume_id : BIGINT UNSIGNED | profile_snapshot : JSON | message : TEXT ? | consent_at : DATETIME(6) | status : VARCHAR(24)
+K: offer_id → offers.id | user_id → users.id | resume_id → resumes.id | UQ(offer_id,user_id)
+## application_events — Historique candidature (p191)
+C: application_id : BIGINT UNSIGNED | actor_id : BIGINT UNSIGNED | status : VARCHAR(24) | comment : TEXT ?
+K: application_id → applications.id | actor_id → users.id | IDX(application_id,created_at)
+## career_guides — Conseil professionnel Services, exploitation (p191)
+C: author_id : BIGINT UNSIGNED | title : VARCHAR(191) | body : TEXT | status : VARCHAR(24) | et notifications
+K: author_id → users.id | IDX(status,created_at)
+## service_types — Type de demande (p191)
+C: institution_id : BIGINT UNSIGNED | code : VARCHAR(32) | name : VARCHAR(191) | requirements : JSON | active : BOOLEAN
+K: institution_id → institutions.id | UQ(institution_id,id) | UQ(institution_id,code)
+## service_requests — Demande administrative (p191)
+C: institution_id : BIGINT UNSIGNED | service_type_id : BIGINT UNSIGNED | requester_id : BIGINT UNSIGNED | assigned_to : BIGINT UNSIGNED ? | reference : VARCHAR(64) | description : TEXT | status : VARCHAR(24) | appointment_at : DATETIME(6) ? | result_file_id : BIGINT UNSIGNED ?
+K: institution_id → institutions.id | (institution_id, service_type_id) → | service_types(institution_id,id) | (institution_id, requester_id) → | institution_users(institution_id,id) | (institution_id, assigned_to) → | institution_users(institution_id,id) | result_file_id → files.id | UQ(institution_id,id) | UQ(institution_id,reference) | IDX(institution_id,assigned_to,status)
+## request_attachments — Pièce d’une demande (p191)
+C: institution_id : BIGINT UNSIGNED | request_id : BIGINT UNSIGNED | file_id : BIGINT UNSIGNED
+K: institution_id → institutions.id | (institution_id, request_id) → | service_requests(institution_id,id) | file_id → files.id | UQ(institution_id,id) | UQ(institution_id,request_id,file_id)
+## request_events — Transition de demande (p191)
+C: institution_id : BIGINT UNSIGNED | request_id : BIGINT UNSIGNED | actor_id : BIGINT UNSIGNED | status : VARCHAR(24) | reason : TEXT ? | visibility : VARCHAR(24)
+K: institution_id → institutions.id | (institution_id, request_id) → | service_requests(institution_id,id) | (institution_id, actor_id) → | institution_users(institution_id,id) | UQ(institution_id,id) | IDX(institution_id,request_id,created_at)
+## notifications — Alerte interne (p192)
+C: institution_id : BIGINT UNSIGNED ? | user_id : BIGINT UNSIGNED | event_key : VARCHAR(191) | kind : VARCHAR(32) | target_type : VARCHAR(32) | target_id : BIGINT UNSIGNED | read_at : DATETIME(6) ?
+K: institution_id → institutions.id | user_id → users.id | UQ(user_id,event_key) | IDX(user_id,read_at,created_at)
+## notification_preferences — Préférence canal (p192)
+C: user_id : BIGINT UNSIGNED | kind : VARCHAR(32) | channel : VARCHAR(24) | enabled : BOOLEAN
+K: user_id → users.id | UQ(user_id,kind,channel)
+## device_tokens — Appareil push (p192)
+C: user_id : BIGINT UNSIGNED | token : VARCHAR(255) | platform : VARCHAR(24) | revoked_at : DATETIME(6) ?
+K: user_id → users.id | UQ(token)
+## outbox_events — Événement métier à traiter (p192)
+C: institution_id : BIGINT UNSIGNED ? | event_key : VARCHAR(191) | kind : VARCHAR(64) | payload : JSON | status : VARCHAR(24) | available_at : DATETIME(6)
+K: institution_id → institutions.id | UQ(event_key) | IDX(status,available_at)
+## notification_deliveries — Livraison externe (p192)
+C: notification_id : BIGINT UNSIGNED | channel : VARCHAR(24) | status : VARCHAR(24) | attempts : INT UNSIGNED | last_error : VARCHAR(255) ?
+K: notification_id → notifications.id | UQ(notification_id,channel)
+## support_tickets — Ticket support (p192)
+C: institution_id : BIGINT UNSIGNED ? | requester_id : BIGINT UNSIGNED | assigned_to : BIGINT UNSIGNED ? | reference : VARCHAR(64) | category : VARCHAR(32) | priority : VARCHAR(8) | subject : VARCHAR(191) | status : VARCHAR(24)
+K: institution_id → institutions.id | requester_id → users.id | assigned_to → users.id | UQ(reference) | IDX(institution_id,status)
+## ticket_events — Réponse et transition (p192)
+C: ticket_id : BIGINT UNSIGNED | actor_id : BIGINT UNSIGNED | body : TEXT | status : VARCHAR(24) | visibility : VARCHAR(24) | file_id : BIGINT UNSIGNED ?
+K: ticket_id → support_tickets.id | actor_id → users.id | file_id → files.id | IDX(ticket_id,created_at)
+## audit_logs — Journal en ajout seul (p192)
+C: institution_id : BIGINT UNSIGNED ? | actor_id : BIGINT UNSIGNED ? | action : VARCHAR(100) | object_type : VARCHAR(64) | object_id : BIGINT UNSIGNED ? | reason : TEXT ? | details : JSON | request_id : VARCHAR(64)
+K: institution_id → institutions.id | actor_id → users.id | IDX(institution_id,created_at) | IDX(actor_id,created_at)
+## import_jobs — Import contrôlé (p193)
+C: institution_id : BIGINT UNSIGNED | actor_id : BIGINT UNSIGNED | source_file_id : BIGINT UNSIGNED | source_hash : VARCHAR(64) | status : VARCHAR(24) | summary : JSON
+K: institution_id → institutions.id | (institution_id, actor_id) → | institution_users(institution_id,id) | source_file_id → files.id | UQ(institution_id,id) | UQ(institution_id,source_hash)
+## import_rows — Ligne import et anomalie (p193)
+C: institution_id : BIGINT UNSIGNED | job_id : BIGINT UNSIGNED | row_number : INT UNSIGNED | source_ref : VARCHAR(100) ? | status : VARCHAR(24) | errors : JSON ?
+K: institution_id → institutions.id | (institution_id, job_id) → | import_jobs(institution_id,id) | UQ(institution_id,id) | UQ(institution_id,job_id,row_number)
+## idempotency_keys — Reprise de requête Site public et prise (p193)
+C: user_id : BIGINT UNSIGNED | route_key : VARCHAR(191) | client_key : VARCHAR(100) | request_hash : VARCHAR(64) | response_data : JSON | expires_at : DATETIME(6) | de contact
+K: user_id → users.id | UQ(user_id,route_key,client_key)
+## public_contact_requests — Demande de démonstration / contact Statuts fiche : draft, published, actif de l’établissement est aléatoire et non consultable formulaire ; le hash du contenu Les informations de contact (p193)
+C: reference : VARCHAR(64) | request_key_hash : CHAR(64) | payload_hash : CHAR(64) | name : VARCHAR(191) | email : VARCHAR(191) | organization : VARCHAR(191) ? | job_title : VARCHAR(100) ? | kind : VARCHAR(32) | message : TEXT | status : VARCHAR(24) | assignee_id : BIGINT UNSIGNED ? | revision : INT UNSIGNED | closed_at : DATETIME(6) ? | withdrawn ; statut contact : new, | vérifié à chaque lecture publique. Une | publiquement. La clé de soumission | vérifie les rejouements et interdit | sont conservées selon la durée approuvée,
+K: assignee_id → users.id | UQ(reference) ; | UQ(request_key_hash) ; | IDX(status,created_at) ; | IDX(assignee_id,status) | in_progress, closed, spam. L’état | référence de contact est | est fournie aléatoirement par le | la réutilisation incohérente (409). | puis supprimées selon une
+## permissions — procédure auditée. Les permissions publiques sont des assets (p193)
+C: de publication et traitement | approuvés, jamais une URL de document
+K: sont distinctes. Les ressources | scolaire privé.
+## campuses — Site géographique (p194)
+C: institution_id : BIGINT UNSIGNED | code : VARCHAR(32) | name : VARCHAR(191) | city : VARCHAR(100) | address : VARCHAR(255) | timezone : VARCHAR(64) | status : VARCHAR(24) | revision : INT UNSIGNED
+K: institution_id → institutions.id | UQ(institution_id,id) | UQ(institution_id,code)
+## program_campuses — Formation offerte sur un site (p194)
+C: institution_id : BIGINT UNSIGNED | program_id : BIGINT UNSIGNED | campus_id : BIGINT UNSIGNED | status : VARCHAR(24)
+K: institution_id → institutions.id | (institution_id, program_id) → | programs(institution_id,id) | (institution_id, campus_id) → | campuses(institution_id,id) | UQ(institution_id,id) | UQ(institution_id,program_id,campus_id)
+## class_campuses — Site principal du groupe annuel (p194)
+C: institution_id : BIGINT UNSIGNED | class_id : BIGINT UNSIGNED | campus_id : BIGINT UNSIGNED
+K: institution_id → institutions.id | (institution_id, class_id) → | classes(institution_id,id) | (institution_id, campus_id) → | campuses(institution_id,id) | UQ(institution_id,id) | UQ(institution_id,class_id)
+## classroom_campuses — Localisation de la salle (p194)
+C: institution_id : BIGINT UNSIGNED | classroom_id : BIGINT UNSIGNED | campus_id : BIGINT UNSIGNED
+K: institution_id → institutions.id | (institution_id, classroom_id) → | classrooms(institution_id,id) | (institution_id, campus_id) → | campuses(institution_id,id) | UQ(institution_id,id) | UQ(institution_id,classroom_id)
+## campus_travel_times — Temps minimal entre sites (p194)
+C: institution_id : BIGINT UNSIGNED | from_campus_id : BIGINT UNSIGNED | to_campus_id : BIGINT UNSIGNED | minutes : INT UNSIGNED
+K: institution_id → institutions.id | (institution_id, from_campus_id) → | campuses(institution_id,id) | (institution_id, to_campus_id) → | campuses(institution_id,id) | UQ(institution_id,id) | UQ(institution_id,from_campus_id,to_campus_id)
+## admissions — Décision d’admission reçue (p194)
+C: institution_id : BIGINT UNSIGNED | student_id : BIGINT UNSIGNED | program_id : BIGINT UNSIGNED | year_id : BIGINT UNSIGNED | source_ref : VARCHAR(100) | decision_date : DATE | evidence_file_id : BIGINT UNSIGNED ? | status : VARCHAR(24) | revision : INT UNSIGNED | decided_by : BIGINT UNSIGNED ?
+K: institution_id → institutions.id | (institution_id, student_id) → | students(institution_id,id) | (institution_id, program_id) → | programs(institution_id,id) | (institution_id, year_id) → | academic_years(institution_id,id) | evidence_file_id → files.id | (institution_id, decided_by) → | institution_users(institution_id,id) | UQ(institution_id,id) | UQ(institution_id,source_ref)
+## study_contracts — Inscription pédagogique (p195)
+C: institution_id : BIGINT UNSIGNED | enrollment_id : BIGINT UNSIGNED | campus_id : BIGINT UNSIGNED | administrative_status : VARCHAR(24) | status : VARCHAR(24) | revision : INT UNSIGNED | approved_by : BIGINT UNSIGNED ? | approved_at : DATETIME(6) ?
+K: institution_id → institutions.id | (institution_id, enrollment_id) → | enrollments(institution_id,id) | (institution_id, campus_id) → | campuses(institution_id,id) | (institution_id, approved_by) → | institution_users(institution_id,id) | UQ(institution_id,id) | UQ(institution_id,enrollment_id,revision)
+## study_contract_units — Choix des UE d’un contrat (p195)
+C: institution_id : BIGINT UNSIGNED | contract_id : BIGINT UNSIGNED | unit_id : BIGINT UNSIGNED | kind : VARCHAR(24)
+K: institution_id → institutions.id | (institution_id, contract_id) → | study_contracts(institution_id,id) | (institution_id, unit_id) → | teaching_units(institution_id,id) | UQ(institution_id,id) | UQ(institution_id,contract_id,unit_id)
+## enrollment_transitions — Historique du parcours (p195)
+C: institution_id : BIGINT UNSIGNED | student_id : BIGINT UNSIGNED | source_enrollment_id : BIGINT | UNSIGNED ? | target_enrollment_id : BIGINT UNSIGNED ? | kind : VARCHAR(24) | effective_date : DATE | reason : TEXT | evidence_file_id : BIGINT UNSIGNED ? | actor_id : BIGINT UNSIGNED | status : VARCHAR(24)
+K: institution_id → institutions.id | (institution_id, student_id) → | students(institution_id,id) | (institution_id, source_enrollment_id) | → enrollments(institution_id,id) | (institution_id, target_enrollment_id) | → enrollments(institution_id,id) | evidence_file_id → files.id | (institution_id, actor_id) → | institution_users(institution_id,id) | UQ(institution_id,id) | IDX(institution_id,student_id,effective_date)
+## student_completions — Clôture de formation Assiduité — tables physiques (p195)
+C: institution_id : BIGINT UNSIGNED | student_id : BIGINT UNSIGNED | decision_id : BIGINT UNSIGNED | completion_date : DATE | outcome : VARCHAR(24) | alumni_access : BOOLEAN | actor_id : BIGINT UNSIGNED | reason : TEXT
+K: institution_id → institutions.id | (institution_id, student_id) → | students(institution_id,id) | (institution_id, decision_id) → | jury_decisions(institution_id,id) | (institution_id, actor_id) → | institution_users(institution_id,id) | UQ(institution_id,id) | UQ(institution_id,decision_id)
+## attendance_sheets — Feuille d’appel (p195)
+C: institution_id : BIGINT UNSIGNED | schedule_id : BIGINT UNSIGNED | recorded_by : BIGINT UNSIGNED | status : VARCHAR(24) | revision : INT UNSIGNED | submitted_at : DATETIME(6) ?
+K: institution_id → institutions.id | (institution_id, schedule_id) → | schedules(institution_id,id) | (institution_id, recorded_by) → | institution_users(institution_id,id) | UQ(institution_id,id) | UQ(institution_id,schedule_id)
+## attendance_records — Présence individuelle attendance_justification s Justificatif étudiant (p196)
+C: institution_id : BIGINT UNSIGNED | sheet_id : BIGINT UNSIGNED | enrollment_id : BIGINT UNSIGNED | status : VARCHAR(24) | arrived_at : DATETIME(6) ? | comment : TEXT ? | revision : INT UNSIGNED | institution_id : BIGINT UNSIGNED | record_id : BIGINT UNSIGNED | requester_id : BIGINT UNSIGNED | reason_category : VARCHAR(32) | file_id : BIGINT UNSIGNED ? | note : TEXT ? | status : VARCHAR(24) | decided_by : BIGINT UNSIGNED ? | decision_reason : TEXT ? | revision : INT UNSIGNED
+K: institution_id → institutions.id | (institution_id, sheet_id) → | attendance_sheets(institution_id,id) | (institution_id, enrollment_id) → | enrollments(institution_id,id) | UQ(institution_id,id) | UQ(institution_id,sheet_id,enrollment_id) | institution_id → institutions.id | (institution_id, record_id) → | attendance_records(institution_id,id) | (institution_id, requester_id) → | institution_users(institution_id,id) | file_id → files.id | (institution_id, decided_by) → | institution_users(institution_id,id) | UQ(institution_id,id) | IDX(institution_id,record_id,status)
+## attendance_corrections — Rectification traçable Délibérations — tables (p196)
+C: institution_id : BIGINT UNSIGNED | record_id : BIGINT UNSIGNED | requested_by : BIGINT UNSIGNED | decided_by : BIGINT UNSIGNED ? | old_status : VARCHAR(24) | new_status : VARCHAR(24) | reason : TEXT | evidence_file_id : BIGINT UNSIGNED ? | status : VARCHAR(24) | revision : INT UNSIGNED | physiques
+K: institution_id → institutions.id | (institution_id, record_id) → | attendance_records(institution_id,id) | (institution_id, requested_by) → | institution_users(institution_id,id) | (institution_id, decided_by) → | institution_users(institution_id,id) | evidence_file_id → files.id | UQ(institution_id,id) | IDX(institution_id,record_id,created_at)
+## jury_sessions — Session de jury (p196)
+C: institution_id : BIGINT UNSIGNED | class_id : BIGINT UNSIGNED | semester_id : BIGINT UNSIGNED | rule_id : BIGINT UNSIGNED | session_code : VARCHAR(32) | original_jury_id : BIGINT UNSIGNED ? | status : VARCHAR(24) | source_hash : VARCHAR(64) | revision : INT UNSIGNED | published_at : DATETIME(6) ?
+K: institution_id → institutions.id | (institution_id, class_id) → | classes(institution_id,id) | (institution_id, semester_id) → | semesters(institution_id,id) | (institution_id, rule_id) → | grading_rules(institution_id,id) | (institution_id, original_jury_id) → | jury_sessions(institution_id,id) | UQ(institution_id,id) | UQ(institution_id,class_id,semester_id,session_code,revision)
+## jury_members — Habilitation au jury (p196)
+C: institution_id : BIGINT UNSIGNED | jury_id : BIGINT UNSIGNED | membership_id : BIGINT UNSIGNED | function : VARCHAR(32) | status : VARCHAR(24)
+K: institution_id → institutions.id | (institution_id, jury_id) → | jury_sessions(institution_id,id) | (institution_id, membership_id) → | institution_users(institution_id,id) | UQ(institution_id,id) | UQ(institution_id,jury_id,membership_id)
+## jury_decisions — Décision individuelle (p197)
+C: institution_id : BIGINT UNSIGNED | jury_id : BIGINT UNSIGNED | enrollment_id : BIGINT UNSIGNED | decision_code : VARCHAR(32) | reason : TEXT ? | credits_total : DECIMAL(10,3) | source_snapshot : JSON | status : VARCHAR(24) | revision : INT UNSIGNED
+K: institution_id → institutions.id | (institution_id, jury_id) → | jury_sessions(institution_id,id) | (institution_id, enrollment_id) → | enrollments(institution_id,id) | UQ(institution_id,id) | UQ(institution_id,jury_id,enrollment_id)
+## jury_unit_results — Résultat d’UE calculé (p197)
+C: institution_id : BIGINT UNSIGNED | decision_id : BIGINT UNSIGNED | unit_id : BIGINT UNSIGNED | score : DECIMAL(10,3) ? | credits_acquired : DECIMAL(10,3) | outcome : VARCHAR(24) | source_snapshot : JSON
+K: institution_id → institutions.id | (institution_id, decision_id) → | jury_decisions(institution_id,id) | (institution_id, unit_id) → | teaching_units(institution_id,id) | UQ(institution_id,id) | UQ(institution_id,decision_id,unit_id)
+## jury_approvals — Approbation et procès- verbal Documents officiels (p197)
+C: institution_id : BIGINT UNSIGNED | jury_id : BIGINT UNSIGNED | membership_id : BIGINT UNSIGNED | decision : VARCHAR(24) | approved_hash : VARCHAR(64) | reason : TEXT ? | approved_at : DATETIME(6) | pv_file_id : BIGINT UNSIGNED ? | — tables physiques
+K: institution_id → institutions.id | (institution_id, jury_id) → | jury_sessions(institution_id,id) | (institution_id, membership_id) → | institution_users(institution_id,id) | pv_file_id → files.id | UQ(institution_id,id) | UQ(institution_id,jury_id,membership_id,approved_hash)
+## document_templates — Modèle institutionnel versionné (p197)
+C: institution_id : BIGINT UNSIGNED | type : VARCHAR(32) | template_file_id : BIGINT UNSIGNED | required_source : VARCHAR(32) | fields : JSON | validity_policy : JSON | status : VARCHAR(24) | revision : INT UNSIGNED | approved_by : BIGINT UNSIGNED ?
+K: institution_id → institutions.id | template_file_id → files.id | (institution_id, approved_by) → | institution_users(institution_id,id) | UQ(institution_id,id) | UQ(institution_id,type,revision)
+## official_documents — Document émis et empreinte (p197)
+C: institution_id : BIGINT UNSIGNED | enrollment_id : BIGINT UNSIGNED | template_id : BIGINT UNSIGNED | service_request_id : BIGINT UNSIGNED ? | source_type : VARCHAR(32) | source_id : BIGINT UNSIGNED | source_snapshot : JSON | file_id : BIGINT UNSIGNED ? | reference : VARCHAR(64) | verification_hash : VARCHAR(64) | content_hash : VARCHAR(64) ? | issuer_id : BIGINT UNSIGNED | status : VARCHAR(24) | issued_at : DATETIME(6) ? | expires_at : DATETIME(6) ? | replaces_id : BIGINT UNSIGNED ? | revision : INT UNSIGNED
+K: institution_id → institutions.id | (institution_id, enrollment_id) → | enrollments(institution_id,id) | (institution_id, template_id) → | document_templates(institution_id,id) | (institution_id, service_request_id) → | service_requests(institution_id,id) | file_id → files.id | (institution_id, issuer_id) → | institution_users(institution_id,id) | (institution_id, replaces_id) → | official_documents(institution_id,id) | UQ(institution_id,id) | UQ(institution_id,reference) | UQ(verification_hash) | IDX(institution_id,enrollment_id,status)
+## document_events — Événement d’émission ou révocation Exploitation et modèle (p198)
+C: institution_id : BIGINT UNSIGNED | document_id : BIGINT UNSIGNED | actor_id : BIGINT UNSIGNED | status : VARCHAR(24) | reason : TEXT ? | économique — tables physiques
+K: institution_id → institutions.id | (institution_id, document_id) → | official_documents(institution_id,id) | (institution_id, actor_id) → | institution_users(institution_id,id) | UQ(institution_id,id) | IDX(institution_id,document_id,created_at)
+## commercial_plans — Offre commerciale proposée (p198)
+C: code : VARCHAR(32) | name : VARCHAR(191) | pricing_data : JSON | modules : JSON | status : VARCHAR(24) | revision : INT UNSIGNED
+K: UQ(code,revision)
+## institution_contracts — Convention et abonnement (p198)
+C: institution_id : BIGINT UNSIGNED | plan_id : BIGINT UNSIGNED | starts_on : DATE | ends_on : DATE | seat_count : INT UNSIGNED | amount_xof : BIGINT UNSIGNED | contract_file_id : BIGINT UNSIGNED ? | status : VARCHAR(24) | revision : INT UNSIGNED
+K: institution_id → institutions.id | plan_id → commercial_plans.id | contract_file_id → files.id | UQ(institution_id,id) | IDX(institution_id,status,ends_on)
+## institution_entitlements — Modules et limites contractuelles (p198)
+C: institution_id : BIGINT UNSIGNED | module_code : VARCHAR(32) | enabled : BOOLEAN | storage_limit_bytes : BIGINT UNSIGNED ? | seat_limit : INT UNSIGNED ? | effective_at : DATETIME(6) | revision : INT UNSIGNED
+K: institution_id → institutions.id | UQ(institution_id,id) | UQ(institution_id,module_code,revision)
+## operational_incidents — Incident de service (p198)
+C: institution_id : BIGINT UNSIGNED ? | service : VARCHAR(64) | severity : VARCHAR(8) | summary : VARCHAR(255) | metric_ref : VARCHAR(191) ? | assigned_to : BIGINT UNSIGNED ? | status : VARCHAR(24) | resolved_at : DATETIME(6) ?
+K: institution_id → institutions.id | assigned_to → users.id | IDX(status,severity,created_at)
+## public_content — Contenu éditorial publié (p198)
+C: content_key : VARCHAR(64) | locale : VARCHAR(16) | body : JSON | audience : VARCHAR(32) | starts_at : DATETIME(6) ? | ends_at : DATETIME(6) ? | status : VARCHAR(24) | revision : INT UNSIGNED | author_id : BIGINT UNSIGNED
+K: author_id → users.id | UQ(content_key,locale,revision)
+## privacy_requests — Demande relative aux données (p199)
+C: institution_id : BIGINT UNSIGNED ? | requester_ref : VARCHAR(191) | request_type : VARCHAR(32) | deadline_at : DATETIME(6) | assigned_to : BIGINT UNSIGNED ? | status : VARCHAR(24) | decision : VARCHAR(24) ? | reason : TEXT ? | evidence_ref : VARCHAR(191) ? | revision : INT UNSIGNED
+K: institution_id → institutions.id | assigned_to → users.id | IDX(institution_id,status,deadline_at)
+## central_role_approvals — Contrôle de délégation 13.6. Contraintes Les références FK doivent les suppressions opérationnelles chaînes validées par un Pour un lien mixte vers files, jamais autoriser le lien sur notification, audit) sont validés d’autorisation. -- Extrait illustratif -- Les tables parentes (p199)
+C: user_id : BIGINT UNSIGNED | role_id : BIGINT UNSIGNED | requested_by : BIGINT UNSIGNED | approved_by : BIGINT UNSIGNED ? | justification : TEXT | status : VARCHAR(24) | expires_at : DATETIME(6) ? | physiques et transactionnelles | utiliser RESTRICT pour les objets académiques | font l’objet d’une politique explicite. | enum applicatif et des contraintes CHECK | vérifier owner_user_id et institution_id | la seule existence du fichier. Les objets | par une liste fermée de types et | : FK composites et unicité de la note. | existent et possèdent UQ(institution_id,id).
+K: user_id → users.id | role_id → roles.id | requested_by → users.id | approved_by → users.id | IDX(user_id,role_id,status) | publiés et historiques ; | Les valeurs d’état sont des | lorsque le moteur les applique. | selon le parent métier ; ne | polymorphes (signalement,des contrôles d’existence et
+## grades — CREATE TABLE grades ( id BIGINT UNSIGNED AUTO_INCREMENT institution_id BIGINT batch_id BIGINT UNSIGNED enrollment_id BIGINT score DECIMAL(9,3) NULL, absence_status VARCHAR(24) revision INT UNSIGNED entered_by BIGINT UNSIGNED created_at DATETIME(6) updated_at DATETIME(6) UNIQUE KEY uq_grades_tenant_id UNIQUE KEY uq_grades_entry FOREIGN KEY (institution_id) FOREIGN KEY (institution_id,batch_id) REFERENCES grade_batches(institution_id,id), FOREIGN KEY (institution_id,enrollment_id) REFERENCES enrollments(institution_id,id), FOREIGN KEY (institution_id,entered_by) REFERENCES institution_users(institution_id,id), CHECK (score IS NULL ) ENGINE=InnoDB DEFAULT (p199)
+C: PRIMARY KEY, | UNSIGNED NOT NULL, | NOT NULL, | UNSIGNED NOT NULL, | NOT NULL, | NOT NULL, | NOT NULL, | NOT NULL, | NOT NULL, | (institution_id,id), | (institution_id,batch_id,enrollment_id), | REFERENCES institutions(id), | OR score >= 0) | CHARSET=utf8mb4;
+K: 

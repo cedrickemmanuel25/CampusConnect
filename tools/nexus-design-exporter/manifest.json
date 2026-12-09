@@ -1,0 +1,13 @@
+{
+  "name": "NEXUS Design Exporter",
+  "id": "nexus-design-exporter-campus-connect-local",
+  "api": "1.0.0",
+  "main": "dist/code.js",
+  "ui": "dist/ui.html",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": ["none"],
+    "reasoning": "Export 100 % local : aucune donnée ne quitte la machine."
+  }
+}

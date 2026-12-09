@@ -1,0 +1,110 @@
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10;
+  height: var(--cc-layout-public-header);
+  background: var(--cc-color-surface-white);
+  border-bottom: var(--cc-border-hairline) solid var(--cc-color-border-subtle);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 var(--cc-space-14) 0 var(--cc-space-10-5);
+}
+
+.logo {
+  display: block;
+  flex: none;
+  width: 160px;
+}
+
+.logo img {
+  width: 100%;
+  height: auto;
+}
+
+.nav {
+  display: flex;
+  gap: var(--cc-space-3);
+  margin-left: var(--cc-space-4);
+}
+
+.nav > a {
+  padding-inline: var(--cc-space-5);
+}
+
+/* Page courante. */
+.current {
+  position: relative;
+}
+
+.current::after {
+  content: '';
+  position: absolute;
+  right: var(--cc-space-5);
+  bottom: 0;
+  left: var(--cc-space-5);
+  height: 2px;
+  border-radius: 1px;
+  background: var(--cc-color-brand-cobalt);
+}
+
+.actions {
+  display: flex;
+  gap: var(--cc-space-5);
+  margin-left: auto;
+}
+
+.login {
+  min-width: 125px;
+}
+
+.join {
+  min-width: 310px;
+}
+
+.menuButton {
+  display: none;
+  min-width: 68px;
+}
+
+/* Tablette et Mobile Web : en-tête compact, menu repliable. */
+@media (max-width: 1023px) {
+  .header {
+    height: var(--cc-layout-public-header-compact);
+  }
+
+  .inner {
+    padding-inline: var(--cc-space-10);
+  }
+
+  .logo {
+    width: 132px;
+  }
+
+  .nav,
+  .join {
+    display: none;
+  }
+
+  .actions {
+    gap: var(--cc-space-2);
+  }
+
+  .login {
+    min-width: 104px;
+    min-height: var(--cc-space-11);
+  }
+
+  .menuButton {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 767px) {
+  .inner {
+    padding-inline: var(--cc-space-6);
+  }
+}

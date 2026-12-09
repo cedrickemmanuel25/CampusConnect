@@ -1,0 +1,40 @@
+# CAMPUS CONNECT — racine du dépôt
+# Chaque application garde aussi son propre .gitignore (backend/, frontend-web/, mobile/).
+
+# Secrets et environnements locaux
+.env
+.env.*.local
+!.env.example
+*.cnf
+*.pem
+*.key
+*.keystore
+*.jks
+mobile/android/key.properties
+
+# Sauvegardes des variables d'environnement Windows faites pendant l'installation
+scripts/.env-backup/
+
+# Dépendances et sorties de build (filet de sécurité)
+node_modules/
+vendor/
+dist/
+build/
+coverage/
+.dart_tool/
+
+# Outils et OS
+.playwright-mcp/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# VS Code : seules les recommandations partagées sont versionnées
+.vscode/*
+!.vscode/extensions.json
+
+# Exports Figma (NEXUS Design Exporter) : volumineux, régénérables — seul le README est versionné
+figma-export/*
+!figma-export/README.md

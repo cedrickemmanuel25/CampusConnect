@@ -1,0 +1,208 @@
+/*
+ * « Nos espaces » — 4 cartes complètes sur une même ligne.
+ * Desktop : grille de 4 colonnes. Tablette / Mobile Web : même ligne, défilement horizontal (scroll-snap).
+ */
+.row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--cc-space-4);
+  margin: var(--cc-space-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--cc-color-surface-white);
+  border: var(--cc-border-hairline) solid var(--cc-color-border-subtle);
+  border-radius: var(--cc-radius-r20);
+  opacity: 0;
+  transition:
+    transform var(--cc-duration-slow) var(--cc-easing-in-out),
+    border-color var(--cc-duration-slow) var(--cc-easing-in-out);
+}
+
+/* Entrée échelonnée quand la rangée arrive à l'écran. */
+.rowVisible .card {
+  animation: card-rise 700ms var(--cc-easing-out) both;
+  animation-delay: calc(var(--i, 0) * 110ms);
+}
+
+@keyframes card-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--cc-space-12));
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.card:hover,
+.card:focus-within {
+  border-color: var(--cc-color-brand-cobalt);
+}
+
+/* Photographie entière, au format d'origine 4:3. */
+.photo {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--cc-duration-slow) var(--cc-easing-in-out);
+}
+
+.card:hover .photo img {
+  transform: scale(1.05);
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--cc-space-5) var(--cc-space-5) var(--cc-space-5);
+}
+
+.num {
+  margin: 0;
+  color: var(--cc-color-brand-cobalt);
+  font-size: var(--cc-font-size-12);
+  font-weight: 700;
+  line-height: var(--cc-line-height-auto);
+}
+
+.title {
+  margin: var(--cc-space-2) 0 0;
+  color: var(--cc-color-text-primary);
+  font-family: var(--cc-font-display);
+  font-size: var(--cc-font-size-21);
+  font-weight: 700;
+  line-height: var(--cc-line-height-auto);
+}
+
+.tagline {
+  margin: var(--cc-space-1-5) 0 0;
+  color: var(--cc-color-brand-cobalt);
+  font-size: var(--cc-font-size-15);
+  font-weight: 700;
+  line-height: var(--cc-line-height-auto);
+}
+
+.text {
+  margin: var(--cc-space-3) 0 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-14);
+  font-weight: 500;
+  line-height: var(--cc-line-height-auto);
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cc-space-2-5);
+  margin: var(--cc-space-4) 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--cc-color-text-primary);
+  font-size: var(--cc-font-size-13);
+  font-weight: 700;
+  line-height: var(--cc-line-height-auto);
+}
+
+.items li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--cc-space-2-5);
+}
+
+.items li::before {
+  content: '';
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-top: 5px;
+  background: var(--cc-color-brand-solar);
+  border-radius: var(--cc-radius-r2);
+}
+
+/* Note et lien alignés en bas de chaque carte, quelle que soit la longueur du texte. */
+.note {
+  margin: auto 0 0;
+  padding-top: var(--cc-space-5);
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-11);
+  font-weight: 700;
+  line-height: var(--cc-line-height-auto);
+}
+
+.details {
+  margin-top: var(--cc-space-3);
+  font-size: var(--cc-font-size-12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .rowVisible .card {
+    opacity: 1;
+    animation: none;
+    transition: none;
+  }
+
+  .photo img {
+    transition: none;
+  }
+}
+
+/* ---------- Tablette / Mobile Web : même ligne, défilement horizontal ---------- */
+@media (max-width: 1023px) {
+  .row {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 300px;
+    gap: var(--cc-space-3);
+    margin-top: var(--cc-space-2);
+    /* La rangée déborde jusqu'aux bords de l'écran pour inviter à faire glisser. */
+    margin-inline: calc(-1 * var(--cc-space-10));
+    padding: var(--cc-space-1) var(--cc-space-10) var(--cc-space-3);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--cc-space-10);
+    scrollbar-width: none;
+  }
+
+  .row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .card {
+    scroll-snap-align: start;
+    border-radius: var(--cc-radius-r14);
+  }
+}
+
+@media (max-width: 767px) {
+  .row {
+    grid-auto-columns: 82%;
+    margin-inline: calc(-1 * var(--cc-space-6));
+    padding-inline: var(--cc-space-6);
+    scroll-padding-inline: var(--cc-space-6);
+  }
+
+  .body {
+    padding: var(--cc-space-4);
+  }
+
+  .title {
+    font-size: var(--cc-font-size-19);
+  }
+}

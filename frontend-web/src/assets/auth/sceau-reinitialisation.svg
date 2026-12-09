@@ -1,0 +1,26 @@
+<svg width="160" height="160" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Sceau / Animation" clip-path="url(#clip0_63_5741)">
+<circle id="Halo ext&#195;&#169;rieur" cx="80" cy="80" r="79.25" stroke-width="1.5" stroke="#C8D9FC"/>
+<circle id="Halo int&#195;&#169;rieur" cx="80" cy="80" r="67" fill="#EAF1FF"/>
+<circle id="Anneau" cx="80" cy="80" r="51.25" fill="white" stroke-width="1.5" stroke="#2563EB"/>
+<g id="Sceau / Identit&#195;&#169;">
+<g id="Sceau / Vectoriel">
+<g id="verification-shield">
+<path id="Vector" d="M80 40C81.2 40 82.4 40.3 83.5 40.8L110.5 51.8C112.6 52.7 114 54.7 114 57V75C114 95.5 101.8 110.4 83.1 119.3C81.1 120.2 78.9 120.2 76.9 119.3C58.2 110.4 46 95.5 46 75V57C46 54.7 47.4 52.7 49.5 51.8L76.5 40.8C77.6 40.3 78.8 40 80 40Z" fill="#2563EB"/>
+<path id="Vector_2" d="M63 79L75 91L98 67" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+</g>
+</g>
+</g>
+<circle id="Signal 0" cx="80" cy="6" r="4" fill="#F59E0B"/>
+<circle id="Signal 1" cx="144.086" cy="43" r="4" fill="#2563EB"/>
+<circle id="Signal 2" cx="144.086" cy="117" r="4" fill="#2563EB"/>
+<circle id="Signal 3" cx="80" cy="154" r="4" fill="#F59E0B"/>
+<circle id="Signal 4" cx="15.9141" cy="117" r="4" fill="#2563EB"/>
+<circle id="Signal 5" cx="15.9141" cy="43" r="4" fill="#2563EB"/>
+</g>
+<defs>
+<clipPath id="clip0_63_5741">
+<rect width="160" height="160" fill="white"/>
+</clipPath>
+</defs>
+</svg>

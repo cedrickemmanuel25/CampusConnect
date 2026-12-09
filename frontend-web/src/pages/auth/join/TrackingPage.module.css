@@ -1,0 +1,214 @@
+/* ACC-08 Web — Figma 99:8820 (carte de 480 × 112, chronologie, encadré « À présent » 480 × 116). */
+.card {
+  position: relative;
+  min-height: 112px;
+  padding: 13px 14px 12px;
+  border: var(--cc-border-hairline) solid var(--cc-color-border-subtle);
+  border-radius: var(--cc-radius-lg);
+  background: var(--cc-color-surface-porcelain);
+}
+.card p {
+  margin: 0;
+}
+.card .refLabel {
+  padding-right: 180px;
+  color: var(--cc-color-text-tertiary);
+  font-size: var(--cc-font-size-10);
+  font-weight: 700;
+  line-height: 13px;
+  text-transform: uppercase;
+}
+.card .ref {
+  margin-top: 3px;
+  color: var(--cc-color-text-ink);
+  font-size: var(--cc-font-size-15);
+  font-weight: 700;
+  line-height: 19px;
+}
+.card .badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  width: 165px;
+  height: 42px;
+  place-items: center;
+  padding: 0 6px;
+  border-radius: 11px;
+  font-size: var(--cc-font-size-12);
+  font-weight: 700;
+  line-height: 15px;
+  text-align: center;
+}
+.badgePending {
+  background: var(--cc-color-surface-status-pending);
+  color: var(--cc-color-text-on-solar);
+}
+.badgeRefused {
+  background: var(--cc-color-surface-status-refused);
+  color: var(--cc-color-status-danger);
+}
+.badgeActive {
+  background: var(--cc-color-surface-status-active);
+  color: var(--cc-color-interaction-cobalt-pressed);
+}
+.card .institution {
+  margin-top: 9px;
+  color: var(--cc-color-text-ink);
+  font-size: var(--cc-font-size-15);
+  font-weight: 700;
+  line-height: 19px;
+}
+.card .updated {
+  margin-top: 7px;
+  color: var(--cc-color-text-tertiary);
+  font-size: var(--cc-font-size-11);
+  font-weight: 500;
+  line-height: 14px;
+}
+
+.historyTitle {
+  margin: 19px 0 0;
+  color: var(--cc-color-text-ink);
+  font-family: var(--cc-font-display);
+  font-size: var(--cc-font-size-17);
+  font-weight: 700;
+  line-height: 21px;
+}
+
+/* Chronologie : événements de 52 px, anneau 20 px (contour 2 px) et point 8 px, trait 2 px. */
+.timeline {
+  min-height: 156px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.event {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 52px;
+  padding-left: 38px;
+  --event-color: var(--cc-color-border-timeline-idle);
+}
+.event:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 13px;
+  left: 12px;
+  width: 2px;
+  height: 52px;
+  border-radius: 1px;
+  background: var(--cc-color-border-subtle);
+}
+.ring {
+  position: absolute;
+  top: 5px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--event-color);
+  border-radius: 50%;
+  background: var(--cc-color-surface-white);
+}
+.ring::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--event-color);
+}
+.done {
+  --event-color: var(--cc-color-brand-cobalt);
+}
+.current {
+  --event-color: var(--cc-color-brand-solar);
+}
+.idle {
+  --event-color: var(--cc-color-border-timeline-idle);
+}
+.refused {
+  --event-color: var(--cc-color-status-danger);
+}
+.active {
+  --event-color: var(--cc-color-interaction-cobalt-pressed);
+}
+.eventLabel {
+  color: var(--cc-color-text-ink);
+  font-size: var(--cc-font-size-14);
+  font-weight: 700;
+  line-height: 18px;
+}
+.eventDate {
+  margin-top: 5px;
+  color: var(--cc-color-text-tertiary);
+  font-size: var(--cc-font-size-12);
+  font-weight: 500;
+  line-height: 15px;
+}
+
+.now {
+  position: relative;
+  min-height: 116px;
+  margin-top: 18px;
+  padding: 12px 96px 12px 12px;
+  border: var(--cc-border-hairline) solid var(--cc-color-border-subtle);
+  border-radius: var(--cc-radius-r14);
+  background: var(--cc-color-surface-porcelain);
+}
+.now p {
+  margin: 0;
+}
+.nowMarker {
+  color: var(--cc-color-brand-cobalt);
+  font-size: var(--cc-font-size-12);
+  font-weight: 700;
+  line-height: 15px;
+}
+.now .nowText {
+  margin-top: 5px;
+  color: var(--cc-color-text-ink);
+  font-size: var(--cc-font-size-13);
+  font-weight: 500;
+  line-height: 16px;
+}
+.nowVisual {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+}
+
+/* États techniques (offline, unavailable) : illustration 280 × 193, titre Sora 22 px. */
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.stateVisual {
+  max-width: 100%;
+  height: auto;
+  margin-top: 8px;
+}
+.state p {
+  margin: 0;
+}
+.state .stateTitle {
+  margin-top: 1px;
+  color: var(--cc-color-text-ink);
+  font-family: var(--cc-font-display);
+  font-size: var(--cc-font-size-22);
+  font-weight: 700;
+  line-height: 28px;
+}
+.state .stateText {
+  max-width: 464px;
+  margin-top: 25px;
+  color: var(--cc-color-text-tertiary);
+  font-size: var(--cc-font-size-15);
+  line-height: 19px;
+}

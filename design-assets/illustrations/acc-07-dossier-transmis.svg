@@ -1,0 +1,39 @@
+<svg width="300" height="180" viewBox="0 0 300 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="300" height="180" fill="#F5F5F5"/>
+<g id="Access / ACC-07 &#226;&#128;&#148; Illustrations de dossier">
+<path d="M-404 -103C-404 -104.105 -403.105 -105 -402 -105H404C405.105 -105 406 -104.105 406 -103V223C406 224.105 405.105 225 404 225H-402C-403.105 225 -404 224.105 -404 223V-103Z" fill="#E2E8F0"/>
+<path d="M-402 -105V-104H404V-105V-106H-402V-105ZM406 -103H405V223H406H407V-103H406ZM404 225V224H-402V225V226H404V225ZM-404 223H-403V-103H-404H-405V223H-404ZM-402 225V224C-402.552 224 -403 223.552 -403 223H-404H-405C-405 224.657 -403.657 226 -402 226V225ZM406 223H405C405 223.552 404.552 224 404 224V225V226C405.657 226 407 224.657 407 223H406ZM404 -105V-104C404.552 -104 405 -103.552 405 -103H406H407C407 -104.657 405.657 -106 404 -106V-105ZM-402 -105V-106C-403.657 -106 -405 -104.657 -405 -103H-404H-403C-403 -103.552 -402.552 -104 -402 -104V-105Z" fill="black" fill-opacity="0.1"/>
+<g id="Access / ACC-07 / Illustration submitted">
+<g id="Illustration vectorielle">
+<g id="dispatch-trail">
+<path id="Vector" opacity="0.35" d="M76 132C56 142 39 130 45 116C50 104 66 108 67 120C69 141 103 153 145 149C189 145 223 112 227 75" stroke-width="1.8" stroke-linecap="round" stroke="#123C70"/>
+<path id="Vector_2" d="M205 125C217 111 225 92 227 81" stroke-width="1.8" stroke-linecap="round" stroke="#2563EB"/>
+</g>
+<g id="envelope-back">
+<path id="Vector_3" d="M86 76L145 38C148 36 152 36 155 38L214 76V134C214 139 210 143 205 143H95C90 143 86 139 86 134V76Z" fill="#123C70" stroke-width="1.5" stroke-linejoin="round" stroke="#123C70"/>
+</g>
+<g id="application-document">
+<path id="Vector_4" d="M108 29H178L192 43V112H108V29Z" fill="#F5F7FB" stroke-width="1.5" stroke-linejoin="round" stroke="#123C70"/>
+<path id="Vector_5" d="M178 29V43H192" fill="white" stroke-width="1.5" stroke-linejoin="round" stroke="#123C70"/>
+<g id="university-emblem">
+<path id="Vector_6" d="M135 52L150 44L165 52V55H135V52Z" fill="#2563EB"/>
+<path id="Vector_7" d="M139 58V68M150 58V68M161 58V68" stroke-width="2.5" stroke="#123C70"/>
+<path id="Vector_8" d="M135 71H165" stroke-width="2" stroke-linecap="round" stroke="#123C70"/>
+</g>
+<path id="Vector_9" opacity="0.25" d="M121 82H179M121 89H159" stroke-width="2" stroke-linecap="round" stroke="#123C70"/>
+</g>
+<g id="closed-envelope">
+<path id="Vector_10" d="M86 76H214V134C214 139 210 143 205 143H95C90 143 86 139 86 134V76Z" fill="#2563EB" stroke-width="1.5" stroke-linejoin="round" stroke="#123C70"/>
+<path id="Vector_11" opacity="0.18" d="M87 78L139 111L89 138C87 136 87 134 87 131V78ZM213 78L161 111L211 138C213 136 213 134 213 131V78Z" fill="#123C70"/>
+<path id="Vector_12" d="M90 140L144 103C148 100 152 100 156 103L210 140" fill="#2563EB" stroke-width="1.5" stroke-linejoin="round" stroke="#123C70"/>
+<path id="Vector_13" d="M86 76L145 116C148 118 152 118 155 116L214 76H86Z" fill="#2563EB" stroke-width="1.5" stroke-linejoin="round" stroke="#123C70"/>
+<path id="Vector_14" opacity="0.35" d="M95 80H205" stroke-width="1.4" stroke-linecap="round" stroke="white"/>
+</g>
+<g id="notification">
+<path id="Vector_15" d="M227 72C233.075 72 238 67.0751 238 61C238 54.9249 233.075 50 227 50C220.925 50 216 54.9249 216 61C216 67.0751 220.925 72 227 72Z" fill="white"/>
+<path id="Vector_16" d="M227 68.5C231.142 68.5 234.5 65.1421 234.5 61C234.5 56.8579 231.142 53.5 227 53.5C222.858 53.5 219.5 56.8579 219.5 61C219.5 65.1421 222.858 68.5 227 68.5Z" fill="#F59E0B"/>
+</g>
+</g>
+</g>
+</g>
+</svg>

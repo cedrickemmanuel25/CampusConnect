@@ -1,0 +1,42 @@
+/* Base globale minimale. Les styles des composants NEXUS seront ajoutés avec chaque composant,
+   exclusivement via les variables de tokens.css (aucune valeur en dur). */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--cc-font-body);
+  font-size: var(--cc-text-body-size);
+  font-weight: var(--cc-text-body-weight);
+  color: var(--cc-color-text-primary);
+  background: var(--cc-color-surface-porcelain);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cc-color-brand-cobalt);
+  outline-offset: 2px;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* Écran technique de développement (hors maquettes). */
+.dev-status {
+  max-width: 720px;
+  margin: var(--cc-space-8) auto;
+  padding: var(--cc-space-6);
+}

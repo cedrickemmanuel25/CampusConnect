@@ -1,0 +1,47 @@
+<svg width="300" height="180" viewBox="0 0 300 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Access / ACC-07 &#226;&#128;&#148; Illustrations de dossier">
+<g id="Access / ACC-07 / Illustration upload">
+<g id="Illustration vectorielle">
+<g id="layered-depth">
+<path id="Vector" d="M77 137L98 101H202L225 137V149C225 157 218 162 210 162H91C83 162 77 157 77 149V137Z" fill="#F5F7FB"/>
+<path id="Vector_2" d="M91 154C91 150 117 147 150 147C183 147 210 150 210 154C210 158 183 161 150 161C117 161 91 158 91 154Z" fill="#123C70" fill-opacity="0.07"/>
+</g>
+<g id="tray-interior">
+<path id="Vector_3" d="M79 130L94 107C96 104 99 103 103 103H197C201 103 204 104 206 107L221 130V140H79V130Z" fill="#F5F7FB" stroke-width="1.5" stroke-linejoin="round" stroke="#123C70"/>
+<path id="Vector_4" d="M87 130L101 110H199L213 130H87Z" fill="#2563EB" fill-opacity="0.13"/>
+<path id="Vector_5" d="M104 128H196" stroke-width="2" stroke-linecap="round" stroke="#123C70"/>
+</g>
+<g id="credential">
+<path id="Vector_6" d="M110 31H173L193 51V133H110V31Z" fill="#123C70" fill-opacity="0.1"/>
+<path id="Vector_7" d="M106 25H169L188 44V132H106V25Z" fill="white" stroke-width="1.5" stroke-linejoin="round" stroke="#123C70"/>
+<path id="Vector_8" d="M107 106H187V132H107V106Z" fill="#F5F7FB"/>
+<path id="Vector_9" d="M169 25V45C169 48 171 50 174 50H188V44L169 25Z" fill="#2563EB" fill-opacity="0.15"/>
+<path id="Vector_10" d="M169 25V44H188L169 25Z" fill="#F5F7FB" stroke-width="1.5" stroke-linejoin="round" stroke="#123C70"/>
+<g id="university-emblem">
+<path id="Vector_11" d="M119 47L133 39L147 47V50H119V47Z" fill="#2563EB"/>
+<path id="Vector_12" d="M123 53V64M133 53V64M143 53V64" stroke-width="3" stroke="#2563EB"/>
+<path id="Vector_13" d="M119 68H147" stroke-width="3" stroke-linecap="round" stroke="#2563EB"/>
+</g>
+<g id="credential-details">
+<path id="Vector_14" d="M138 80H123C120.791 80 119 81.7909 119 84V100C119 102.209 120.791 104 123 104H138C140.209 104 142 102.209 142 100V84C142 81.7909 140.209 80 138 80Z" fill="#F5F7FB"/>
+<path id="Vector_15" d="M130.5 90.5C132.433 90.5 134 88.933 134 87C134 85.067 132.433 83.5 130.5 83.5C128.567 83.5 127 85.067 127 87C127 88.933 128.567 90.5 130.5 90.5Z" fill="#123C70" fill-opacity="0.65"/>
+<path id="Vector_16" d="M124 99V97C124 93 127 92 130.5 92C134 92 137 93 137 97V99H124Z" fill="#123C70" fill-opacity="0.65"/>
+<path id="Vector_17" d="M151 84H174" stroke-width="3" stroke-linecap="round" stroke="#123C70"/>
+<path id="Vector_18" d="M151 92H169M151 100H163" stroke-width="3" stroke-linecap="round" stroke="#123C70" stroke-opacity="0.25"/>
+<path id="Vector_19" d="M120 116H157" stroke-width="2.5" stroke-linecap="round" stroke="#2563EB" stroke-opacity="0.25"/>
+<path id="Vector_20" d="M173 121C175.761 121 178 118.761 178 116C178 113.239 175.761 111 173 111C170.239 111 168 113.239 168 116C168 118.761 170.239 121 173 121Z" fill="#F59E0B"/>
+</g>
+</g>
+<g id="tray-front">
+<path id="Vector_21" d="M79 130H128L134 139H166L172 130H221V145C221 150 217 154 212 154H88C83 154 79 150 79 145V130Z" fill="#2563EB" stroke-width="1.5" stroke-linejoin="round" stroke="#123C70"/>
+<path id="Vector_22" d="M88 135H123M177 135H212" stroke-width="1.5" stroke-linecap="round" stroke="white" stroke-opacity="0.4"/>
+<path id="Vector_23" d="M91 150H209" stroke-width="2" stroke-linecap="round" stroke="#123C70" stroke-opacity="0.25"/>
+</g>
+<g id="upload-arrow">
+<path id="Vector_24" d="M203 69C203 59 210 53 219 53C228 53 235 59 235 69V86C235 95 228 101 219 101C210 101 203 95 203 86V69Z" fill="#F5F7FB"/>
+<path id="Vector_25" d="M219 89V65M227 73L219 65L211 73" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke="#2563EB"/>
+</g>
+</g>
+</g>
+</g>
+</svg>

@@ -1,0 +1,487 @@
+/*
+ * PUB-01 — sections après le hero. Mesures relevées dans l'export Figma (Desktop 1440 / Tablette 768 / Mobile Web 390).
+ * Les positions absolues des maquettes sont reconstruites en grilles/flex avec les écarts mesurés.
+ */
+
+/* ===================== SECTION|features — « Nos espaces » ===================== */
+.features {
+  padding: 37px 0 var(--cc-space-11);
+  background: var(--cc-color-surface-porcelain);
+}
+
+.featuresHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 475px;
+  gap: var(--cc-space-6);
+  align-items: start;
+  margin-bottom: 21px;
+}
+
+.featuresTitle {
+  margin: var(--cc-space-5) 0 0;
+  font-family: var(--cc-font-display);
+  font-weight: 700;
+  line-height: var(--cc-line-height-auto);
+}
+
+.featuresLine1,
+.featuresLine2 {
+  display: block;
+}
+
+.featuresLine1 {
+  color: var(--cc-color-text-primary);
+  font-size: var(--cc-font-size-52);
+}
+
+.featuresLine2 {
+  color: var(--cc-color-brand-cobalt);
+  font-size: var(--cc-font-size-48);
+}
+
+.featuresText {
+  margin: 63px 0 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-15);
+  font-weight: 500;
+  line-height: var(--cc-line-height-auto);
+}
+
+/* Sur-titre de SECTION|app. */
+.eyebrowWide > span {
+  width: 36px;
+}
+
+.eyebrowWide {
+  gap: var(--cc-space-3);
+}
+
+/* ===================== SECTION|app — application mobile ===================== */
+.app {
+  padding: 70px 0;
+  background: var(--cc-color-surface-porcelain);
+}
+
+.appGrid {
+  display: grid;
+  grid-template-columns: 540px minmax(0, 720px);
+  column-gap: var(--cc-space-5);
+  align-items: start;
+}
+
+.appIntro {
+  padding-top: 13px;
+}
+
+.appTitle {
+  margin: 34px 0 0;
+  font-family: var(--cc-font-display);
+  font-weight: 700;
+  line-height: var(--cc-line-height-auto);
+}
+
+.appLine1,
+.appLine2 {
+  display: block;
+}
+
+.appLine1 {
+  color: var(--cc-color-text-primary);
+  font-size: var(--cc-font-size-46);
+}
+
+.appLine2 {
+  margin-top: 3px;
+  color: var(--cc-color-brand-cobalt);
+  font-size: var(--cc-font-size-54);
+}
+
+.appSubtitle {
+  margin: 26px 0 0;
+  color: var(--cc-color-text-primary);
+  font-size: var(--cc-font-size-22);
+  font-weight: 700;
+  line-height: var(--cc-line-height-auto);
+}
+
+.appText {
+  margin: 26px 0 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-16);
+  font-weight: 500;
+  line-height: var(--cc-line-height-auto);
+}
+
+.appAction {
+  min-width: 260px;
+  margin-top: 54px;
+}
+
+.appNote {
+  margin: 25px 0 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-11);
+  font-weight: 500;
+  line-height: var(--cc-line-height-auto);
+}
+
+.appPresentation {
+  display: block;
+}
+
+.appPresentation img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--cc-radius-r18);
+}
+
+/* ===================== SECTION|faq ===================== */
+.faq {
+  padding: 44px 0 72px;
+  background: var(--cc-color-surface-white);
+}
+
+.faqGrid {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 370px) minmax(0, 640px);
+  grid-template-areas: 'photo intro list';
+  column-gap: 30px;
+  align-items: start;
+}
+
+.faqPhoto {
+  grid-area: photo;
+  display: block;
+  width: 100%;
+  height: 380px;
+  margin-top: var(--cc-space-11);
+  object-fit: cover;
+  border-radius: var(--cc-radius-r20);
+}
+
+.faqIntro {
+  grid-area: intro;
+}
+
+.faqEyebrow {
+  margin: 0;
+  color: var(--cc-color-brand-cobalt);
+  font-size: var(--cc-font-size-12);
+  font-weight: 700;
+  line-height: var(--cc-line-height-auto);
+}
+
+.faqTitle {
+  margin: 15px 0 0;
+  color: var(--cc-color-text-primary);
+  font-family: var(--cc-font-display);
+  font-size: var(--cc-font-size-37);
+  font-weight: 700;
+  line-height: var(--cc-line-height-auto);
+}
+
+.faqText {
+  margin: var(--cc-space-2-5) 0 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-14);
+  font-weight: 500;
+  line-height: var(--cc-line-height-auto);
+}
+
+.faqList {
+  grid-area: list;
+  margin-top: var(--cc-space-2);
+}
+
+.faqAccordion {
+  /* Instance « FAQ · Accordéons interactifs » : hauteur réservée 356 px (414 en Mobile Web), réponse ouverte comprise. */
+  min-height: 356px;
+}
+
+.faqAction {
+  min-width: 240px;
+  margin-top: var(--cc-space-4);
+}
+
+/* ===================== SECTION|cta ===================== */
+.cta {
+  padding-bottom: 62px;
+  background: var(--cc-color-brand-cobalt);
+  color: var(--cc-color-text-on-brand);
+}
+
+.ctaAccent {
+  display: block;
+  width: 46px;
+  height: var(--cc-space-1);
+  background: var(--cc-color-brand-solar);
+  border-radius: var(--cc-radius-r2);
+}
+
+.ctaRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cc-space-6);
+  padding-top: var(--cc-space-6);
+}
+
+.ctaTitle {
+  margin: 0;
+  font-family: var(--cc-font-display);
+  font-size: var(--cc-font-size-32);
+  font-weight: 700;
+  line-height: var(--cc-line-height-auto);
+}
+
+.ctaText {
+  margin: var(--cc-space-3) 0 0;
+  font-size: var(--cc-font-size-14);
+  font-weight: 500;
+  line-height: var(--cc-line-height-auto);
+}
+
+.ctaAction {
+  flex: none;
+  min-width: 285px;
+}
+
+/* ===================== Tablette (768–1023) ===================== */
+@media (max-width: 1023px) {
+  .featuresHead {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+    margin-bottom: 30px;
+  }
+
+  .featuresLine1 {
+    font-size: var(--cc-font-size-40);
+  }
+
+  .featuresLine2 {
+    margin-top: var(--cc-space-1);
+    font-size: var(--cc-font-size-38);
+  }
+
+  .featuresText {
+    margin-top: 0;
+    font-size: var(--cc-font-size-13);
+  }
+
+  .app {
+    padding: 31px 0 16px;
+  }
+
+  .appGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .appIntro {
+    display: contents;
+  }
+
+  .appIntro > * {
+    grid-column: 1;
+  }
+
+  .appTitle {
+    margin-top: 26px;
+  }
+
+  .appLine1 {
+    font-size: var(--cc-font-size-40);
+  }
+
+  .appLine2 {
+    font-size: var(--cc-font-size-44);
+  }
+
+  .appSubtitle {
+    margin-top: 10px;
+    font-size: var(--cc-font-size-19);
+  }
+
+  .appText {
+    margin-top: 14px;
+    font-size: var(--cc-font-size-13);
+  }
+
+  .appAction {
+    min-width: 240px;
+    margin-top: 21px;
+    justify-self: start;
+  }
+
+  /* Présentation produit entre le bouton et la note (ordre des maquettes 768 / 390). */
+  .appPresentation {
+    order: 1;
+    margin-top: var(--cc-space-4);
+  }
+
+  .appNote {
+    order: 2;
+    margin-top: 10px;
+  }
+
+  .faq {
+    padding: 44px 0 10px;
+  }
+
+  .faqGrid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'intro'
+      'photo'
+      'list';
+  }
+
+  .faqTitle {
+    font-size: var(--cc-font-size-38);
+  }
+
+  .faqText {
+    margin-top: var(--cc-space-2);
+  }
+
+  .faqPhoto {
+    width: 260px;
+    height: 175px;
+    margin-top: 37px;
+  }
+
+  .faqList {
+    margin-top: 30px;
+  }
+
+  .faqAction {
+    min-width: 250px;
+  }
+
+  .cta {
+    padding-bottom: 17px;
+  }
+
+  .ctaRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 41px;
+  }
+
+  .ctaTitle {
+    font-size: var(--cc-font-size-28);
+  }
+
+  .ctaAction {
+    min-width: 280px;
+  }
+}
+
+/* ===================== Mobile Web (< 768) ===================== */
+@media (max-width: 767px) {
+  .featuresLine1 {
+    font-size: var(--cc-font-size-32);
+  }
+
+  .featuresLine2 {
+    font-size: var(--cc-font-size-28);
+  }
+
+  .featuresText {
+    margin-top: var(--cc-space-3-5);
+  }
+
+  .featuresHead {
+    margin-bottom: 17px;
+  }
+
+  .app {
+    padding-bottom: 24px;
+  }
+
+  .appTitle {
+    margin-top: 26px;
+  }
+
+  .appLine1 {
+    font-size: var(--cc-font-size-31);
+  }
+
+  .appLine2 {
+    margin-top: 40px;
+    font-size: var(--cc-font-size-36);
+  }
+
+  .appSubtitle {
+    margin-top: 14px;
+    font-size: var(--cc-font-size-16);
+  }
+
+  .appText {
+    margin-top: 10px;
+  }
+
+  .appAction {
+    width: 100%;
+    margin-top: 14px;
+  }
+
+  .appPresentation {
+    margin-top: 18px;
+  }
+
+  .appNote {
+    margin-top: var(--cc-space-2);
+  }
+
+  .faq {
+    padding-bottom: 31px;
+  }
+
+  .faqTitle {
+    font-size: var(--cc-font-size-30);
+  }
+
+  .faqText {
+    margin-top: 43px;
+  }
+
+  .faqPhoto {
+    width: 100%;
+    height: 155px;
+    margin-top: 19px;
+  }
+
+  .faqList {
+    margin-top: var(--cc-space-5);
+  }
+
+  .faqAccordion {
+    min-height: 414px;
+  }
+
+  .faqAction {
+    width: 100%;
+  }
+
+  .cta {
+    padding-bottom: 23px;
+  }
+
+  .ctaRow {
+    gap: 30px;
+  }
+
+  .ctaTitle {
+    font-size: var(--cc-font-size-26);
+  }
+
+  .ctaText {
+    margin-top: 9px;
+  }
+
+  .ctaAction {
+    width: 100%;
+    min-width: 0;
+  }
+}

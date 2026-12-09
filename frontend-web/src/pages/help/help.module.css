@@ -1,0 +1,880 @@
+/*
+ * ACC-11 Centre d'aide et contact, Web 1440 × 900 (section Figma 7796:10645) : mesures relevées sur
+ * home (7796:10697), cat-account (54621:10525), account (7796:10901), results (7796:10839),
+ * empty (7796:10863), contact (7796:10679), offline (7796:10659), public* (7796:10778, 54621:10915…).
+ * Coquille commune avec ACC-12 (SupportShell). Les ordonnées citées sont celles du cadre (en-tête 0-89).
+ */
+
+/* La zone utile va du filet d'en-tête (y 89) au filet du pied (y 850) */
+.main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+.loading {
+  flex: 1;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.primary,
+.outline {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--cc-radius-sm);
+  font: inherit;
+  font-size: var(--cc-font-size-13);
+  font-weight: 700;
+  line-height: 16.4px;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.primary {
+  background: var(--cc-color-brand-cobalt);
+  color: var(--cc-color-surface-white);
+}
+.primary:hover {
+  background: var(--cc-color-interaction-cobalt-hover);
+}
+.outline {
+  border: var(--cc-border-hairline) solid var(--cc-color-border-subtle);
+  background: var(--cc-color-surface-white);
+  color: var(--cc-color-brand-cobalt);
+}
+.outline:hover {
+  border-color: var(--cc-color-brand-cobalt);
+}
+.primary:focus-visible,
+.outline:focus-visible,
+.articleRow:focus-visible,
+.themeRow:focus-visible,
+.sideItem:focus-visible,
+.tocItem:focus-visible,
+.crumbHome:focus-visible,
+.searchHome:focus-visible,
+.centeredHome:focus-visible,
+.ticketsLink:focus-visible,
+.clear:focus-visible {
+  outline: 2px solid var(--cc-color-brand-cobalt);
+  outline-offset: 2px;
+}
+
+/* Champ de recherche : Porcelain, filet Subtle, rayon 11 ; loupe 22 à (17, 19), texte à 52 */
+.search {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 60px;
+  padding: 0 17px;
+  border: var(--cc-border-hairline) solid var(--cc-color-border-subtle);
+  border-radius: 11px;
+  background: var(--cc-color-surface-porcelain);
+}
+.search:focus-within {
+  border-color: var(--cc-color-brand-cobalt);
+}
+.search img {
+  flex: none;
+}
+.search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  margin-left: 13px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--cc-color-text-primary);
+  font: inherit;
+  font-size: var(--cc-font-size-15);
+  font-weight: 500;
+  line-height: 18.9px;
+}
+.search input::placeholder {
+  color: var(--cc-color-text-secondary);
+  opacity: 1;
+}
+.search input::-webkit-search-cancel-button {
+  appearance: none;
+}
+.searchHero {
+  width: min(860px, 100%);
+  margin: 19px auto 0;
+}
+.searchCompact {
+  flex: none;
+  width: 360px;
+  margin-top: 13px;
+}
+
+/* ---------- Accueil (home, public) ---------- */
+.home {
+  width: min(1272px, 100% - 48px);
+  margin: 0 auto;
+  padding-top: 43px;
+}
+.kicker {
+  margin: 0;
+  color: var(--cc-color-brand-cobalt);
+  font-size: var(--cc-font-size-12);
+  font-weight: 700;
+  line-height: 15.1px;
+  text-align: center;
+}
+.heroTitle {
+  margin: 22px 0 0;
+  font-family: var(--cc-font-display);
+  font-size: var(--cc-font-size-38);
+  font-weight: 700;
+  line-height: 47.9px;
+  text-align: center;
+}
+.heroLead {
+  margin: 15px 0 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-15);
+  font-weight: 500;
+  line-height: 18.9px;
+  text-align: center;
+}
+.heroMark {
+  display: block;
+  width: 44px;
+  height: 3px;
+  margin: 29px auto 0;
+  border-radius: var(--cc-radius-r2);
+  background: var(--cc-color-brand-solar);
+}
+
+/* Filet y 388 ; colonnes 630 | filet vertical x 748 (y 409, 417 px) | 566 */
+.columns {
+  display: flex;
+  align-items: flex-start;
+  margin-top: 26px;
+  border-top: var(--cc-border-hairline) solid var(--cc-color-border-subtle);
+}
+.themesCol {
+  flex: 0 1 630px;
+  min-width: 0;
+  padding-top: 34px;
+}
+.columnRule {
+  flex: none;
+  width: 1px;
+  height: 417px;
+  margin: 20px 41px 0 34px;
+  background: var(--cc-color-border-subtle);
+}
+.popularCol {
+  flex: 0 1 566px;
+  min-width: 0;
+  padding-top: 34px;
+}
+.colTitle,
+.colTitlePopular {
+  margin: 0 0 12px;
+  font-family: var(--cc-font-display);
+  font-size: var(--cc-font-size-22);
+  font-weight: 700;
+  line-height: 27.7px;
+}
+.colTitlePopular {
+  margin-bottom: 13.5px;
+  font-size: var(--cc-font-size-21);
+  line-height: 26.5px;
+}
+
+/* Ligne catégorie 630 × 82 : tuile 48 (0, 11), titre (66, 13), description (66, 38), flèche (605, 30) */
+.themeRow {
+  position: relative;
+  display: block;
+  height: 82px;
+  border-radius: var(--cc-radius-sm);
+  color: var(--cc-color-text-primary);
+  text-decoration: none;
+}
+.themeRow::after {
+  position: absolute;
+  bottom: 0;
+  left: 66px;
+  right: 0;
+  height: 1px;
+  background: var(--cc-color-border-subtle);
+  content: '';
+}
+.themeTile {
+  position: absolute;
+  top: 11px;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--cc-radius-md);
+  background: var(--cc-color-surface-blue-soft);
+}
+.themeTitle,
+.themeDescription {
+  position: absolute;
+  left: 66px;
+  right: 40px;
+}
+.themeTitle {
+  top: 13px;
+  font-size: var(--cc-font-size-16);
+  font-weight: 700;
+  line-height: 20.2px;
+}
+.themeDescription {
+  top: 38px;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-13);
+  font-weight: 500;
+  line-height: 16.4px;
+}
+.themeArrow {
+  position: absolute;
+  top: 30px;
+  right: 7px;
+}
+.themeRow:hover .themeTitle,
+.articleRow:hover .articleTitle {
+  color: var(--cc-color-brand-cobalt);
+}
+
+/* Ligne article 550 × 52 : livre 20 (0, 16), titre (31, 16), flèche (530, 16), filet en bas */
+.articleRow {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: min(550px, 100%);
+  height: 52px;
+  border-bottom: var(--cc-border-hairline) solid var(--cc-color-border-subtle);
+  color: var(--cc-color-text-primary);
+  text-decoration: none;
+}
+.articleBook {
+  position: absolute;
+  top: 16px;
+  left: 0;
+}
+.articleTitle {
+  position: absolute;
+  top: 16px;
+  left: 31px;
+  right: 30px;
+  overflow: hidden;
+  font-size: var(--cc-font-size-14);
+  font-weight: 700;
+  line-height: 17.6px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.articleArrow {
+  position: absolute;
+  top: 16px;
+  right: 2px;
+}
+
+/* Carte contact 566 × 130 (630 sur la page thème) : titre (18, 12), texte (18, 37), bouton 250 × 40 (18, 78) */
+.contactCard {
+  box-sizing: border-box;
+  width: min(566px, 100%);
+  height: 130px;
+  margin-top: 25px;
+  padding: 12px 18px 0;
+  border: var(--cc-border-hairline) solid var(--cc-color-border-subtle);
+  border-radius: var(--cc-radius-md);
+  background: var(--cc-color-surface-porcelain);
+}
+.contactCardWide {
+  width: min(630px, 100%);
+  margin-top: 145px;
+}
+.contactCard h2 {
+  margin: 0;
+  font-size: var(--cc-font-size-15);
+  font-weight: 700;
+  line-height: 18.9px;
+}
+.contactCard p {
+  margin: 6px 0 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-12);
+  font-weight: 500;
+  line-height: 15.1px;
+}
+.contactButton {
+  width: 250px;
+  height: 40px;
+  margin-top: 26px;
+}
+
+/* ---------- Pages thème et article (cadre 50-1390) ---------- */
+.frame {
+  width: min(1340px, 100% - 48px);
+  margin: 0 auto;
+}
+/* Bandeau y 89-177 : « Centre d'aide » 120 × 44 (y 107), fil (174, 122), recherche 360 × 60 (1030, 102) */
+.crumbBar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  height: 88px;
+  border-bottom: var(--cc-border-hairline) solid var(--cc-color-border-subtle);
+}
+.crumbs {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  margin-top: 18px;
+}
+.crumbHome,
+.searchHome,
+.centeredHome {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 120px;
+  height: 44px;
+  border-radius: var(--cc-radius-sm);
+  color: var(--cc-color-brand-cobalt);
+  font-size: var(--cc-font-size-13);
+  font-weight: 700;
+  line-height: 16.4px;
+  text-decoration: none;
+}
+.crumbHome:hover,
+.searchHome:hover,
+.centeredHome:hover,
+.ticketsLink:hover,
+.tocItem:hover {
+  text-decoration: underline;
+}
+.crumbTrail {
+  margin-left: 4px;
+  overflow: hidden;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-13);
+  font-weight: 500;
+  line-height: 16.4px;
+  text-overflow: ellipsis;
+  white-space: pre;
+}
+
+.body {
+  display: flex;
+  align-items: flex-start;
+}
+/* « CATÉGORIES D'AIDE » (50, 207) ; entrées 290 × 48 dès (40, 234), pas de 58 */
+.sideNav {
+  flex: none;
+  width: 290px;
+  margin-left: -10px;
+  padding-top: 29px;
+}
+.sideTitle,
+.label,
+.tocTitle {
+  margin: 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-11);
+  font-weight: 700;
+  line-height: 13.9px;
+}
+.sideTitle {
+  margin: 0 0 13px 10px;
+}
+.sideNav li + li {
+  margin-top: 10px;
+}
+.sideItem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding-left: 14px;
+  border-radius: var(--cc-radius-r6);
+  color: var(--cc-color-text-primary);
+  font-size: var(--cc-font-size-13);
+  font-weight: 500;
+  line-height: 16.4px;
+  text-decoration: none;
+}
+.sideItem:hover {
+  color: var(--cc-color-brand-cobalt);
+}
+.sideItem[aria-current='page'] {
+  background: var(--cc-color-surface-blue-soft);
+  color: var(--cc-color-brand-cobalt);
+  font-weight: 700;
+}
+.sideItem[aria-current='page']::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  border-radius: 1px;
+  background: var(--cc-color-brand-cobalt);
+  content: '';
+}
+/* Filet vertical x 350, y 198, 615 px */
+.sideRule {
+  flex: none;
+  width: 1px;
+  height: 615px;
+  margin: 20px 45px 0 20px;
+  background: var(--cc-color-border-subtle);
+}
+
+/* Page thème : tuile 52 (y 211), titre Sora 32 (285), signature 34 (337), chapô (359) */
+.themeContent {
+  flex: 1;
+  min-width: 0;
+  padding-top: 33px;
+}
+.themeContent > img {
+  display: block;
+}
+.themeHeading {
+  margin: 22px 0 0;
+  font-family: var(--cc-font-display);
+  font-size: var(--cc-font-size-32);
+  font-weight: 700;
+  line-height: 40.3px;
+}
+.themeMark,
+.articleMark {
+  display: block;
+  width: 34px;
+  height: 3px;
+  margin-top: 11.7px;
+  border-radius: var(--cc-radius-r2);
+  background: var(--cc-color-brand-solar);
+}
+.themeLead {
+  margin: 19px 0 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-15);
+  font-weight: 500;
+  line-height: 18.9px;
+}
+.themeContent .label {
+  margin-top: 43px;
+}
+.themeArticles {
+  margin-top: 18px;
+}
+
+/* Article (690) : catégorie (y 208), titre Sora 30 sur deux lignes au plus (238), signature 30 (324) */
+.article {
+  flex: 0 1 690px;
+  min-width: 0;
+  padding-top: 30px;
+}
+.articleKicker {
+  margin: 0;
+  color: var(--cc-color-brand-cobalt);
+  font-size: var(--cc-font-size-11);
+  font-weight: 700;
+  line-height: 13.9px;
+}
+.articleHeading {
+  min-height: 76px;
+  margin: 16px 0 0;
+  font-family: var(--cc-font-display);
+  font-size: var(--cc-font-size-30);
+  font-weight: 700;
+  line-height: 37.8px;
+}
+.articleMark {
+  width: 30px;
+  margin-top: 10px;
+}
+.articleSummary {
+  margin: 18px 0 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-14);
+  font-weight: 500;
+  line-height: 17.6px;
+}
+/* « Important » 690 × 74 (y 396) : Blue Soft, accent Cobalt 3 px, titre (16, 11), texte (16, 34) */
+.important {
+  position: relative;
+  box-sizing: border-box;
+  min-height: 74px;
+  margin-top: 33.4px;
+  padding: 11px 16px 12px;
+  overflow: hidden;
+  border-radius: var(--cc-radius-r9);
+  background: var(--cc-color-surface-blue-soft);
+}
+.important::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  background: var(--cc-color-brand-cobalt);
+  content: '';
+}
+.importantTitle {
+  margin: 0;
+  font-size: var(--cc-font-size-13);
+  font-weight: 700;
+  line-height: 16.4px;
+}
+.importantText {
+  margin: 6.6px 0 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-12);
+  font-weight: 500;
+  line-height: 15.1px;
+}
+/* Étapes dès y 490, pas de 86 : pastille 32, titre 17/21.4 (45, 0), texte (45, 28), filet (45, 79) */
+.steps {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.step {
+  position: relative;
+  box-sizing: border-box;
+  min-height: 80px;
+  padding: 0 0 12px 45px;
+  scroll-margin: 24px;
+}
+.step::after {
+  position: absolute;
+  bottom: 0;
+  left: 45px;
+  right: 0;
+  height: 1px;
+  background: var(--cc-color-border-subtle);
+  content: '';
+}
+.step + .step {
+  margin-top: 6px;
+}
+.stepNumber {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--cc-color-surface-blue-soft);
+  color: var(--cc-color-brand-cobalt);
+  font-size: var(--cc-font-size-13);
+  font-weight: 700;
+  line-height: 16.4px;
+}
+.stepTitle {
+  margin: 0;
+  font-size: var(--cc-font-size-17);
+  font-weight: 700;
+  line-height: 21.4px;
+}
+.stepText {
+  margin: 6.6px 0 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-13);
+  font-weight: 500;
+  line-height: 16.4px;
+}
+.stillButton {
+  width: 270px;
+  height: 48px;
+  margin: 23px 0 24px;
+}
+/* « DANS CET ARTICLE » : filet x 1120 (y 207, 226 px), textes x 1140 dès y 210, pas de 51 */
+.tocRule {
+  flex: none;
+  width: 1px;
+  height: 226px;
+  margin: 29px 19px 0 34px;
+  background: var(--cc-color-border-subtle);
+}
+.toc {
+  flex: 0 1 250px;
+  min-width: 0;
+  padding-top: 32px;
+}
+.tocTitle {
+  margin-bottom: 21px;
+}
+.toc li + li {
+  margin-top: 35.9px;
+}
+.tocItem {
+  display: block;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-12);
+  font-weight: 500;
+  line-height: 15.1px;
+  text-decoration: none;
+}
+.tocItem[aria-current='true'] {
+  color: var(--cc-color-brand-cobalt);
+  font-weight: 700;
+}
+
+/* ---------- Recherche (results, empty) : colonne 1104 centrée (x 168) ---------- */
+.searchPage {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: min(1104px, 100% - 48px);
+  margin: 0 auto;
+  padding-top: 19px;
+}
+.searchHome {
+  width: 135px;
+  margin-left: -8px;
+}
+.searchTitle {
+  margin: 11px 0 0;
+  font-family: var(--cc-font-display);
+  font-size: var(--cc-font-size-34);
+  font-weight: 700;
+  line-height: 42.8px;
+}
+.searchWide {
+  margin-top: 20.2px;
+  border-color: var(--cc-color-brand-cobalt);
+  background: var(--cc-color-surface-white);
+}
+.clear {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 25px;
+  height: 28px;
+  margin: 0 1px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--cc-radius-r6);
+  background: transparent;
+  color: var(--cc-color-text-secondary);
+  font: inherit;
+  font-size: var(--cc-font-size-22);
+  font-weight: 500;
+  line-height: 27.7px;
+  cursor: pointer;
+}
+.count {
+  margin: 21px 0 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-11);
+  font-weight: 700;
+  line-height: 13.9px;
+}
+.resultList {
+  margin-top: 23.1px;
+}
+.resultList li + li {
+  margin-top: 33px;
+}
+/* État vide : icône 70 (y 318), « Aucun résultat » Sora 22 (404), texte (439), SUGGESTIONS (521) */
+.empty {
+  margin-top: 32px;
+  text-align: center;
+}
+.empty img {
+  display: block;
+  margin: 0 auto;
+}
+.empty h2 {
+  margin: 16px 0 0;
+  font-family: var(--cc-font-display);
+  font-size: var(--cc-font-size-22);
+  font-weight: 700;
+  line-height: 27.7px;
+}
+.empty p {
+  margin: 7.3px 0 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-13);
+  font-weight: 500;
+  line-height: 16.4px;
+}
+.suggestLabel {
+  margin-top: 65.6px;
+}
+.suggestLabel + .resultList {
+  margin-top: 20.1px;
+}
+/* « Retour au centre d'aide » 250 × 48, bas à y 813 */
+.searchBack {
+  align-self: flex-start;
+  width: 250px;
+  height: 48px;
+  margin: auto 0 37px;
+}
+.searchPage > [aria-live] {
+  padding-bottom: 24px;
+}
+
+/* ---------- Contact, contact public, indisponible : colonne 760 centrée (x 340) ---------- */
+.centered {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 18px 70px 0;
+}
+.centeredHome {
+  width: 135px;
+}
+.centeredCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(760px, 100%);
+  margin: 0 auto;
+  padding-bottom: 69px;
+}
+.illustration {
+  margin-top: 36px;
+}
+.centeredTitle {
+  margin: 28px 0 0;
+  font-family: var(--cc-font-display);
+  font-size: var(--cc-font-size-30);
+  font-weight: 700;
+  line-height: 37.8px;
+  text-align: center;
+}
+.centeredLead {
+  margin: 8.2px 0 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-13);
+  font-weight: 500;
+  line-height: 16.4px;
+  text-align: center;
+}
+/* Option 760 × 180 (y 398) : titre 16 (20, 16), texte (20, 46), bouton 320 × 44 (20, 115) */
+.option {
+  box-sizing: border-box;
+  width: 100%;
+  height: 180px;
+  margin-top: 30.6px;
+  padding: 16px 20px 0;
+  border: var(--cc-border-hairline) solid var(--cc-color-border-subtle);
+  border-radius: var(--cc-radius-md);
+}
+.option h2 {
+  margin: 0;
+  font-size: var(--cc-font-size-16);
+  font-weight: 700;
+  line-height: 20.2px;
+}
+.option p {
+  margin: 9.8px 0 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-13);
+  font-weight: 500;
+  line-height: 16.4px;
+}
+.optionButton,
+.optionDisabled {
+  width: 320px;
+  max-width: 100%;
+  height: 44px;
+  margin-top: 52.6px;
+}
+.optionDisabled {
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: var(--cc-radius-sm);
+  background: var(--cc-color-surface-porcelain);
+  color: var(--cc-color-text-secondary);
+  font: inherit;
+  font-size: var(--cc-font-size-13);
+  font-weight: 700;
+  line-height: 16.4px;
+  cursor: not-allowed;
+}
+/* Confidentialité 760 × 76 (y 602) : Porcelain r10, titre (16, 12), texte (16, 36) */
+.privacy {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 76px;
+  margin-top: 24px;
+  padding: 12px 16px;
+  border-radius: var(--cc-radius-r10);
+  background: var(--cc-color-surface-porcelain);
+}
+.privacy h2 {
+  margin: 0;
+  font-size: var(--cc-font-size-13);
+  font-weight: 700;
+  line-height: 16.4px;
+}
+.privacy p {
+  margin: 7.6px 0 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-12);
+  font-weight: 500;
+  line-height: 15.1px;
+}
+/* « Consulter mes tickets » 330 × 44 (y 688), bouton 330 × 48 (y 733) */
+.ticketsLink {
+  display: grid;
+  place-items: center;
+  width: 330px;
+  height: 44px;
+  margin-top: 10px;
+  border-radius: var(--cc-radius-sm);
+  color: var(--cc-color-brand-cobalt);
+  font-size: var(--cc-font-size-13);
+  font-weight: 700;
+  line-height: 16.4px;
+  text-decoration: none;
+}
+.centeredButton {
+  width: 330px;
+  max-width: 100%;
+  height: 48px;
+  margin-top: 1px;
+}
+.centeredButtonAlone {
+  margin-top: 55px;
+}
+
+@media (max-width: 1100px) {
+  .columns,
+  .body {
+    flex-wrap: wrap;
+  }
+  .columnRule,
+  .sideRule,
+  .tocRule {
+    display: none;
+  }
+  .themesCol,
+  .popularCol,
+  .article,
+  .toc,
+  .themeContent {
+    flex-basis: 100%;
+  }
+  .crumbBar {
+    flex-wrap: wrap;
+    height: auto;
+    padding-bottom: 16px;
+  }
+}

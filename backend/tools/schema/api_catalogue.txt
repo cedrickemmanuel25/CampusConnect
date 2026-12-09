@@ -1,0 +1,477 @@
+F-AUTH-01 POST /auth/membership-requests
+    in: institution_id, email, matricule?, invitation_token?, evidence_file_id?
+    ok: 201 request_id, status Compte vérifié ou invitation ; scolarité pour décision
+F-AUTH-02 POST /auth/login
+    in: email, password, code_mfa?
+    ok: 200 session Web ou jeton natif, contexts[] ; 202 challenge si requis Public limité en débit, contexte choisi séparément
+F-AUTH-03 POST /auth/password/reset-requests
+    in: email
+    ok: 202 accepted (réponse neutre) Public limité en débit
+F-AUTH-04 POST /institutions/{i}/role-assignments
+    in: membership_id, role_id, scope_data?, expires_at?, reason
+    ok: 201 assignment_id, status Administration locale habilitée ; pas d’auto-élévation
+F-AUTH-05 POST /auth/logout
+    in: -
+    ok: 204 Session courante ; révocation serveur
+F-AUTH-01 POST /institutions/{i}/membership-requests/{id}/decisions
+    in: decision, reason, revision
+    ok: 200 status Scolarité habilitée
+F-AUTH-02 GET /auth/contexts
+    in: -
+    ok: 200 contexts[] Compte authentifié
+F-AUTH-02 POST /auth/context
+    in: context_id
+    ok: 200 active_context, context_revision, capabilities[] Contexte autorisé uniquement
+F-AUTH-02 GET /auth/me
+    in: -
+    ok: 200 account, context, capabilities[] Session active
+F-AUTH-03 POST /auth/password/reset
+    in: token, password, password_confirmation
+    ok: 204 Jeton valide, à usage unique
+F-AUTH-05 GET /auth/sessions
+    in: -
+    ok: 200 sessions[] Titulaire
+F-AUTH-05 DELETE /auth/sessions/{id}
+    in: -
+    ok: 204 Titulaire, révocation
+F-AUTH-04 DELETE /institutions/{i}/role-assignments/{id}
+    in: reason
+    ok: 204 Administration habilitée
+F-INST-01 POST /central/institutions
+    in: code, name, type, city, contact_email, evidence_file_ids[]
+    ok: 201 id, status Central institution.manage
+F-INST-02 POST /central/institutions/{id}/decisions
+    in: decision, reason, referent_user_id
+    ok: 200 id, status Central approbateur distinct
+F-INST-03 PATCH /central/institutions/{id}
+    in: status, reason, revision
+    ok: 200 id, status, revision Central habilité ; paramètres locaux via I/settings
+F-INST-03 PUT /institutions/{i}/s
+    in: settings, revision
+    ok: 200 settings, revision Administration locale
+F-ORG-01 POST /institutions/{i}/programs
+    in: department_id, code, name, diploma
+    ok: 201 id, status Local structure.manage
+F-ORG-02 POST /institutions/{i}/curricula
+    in: program_id, level_id, revision, units[]
+    ok: 201 id, status Pédagogie ; publication séparée
+F-ORG-03 POST /institutions/{i}/course-assignments
+    in: class_id, curriculum_subject_id, teacher_id, semester_id, hours
+    ok: 201 id, status Pédagogie ; contexte local
+F-ORG-01 GET /institutions/{i}/academic-s
+    in: year_id?
+    ok: 200 faculties[], departments[], programs[], classes[] Administration et pédagogie
+F-ETU-01 POST /institutions/{i}/students
+    in: matricule, first_name, last_name, source_ref?
+    ok: 201 student_id, status Scolarité ; import asynchrone distinct
+F-ETU-02 POST /institutions/{i}/enrollments
+    in: student_id, class_id, start_date
+    ok: 201 enrollment_id, status Scolarité ; inscription pédagogique complément PAR-02
+F-ETU-03 PATCH /institutions/{i}/students/{id}
+    in: status, reason, revision
+    ok: 200 student_id, status Scolarité ; transitions académiques PAR-03
+F-ETU-01 POST /institutions/{i}/import-jobs
+    in: source_file_id, source_hash, mapping
+    ok: 202 job_id, status Scolarité
+F-ETU-01 GET /institutions/{i}/students
+    in: q?, class_id?, cursor?
+    ok: 200 items[], next_cursor Scolarité
+F-ETU-01 GET /institutions/{i}/students/{id}
+    in: -
+    ok: 200 dossier Scolarité ou propriétaire autorisé
+F-ENS-01 POST /institutions/{i}/teacher-invitations
+    in: email, professional_code?, speciality?
+    ok: 201 invitation_id, status Administration locale
+F-ENS-02 GET /institutions/{i}/me/teaching-groups
+    in: semester_id?, cursor?
+    ok: 200 assignments[], groups[] Enseignant affecté
+F-ENS-03 POST /institutions/{i}/teachers/{id}/deactivate
+    in: reason, revision
+    ok: 200 status Administration locale ; affectations futures contrôlées
+F-ENS-04 PATCH /institutions/{i}/me/teacher-profile
+    in: speciality, professional_code?, revision
+    ok: 200 profile, revision Enseignant ; champs officiels approuvés par scolarité
+F-ENS-02 GET /institutions/{i}/course-assignments/{id}/r
+    in: -
+    ok: 200 enrollments[] Enseignant affecté
+F-TAB-01 GET /institutions/{i}/me/dashboard
+    in: date?, semester_id?
+    ok: 200 next_sessions[], alerts[], shortcuts[] Contexte actif, projection selon rôle
+F-TAB-02 PUT /institutions/{i}/me/dashboard/p
+    in: shortcuts[], revision
+    ok: 200 preferences, revision Titulaire
+F-EDT-01 POST /institutions/{i}/schedules
+    in: assignment_id, classroom_id?, starts_at, ends_at, type
+    ok: 201 id, status, revision Pédagogie ; 409 conflit campus/salle/ groupe
+F-EDT-02 POST /institutions/{i}/schedules/{id}/publish
+    in: revision, reason?
+    ok: 200 status, revision Pédagogie habilitée
+F-EDT-03 GET /institutions/{i}/me/schedules
+    in: from, to, cursor?
+    ok: 200 items[], next_cursor Contexte actif ; périmètre affectation
+F-EDT-02 POST /institutions/{i}/schedules/{id}/cancel
+    in: revision, reason
+    ok: 200 status, revision Publication habilitée
+F-NOT-01 PUT /institutions/{i}/grade-batches/{id}/grades
+    in: revision, items[{enrollment_id,score,abs ence_status}]
+    ok: 200 batch, revision Enseignant affecté ; barème serveur
+F-NOT-02 POST /institutions/{i}/grade-batches/{id}/publish
+    in: revision, grading_rule_id
+    ok: 200 publication_id Lot validé ; habilitation distincte
+F-NOT-03 POST /institutions/{i}/grades/{id}/corrections
+    in: new_score?, new_absence, reason, revision
+    ok: 201 correction_id, status Enseignant affecté ; décision séparée
+F-NOT-04 GET /institutions/{i}/me/results
+    in: year_id?, semester_id?
+    ok: 200 publications[] Étudiant propre dossier publié
+F-NOT-01 POST /institutions/{i}/grade-batches/{id}/submit
+    in: revision
+    ok: 200 status, revision Enseignant affecté
+F-NOT-02 POST /institutions/{i}/grade-batches/{id}/validate
+    in: revision, decision, reason?
+    ok: 200 status, revision Validateur distinct
+F-NOT-03 POST /institutions/{i}/grade-corrections/{id}/d
+    in: decision, reason, revision
+    ok: 200 status, revision Validateur habilité
+F-RES-01 POST /institutions/{i}/teaching-resources
+    in: assignment_id, title, description, kind, file_id?, external_url?, due_at?
+    ok: 201 resource_id, status Enseignant affecté
+F-RES-02 POST /institutions/{i}/files/{id}/access
+    in: resource_type, resource_id
+    ok: 200 url, expires_at Droit parent recontrôlé
+F-RES-03 POST /institutions/{i}/resources/{id}/submissions
+    in: file_id, client_key
+    ok: 201 submission_id, submitted_at Étudiant inscrit ; délai
+F-RES-02 GET /institutions/{i}/me/courses
+    in: semester_id?, cursor?
+    ok: 200 courses[] Étudiant éligible
+F-RES-02 GET /institutions/{i}/courses/{id}/resources
+    in: cursor?
+    ok: 200 resources[] Affectation ou inscription
+F-RES-03 GET /institutions/{i}/resources/{id}/submissions
+    in: cursor?
+    ok: 200 items[] Enseignant affecté / propre remise
+F-BIB-01 POST /institutions/{i}/library-items
+    in: title, author, domain, license, file_id?, external_url?, access_rule
+    ok: 201 item_id, status Bibliothécaire
+F-BIB-02 GET /institutions/{i}/library-i
+    in: q?, domain?, cursor?
+    ok: 200 items[], next_cursor Audience autorisée
+F-EXA-01 POST /institutions/{i}/assessments
+    in: assignment_id, schedule_id?, title, max_score, weight, session, mode
+    ok: 201 assessment_id, status Pédagogie / enseignant selon délégation
+F-EXA-02 PUT /institutions/{i}/assessments/{id}/questions
+    in: revision, questions[]
+    ok: 200 assessment_id, revision Enseignant affecté ; aucune clé de réponse publique
+F-EXA-03 POST /institutions/{i}/quiz-attempts/{id}/submit
+    in: answers[], revision
+    ok: 200 receipt, status Titulaire, fenêtre serveur
+F-EXA-02 POST /institutions/{i}/assessments/{id}/publish
+    in: revision
+    ok: 200 status Enseignant ou pédagogie habilité
+F-EXA-03 POST /institutions/{i}/assessments/{id}/a
+    in: client_key
+    ok: 201 attempt_id, deadline_at Étudiant éligible
+F-COM-01 POST /institutions/{i}/community-groups
+    in: name, kind, visibility, class_id?, program_id?
+    ok: 201 group_id, status Créateur autorisé ; accès selon audience
+F-COM-02 POST /institutions/{i}/community-groups/{id}/posts
+    in: kind, body, file_id?
+    ok: 201 post_id, status Membre autorisé
+F-COM-03 POST /institutions/{i}/moderation-reports
+    in: target_type, target_id, reason
+    ok: 201 report_id, status Utilisateur autorisé ; décision modérateur séparée
+F-COM-01 POST /institutions/{i}/community-groups/{id}/memberships
+    in: action
+    ok: 200 status Audience et invitation
+F-COM-02 POST /institutions/{i}/posts/{id}/comments
+    in: body
+    ok: 201 comment_id Membre autorisé
+F-COM-03 POST /institutions/{i}/moderation-reports/{id}/d
+    in: decision, reason
+    ok: 200 status Modérateur attribué
+F-MSG-01 POST /institutions/{i}/conversations
+    in: kind, member_ids[], group_id?
+    ok: 201 conversation_id Participants autorisés, blocages contrôlés
+F-MSG-02 POST /institutions/{i}/conversations/{id}/messages
+    in: body?, file_id?, client_key
+    ok: 201 message_id, created_at Membre actif ; au moins un contenu
+F-MSG-03 POST /institutions/{i}/contact-blocks
+    in: blocked_id
+    ok: 201 block_id Compte local ; quitter discussion séparément
+F-MSG-02 GET /institutions/{i}/conversations/{id}/messages
+    in: cursor?
+    ok: 200 messages[], next_cursor Membre actif
+F-MSG-03 DELETE /institutions/{i}/conversations/{id}/m
+    in: -
+    ok: 204 Membre lui-même
+F-ANN-01 POST /institutions/{i}/announcements
+    in: title, body, audience, class_id?, expires_at?
+    ok: 201 announcement_id, status Communication habilitée ; national via central
+F-ANN-02 POST /institutions/{i}/events
+    in: title, description, venue, starts_at, ends_at, capacity?
+    ok: 201 event_id, status Organisateur habilité ; inscription séparée
+F-ANN-01 GET /institutions/{i}/me/announcements
+    in: cursor?
+    ok: 200 items[] Audience
+F-ANN-02 POST /institutions/{i}/events/{id}/r
+    in: client_key
+    ok: 201 registration_id Public local autorisé
+F-PRO-01 POST /offers
+    in: company_id, title, kind, location, description, expires_at
+    ok: 201 offer_id, status Entreprise vérifiée et auteur habilité
+F-PRO-02 POST /offers/{id}/applications
+    in: cv_file_id, profile_snapshot, message?, consent
+    ok: 201 application_id, status Candidat titulaire ; offre ouverte
+F-PRO-03 GET /me/applications
+    in: status?, cursor?
+    ok: 200 items[], next_cursor Candidat ; recruteur limité à ses offres
+F-PRO-01 POST /companies/{id}/verification
+    in: decision, reason
+    ok: 200 status Responsable insertion habilité
+F-PRO-02 PUT /me/professional-profile
+    in: headline, skills[], summary?
+    ok: 200 profile Titulaire
+F-PRO-03 POST /applications/{id}/e
+    in: status, comment?
+    ok: 200 status Recruteur offre propre ou candidat pour retrait
+F-DEM-01 POST /institutions/{i}/service-requests
+    in: service_type_id, description, attachments[]
+    ok: 201 reference, status Étudiant éligible
+F-DEM-02 POST /institutions/{i}/service-requests/{id}/transitions
+    in: status, reason?, result_file_id?, revision
+    ok: 200 reference, status Agent assigné ; transitions autorisées
+F-DEM-02 GET /institutions/{i}/service-r
+    in: status?, cursor?
+    ok: 200 items[] Agent assigné ou demandeur, projection distincte
+F-NTF-01 GET /me/notifications
+    in: cursor?, unread?
+    ok: 200 items[], next_cursor Titulaire ; génération interne outbox, pas d’API client d’envoi
+F-NTF-02 PUT /me/notification-preferences
+    in: preferences[]
+    ok: 200 preferences[] Titulaire ; alertes obligatoires distinctes
+F-NTF-02 POST /me/notifications/{id}/r
+    in: -
+    ok: 204 Titulaire
+F-STA-01 POST /institutions/{i}/reports
+    in: kind, period, filters
+    ok: 202 job_id, status Local rapport habilité
+F-STA-02 GET /central/metrics
+    in: period, institution_id?
+    ok: 200 aggregated_metrics Central indicateurs agrégés uniquement
+F-STA-01 GET /institutions/{i}/reports/{id}
+    in: -
+    ok: 200 status, download_url? Rapport autorisé
+F-SUP-01 POST /support/tickets
+    in: institution_id?, category, subject, body, file_id?
+    ok: 201 reference, status Utilisateur authentifié
+F-SUP-02 POST /support/tickets/{id}/events
+    in: body, status, visibility, file_id?
+    ok: 200 ticket_id, status Agent assigné ; visibilité contrôlée
+F-SUP-01 GET /support/t
+    in: cursor?, status?
+    ok: 200 tickets[] Demandeur / assigné
+F-PUB-01 GET /public/institutions
+    in: q?, city?, cursor?
+    ok: 200 public_items[], next_cursor Public ; fiche approuvée
+F-PUB-02 POST /public/contact-requests
+    in: name, email, type, organisation?, function?, message
+    ok: 201 reference Public limité en débit ; aucune lecture par référence
+F-PUB-03 PUT /central/public-institutions/{id}
+    in: description, slug, asset_key?, action, revision
+    ok: 200 status, revision Central communication habilitée
+F-PUB-01 GET /public/institutions/{slug}
+    in: -
+    ok: 200 public_profile Public approuvé
+F-PUB-02 GET /central/contact-requests
+    in: status?, type?, cursor?
+    ok: 200 items[] Central contact
+F-PUB-02 PATCH /central/contact-requests/{id}
+    in: status, assignee_id?, revision
+    ok: 200 status Agent contact
+F-PAR-01 POST /institutions/{i}/admissions
+    in: student_id?, source_ref, program_id, year_id, decision_date, evidence_file_id?
+    ok: 201 admission_id, status, revision admission.manage ; Scolarité Web
+F-PAR-02 PUT /institutions/{i}/enrollments/{id}/study-contract
+    in: revision, administrative_status, unit_ids[], campus_id
+    ok: 200 enrollment_id, contract_id, status, revision enrollment.manage ; Scolarité Web ; responsable pédagogique Web pour choix d’UE
+F-PAR-03 POST /institutions/{i}/students/{id}/transitions
+    in: kind, source_enrollment_id, target_class_id?, effective_date, reason, evidence_file_id?
+    ok: 201 transition_id, status enrollment.transition ; Scolarité Web
+F-PAR-04 GET /institutions/{i}/me/academic-history
+    in: year_id?, semester_id?
+    ok: 200 enrollments[], contracts[], published_decisions[] student.self.read ; Étudiant Mobile/ Web
+F-PAR-05 POST /institutions/{i}/students/{id}/completion
+    in: decision_id, completion_date, outcome, alumni_access, reason
+    ok: 200 student_id, status, revision student.complete ; Scolarité Web
+F-PAR-01 GET /institutions/{i}/admissions
+    in: year_id?, status?, cursor?
+    ok: 200 items[] Scolarité
+F-PAR-01 POST /institutions/{i}/admissions/{id}/decisions
+    in: decision, reason, revision
+    ok: 200 status Scolarité approbation
+F-PAR-02 GET /institutions/{i}/enrollments/{id}/study-contract
+    in: -
+    ok: 200 contract, units[] Scolarité, pédagogie ou propriétaire
+F-PAR-03 GET /institutions/{i}/students/{id}/t
+    in: cursor?
+    ok: 200 items[] Scolarité
+F-CAM-01 POST /institutions/{i}/campuses
+    in: code, name, city, address, timezone
+    ok: 201 campus_id, status, revision campus.manage ; Administration locale Web
+F-CAM-02 PUT /institutions/{i}/campus-assignments
+    in: program_id, campus_ids[], class_id?, classroom_id?, travel_buffer_minutes, revision
+    ok: 200 assignment_refs[], revision campus.assign ; Administration locale et pédagogie Web
+F-CAM-01 GET /institutions/{i}/campuses
+    in: status?, cursor?
+    ok: 200 items[] Institution habilitée
+F-CAM-01 PATCH /institutions/{i}/campuses/{id}
+    in: name, city, address, status, revision
+    ok: 200 campus, revision Local Web
+F-ASS-01 PUT /institutions/{i}/schedules/{id}/attendance
+    in: revision, records[{enrollment_id,status,a rrived_at?,comment?}], submit
+    ok: 200 sheet_id, revision, status, missing_count attendance.record ; Enseignant Mobile/Web
+F-ASS-02 POST /institutions/{i}/attendance-corrections/{id}/decision
+    in: decision, reason, revision
+    ok: 200 correction_id, status, record_revision attendance.approve ; Enseignant propose ; pédagogie Web valide
+F-ASS-03 POST /institutions/{i}/me/attendance/justifications
+    in: record_id, reason_category, file_id?, note?
+    ok: 201 justification_id, status attendance.self.justify ; Étudiant Mobile/Web
+F-ASS-04 POST /institutions/{i}/attendance-justifications/{id}/decision
+    in: decision, reason, revision
+    ok: 200 justification_id, status, record_status attendance.justification.review ; Scolarité ou pédagogie habilitée Web
+F-ASS-01 GET /institutions/{i}/schedules/{id}/attendance
+    in: -
+    ok: 200 sheet, roster[], revision Enseignant affecté
+F-ASS-02 POST /institutions/{i}/attendance-records/{id}/corrections
+    in: proposed_status, reason, evidence_file_id?, revision
+    ok: 201 correction_id, status Enseignant affecté
+F-ASS-03 GET /institutions/{i}/me/attendance
+    in: semester_id?, cursor?
+    ok: 200 records[], counts Étudiant titulaire
+F-ASS-04 GET /institutions/{i}/attendance-justifications
+    in: status?, class_id?, cursor?
+    ok: 200 items[] Agent habilité local
+F-ASS-04 GET /institutions/{i}/attendance-r
+    in: period, campus_id?, class_id?
+    ok: 200 aggregate, counts Pédagogie / scolarité selon rôle
+F-LMD-01 POST /institutions/{i}/grading-rules/{id}/approve
+    in: revision, source_reference, decision, reason
+    ok: 200 rule_id, status, revision lmd.rule.approve ; Responsable pédagogique Web ; approbateur distinct
+F-LMD-02 POST /institutions/{i}/jury-sessions
+    in: semester_id, class_id, rule_id, session_code, member_ids[]
+    ok: 201 jury_id, status, revision jury.prepare ; Responsable pédagogique Web
+F-LMD-03 POST /institutions/{i}/jury-sessions/{id}/publish
+    in: revision, approval_ref, decision_set_hash
+    ok: 200 jury_id, publication_id, status jury.publish ; Membres du jury habilités Web ; président habilité
+F-LMD-04 GET /institutions/{i}/me/jury-decisions
+    in: year_id?, semester_id?
+    ok: 200 decisions[], unit_results[], credits_summary student.self.read ; Étudiant Mobile/ Web
+F-LMD-05 POST /institutions/{i}/jury-sessions/{id}/rectifications
+    in: reason, eligible_enrollment_ids[], assessment_ids[], revision
+    ok: 201 rectification_jury_id, status jury.rectify ; Responsable pédagogique et jury Web
+F-LMD-01 POST /institutions/{i}/grading-rules
+    in: curriculum_id, effective_year_id, rule_data, source_reference
+    ok: 201 rule_id, status Pédagogie Web
+F-LMD-01 POST /institutions/{i}/grading-rules/{id}/simulate
+    in: example_cases[]
+    ok: 200 results[] Pédagogie Web
+F-LMD-02 GET /institutions/{i}/jury-sessions
+    in: semester_id?, status?, cursor?
+    ok: 200 items[] Pédagogie Web
+F-LMD-02 POST /institutions/{i}/jury-sessions/{id}/calculate
+    in: revision
+    ok: 202 job_id, status Préparateur jury
+F-LMD-03 PUT /institutions/{i}/jury-sessions/{id}/decisions
+    in: revision, decisions[]
+    ok: 200 revision, decision_set_hash Membre habilité
+F-LMD-03 POST /institutions/{i}/jury-sessions/{id}/a
+    in: approved_hash, decision, reason?
+    ok: 201 approval_ref, status Membre habilité distinct
+F-DOC-01 POST /institutions/{i}/document-templates
+    in: type, template_file_id, required_source, fields[], validity_policy
+    ok: 201 template_id, status, revision document.template.manage ; Scolarité Web et approbateur habilité
+F-DOC-02 POST /institutions/{i}/official-documents
+    in: enrollment_id, template_id, source_type, source_id, service_request_id?
+    ok: 201 document_id, reference, status document.issue ; Scolarité Web ; émetteur autorisé
+F-DOC-03 GET /institutions/{i}/me/official-documents
+    in: type?, year_id?, cursor?
+    ok: 200 documents[], next_cursor student.self.read ; Étudiant Mobile/ Web ; visiteur Web pour vérification limitée
+F-DOC-04 POST /institutions/{i}/official-documents/{id}/revoke
+    in: reason, revision, replacement_source_id?
+    ok: 200 document_id, status, replacement_id? document.revoke ; Scolarité Web ; autorité émettrice
+F-DOC-01 GET /institutions/{i}/document-templates
+    in: type?, status?
+    ok: 200 items[] Scolarité Web
+F-DOC-01 POST /institutions/{i}/document-templates/{id}/approve
+    in: revision, decision
+    ok: 200 status Approbateur Web
+F-DOC-02 GET /institutions/{i}/official-documents
+    in: status?, type?, cursor?
+    ok: 200 items[] Émetteur Web
+F-DOC-03 POST /public/document-verifications
+    in: verification_code
+    ok: 200 minimal_status Public limité ; réponse neutre si inconnu
+F-DOC-03 POST /institutions/{i}/official-documents/{id}/download
+    in: -
+    ok: 200 url, expires_at Titulaire ou émetteur autorisé
+F-CEN-01 POST /central/contracts
+    in: institution_id, plan_id, starts_on, ends_on, seats, amount_xof, contract_file_id?
+    ok: 201 contract_id, status central.contract.manage ; Administration centrale Web ; rôle commercial distinct
+F-CEN-02 PUT /central/institutions/{id}/entitlements
+    in: modules[], storage_limit_bytes, seat_limit, effective_at, revision
+    ok: 200 entitlements[], revision central.entitlement.manage ; Administration centrale Web ; administrateur local lecture
+F-CEN-03 POST /central/operations/incidents
+    in: service, severity, institution_id?, summary, metric_ref?
+    ok: 201 incident_id, status central.ops.manage ; Administration centrale Web ; rôle exploitation
+F-CEN-04 PUT /central/public-content/{key}
+    in: locale, body, audience, starts_at?, ends_at?, revision, action
+    ok: 200 content_id, status, revision central.content.publish ; Communication centrale Web
+F-CEN-05 POST /central/import-jobs/{id}/retry
+    in: reason, expected_status
+    ok: 202 job_id, status central.integration.retry ; Administration centrale exploitation Web ; local pour son import
+F-CEN-06 POST /central/privacy-requests/{id}/decision
+    in: decision, reason, evidence_ref?, revision
+    ok: 200 request_id, status central.privacy.review ; Agent conformité central Web et référent local selon convention
+F-CEN-07 POST /central/role-assignments
+    in: user_id, role_id, expires_at?, justification, approval_ref
+    ok: 201 assignment_id, status central.roles.delegate ; Administrateur central sécurité Web, approbateur distinct
+F-CEN-01 GET /central/contracts
+    in: institution_id?, status?, cursor?
+    ok: 200 contracts[] Central commercial Web
+F-CEN-01 POST /central/commercial-plans
+    in: code, name, pricing_data, modules
+    ok: 201 plan_id, status Central commercial Web
+F-CEN-01 PATCH /central/contracts/{id}
+    in: status, reason, revision
+    ok: 200 status, revision Central commercial Web
+F-CEN-02 GET /central/institutions/{id}/entitlements
+    in: -
+    ok: 200 entitlements[], usage Central Web ; projection locale séparée
+F-CEN-03 GET /central/operations/health
+    in: period, institution_id?
+    ok: 200 metrics, incidents[] Central exploitation Web
+F-CEN-03 PATCH /central/operations/incidents/{id}
+    in: status, assigned_to?, reason
+    ok: 200 status Central exploitation Web
+F-CEN-04 GET /public/content
+    in: locale, keys[]
+    ok: 200 published_blocks[] Public uniquement
+F-CEN-05 GET /central/import-jobs
+    in: institution_id?, status?, cursor?
+    ok: 200 job_summaries[] Central exploitation Web, agrégats
+F-CEN-06 POST /central/privacy-requests
+    in: request_type, requester_ref, institution_id?, deadline_at
+    ok: 201 request_id, status Conformité Web
+F-CEN-06 GET /central/privacy-requests
+    in: status?, cursor?
+    ok: 200 items[] Conformité Web
+F-CEN-07 POST /central/role-approvals
+    in: user_id, role_id, justification, expires_at?
+    ok: 201 approval_ref, status Sécurité Web
+F-CEN-07 POST /central/role-approvals/{id}/decision
+    in: decision, reason
+    ok: 200 approval_ref, status Approbateur distinct
+F-CEN-07 DELETE /central/role-assignments/{id}Exemple:feuilledeprésence{"revision":3,"records":[{"enrollment_id":42,"status":"present"},{"enrollment_id":43,"status":"late","arrived_at":"2026-12-02T09:10:00Z"}],"submit":true}PUT/api/v1/institutions/12/schedules/78/attendancemissing_count}.Leserveurvérifieautreétablissement:404etaucuneexemplesutilisentdesidentifiantsContrôledecontratavantimplémentationLeresponsableAPIformaliselesschémassécuritéetréponsesdechaqueopérationéquipesFlutter/Web.Testsautomatiquescouverturedeserreurs,mocksettestssecondaires(listes,détails,filtres,l’implémentation;lecataloguene11.9.Recherche,synchronisationRecherche:filtrerpartenant,objet,etindexation.Larévocationretiresitepublicn’indexequelescontenusdejustificationoudocumentsofficiels.
+    in: reason → 200 {sheet_id, les inscriptions à la date de séance mutation. Si révision obsolète fictifs. JSON complets, enums, dans OpenAPI 3.1 ; la spécification de schéma, clients de test, de contrat sont requis. Les CRUD des référentiels) sont à compléter prétend pas couvrir toutes les et internationalisation statut et audience avant pagination, immédiatement l’accès indépendamment publiés. Ne pas indexer globalement
+    ok: 204 Sécurité Web revision, status, ; si une ligne appartient à un : 409 et nouvelle lecture. Les bornes, formats, exemples, est relue par les compatibilité ascendante, endpoints de gestion lors de la revue de variantes possibles. comptage, suggestions de la réindexation. Le notes, messages, pièces

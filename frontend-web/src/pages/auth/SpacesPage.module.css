@@ -1,0 +1,282 @@
+/* ACC-06 Web — 69:4589 : en-tête 650 × 108, contenu 570 px, cartes « Access / Contexte / Web » 182 × 224. */
+.page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cc-space-4);
+  min-height: 108px;
+  padding: 0 40px;
+  border-bottom: var(--cc-border-hairline) solid var(--cc-color-border-subtle);
+  background: var(--cc-color-surface-white);
+}
+.account {
+  margin: 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-13);
+  font-weight: 700;
+  line-height: 16px;
+  text-align: right;
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: min(570px, 100%);
+  margin: 0 auto;
+  padding: 15px 0 40px;
+}
+
+.marker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-11);
+  font-weight: 700;
+  line-height: 14px;
+}
+.markerBar {
+  width: 24px;
+  height: 4px;
+  border-radius: var(--cc-radius-r2);
+  background: var(--cc-color-brand-solar);
+}
+.title {
+  margin: 11px 0 0;
+  color: var(--cc-color-text-primary);
+  font-family: var(--cc-font-display);
+  font-size: var(--cc-font-size-30);
+  font-weight: 700;
+  line-height: 38px;
+}
+.intro {
+  margin: 4px 0 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-14);
+  line-height: 18px;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  margin-top: 22px;
+}
+
+/* Cartes de contexte. */
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px 12px;
+}
+.space {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 182px;
+  min-height: 224px;
+  padding: 6px 6px 12px;
+  border: var(--cc-border-hairline) solid var(--cc-color-border-subtle);
+  border-radius: 17px;
+  background: var(--cc-color-surface-white);
+  box-shadow: var(--cc-shadow-xs);
+  cursor: pointer;
+  transition:
+    border-color var(--cc-duration-base) var(--cc-easing-out),
+    background-color var(--cc-duration-base) var(--cc-easing-out),
+    box-shadow var(--cc-duration-base) var(--cc-easing-out);
+}
+.space:hover {
+  border-color: var(--cc-color-border-control);
+}
+.spaceSelected,
+.spaceSelected:hover {
+  border-color: var(--cc-color-brand-cobalt);
+  background: var(--cc-color-surface-blue-soft);
+  box-shadow:
+    inset 0 0 0 1px var(--cc-color-brand-cobalt),
+    var(--cc-shadow-xs-strong);
+}
+.radioInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.space:has(.radioInput:focus-visible) {
+  outline: 2px solid var(--cc-color-brand-cobalt);
+  outline-offset: 3px;
+}
+.spacePhoto {
+  position: relative;
+  display: block;
+}
+.spacePhoto img {
+  display: block;
+  width: 100%;
+  height: 112px;
+  border-radius: var(--cc-radius-md);
+  object-fit: cover;
+}
+.radio {
+  position: absolute;
+  top: 6px;
+  right: 4px;
+  display: grid;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  border: 1.5px solid var(--cc-color-border-control);
+  border-radius: 50%;
+  background: var(--cc-color-surface-white);
+}
+.spaceSelected .radio {
+  border-color: var(--cc-color-brand-cobalt);
+}
+.spaceSelected .radio::after {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--cc-color-brand-cobalt);
+}
+.spaceRole {
+  margin: 12px 6px 0;
+  color: var(--cc-color-text-primary);
+  font-size: var(--cc-font-size-14);
+  font-weight: 700;
+  line-height: 18px;
+}
+.spaceSelected .spaceRole {
+  color: var(--cc-color-interaction-cobalt-pressed);
+}
+.spaceOrganization {
+  margin: auto 6px 0;
+  padding-top: 7px;
+  color: var(--cc-color-text-tertiary);
+  font-size: var(--cc-font-size-12);
+  font-weight: 500;
+  line-height: 15px;
+}
+.spacePerimeter {
+  margin: 7px 6px 0;
+  color: var(--cc-color-text-secondary);
+  font-size: var(--cc-font-size-11);
+  line-height: 14px;
+}
+.continue {
+  margin-top: 28px;
+}
+
+/* Panneau d'état 540 px (contrôle, prêt, erreur, hors ligne, aucun espace). */
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  align-self: center;
+  width: min(540px, 100%);
+  min-height: 388px;
+  padding: 24px 24px 32px;
+  border: var(--cc-border-hairline) solid var(--cc-color-border-subtle);
+  border-radius: var(--cc-radius-r20);
+  background: var(--cc-color-surface-white);
+  text-align: center;
+}
+.halo {
+  display: grid;
+  width: 100px;
+  height: 100px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--cc-color-surface-blue-soft);
+  color: var(--cc-color-brand-cobalt);
+  font-family: var(--cc-font-display);
+  font-size: var(--cc-font-size-32);
+  font-weight: 700;
+  line-height: 40px;
+}
+.haloInfo {
+  font-size: var(--cc-font-size-32);
+}
+.illustration {
+  width: 304px;
+  max-width: 100%;
+  height: auto;
+}
+.panelMarker {
+  margin: 18px 0 0;
+  color: var(--cc-color-brand-cobalt);
+  font-size: var(--cc-font-size-11);
+  font-weight: 700;
+  line-height: 14px;
+}
+.markerWarning {
+  color: var(--cc-color-text-on-solar);
+}
+.panelText {
+  max-width: 492px;
+  margin: 18px 0 0;
+  color: var(--cc-color-text-primary);
+  font-size: var(--cc-font-size-15);
+  font-weight: 500;
+  line-height: 19px;
+}
+.track {
+  margin-top: 79px;
+}
+.track > span {
+  width: 110px;
+  background: var(--cc-color-border-subtle);
+}
+.panelButton {
+  margin-top: 36px;
+}
+.readyPhoto {
+  position: relative;
+  display: block;
+  width: min(380px, 100%);
+}
+.readyPhoto img:first-child {
+  display: block;
+  width: 100%;
+  height: 202px;
+  border-radius: var(--cc-radius-lg);
+  object-fit: cover;
+}
+.readySeal {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 50px;
+  height: 50px;
+}
+
+.body + button {
+  margin-top: 18px;
+}
+
+@media (max-width: 1023px) {
+  .content {
+    padding-inline: var(--cc-space-6);
+    width: min(618px, 100%);
+  }
+}
+@media (max-width: 479px) {
+  .header {
+    min-height: 80px;
+    padding: 0 var(--cc-space-4);
+  }
+  .content {
+    padding-inline: var(--cc-space-4);
+  }
+  .space {
+    width: calc(50% - 6px);
+  }
+}

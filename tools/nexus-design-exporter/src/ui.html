@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<style>
+  body { font: 12px/1.45 Inter, system-ui, sans-serif; margin: 0; padding: 14px 16px; color: var(--figma-color-text, #222); background: var(--figma-color-bg, #fff); }
+  h1 { font-size: 14px; margin: 0 0 2px; }
+  .muted { color: var(--figma-color-text-secondary, #666); }
+  fieldset { border: 1px solid var(--figma-color-border, #e5e5e5); border-radius: 6px; margin: 10px 0; padding: 8px 10px; }
+  legend { font-weight: 600; padding: 0 4px; }
+  label { display: flex; gap: 6px; align-items: center; margin: 3px 0; }
+  select { margin-left: auto; }
+  .row { display: flex; gap: 8px; margin-top: 10px; }
+  button { flex: 1; padding: 7px 10px; border-radius: 6px; border: 1px solid var(--figma-color-border, #ccc); background: var(--figma-color-bg-secondary, #f5f5f5); color: inherit; cursor: pointer; font: inherit; }
+  button.primary { background: var(--figma-color-bg-brand, #0d99ff); color: var(--figma-color-text-onbrand, #fff); border-color: transparent; font-weight: 600; }
+  button:disabled { opacity: .5; cursor: default; }
+  progress { width: 100%; height: 8px; }
+  #log { height: 96px; overflow: auto; font-family: ui-monospace, monospace; font-size: 11px; background: var(--figma-color-bg-secondary, #f7f7f7); border-radius: 6px; padding: 6px; white-space: pre-wrap; }
+  .warn { color: var(--figma-color-text-warning, #b26b00); }
+  textarea { width: 100%; box-sizing: border-box; margin-top: 4px; font: 11px/1.4 ui-monospace, monospace; border-radius: 4px; border: 1px solid var(--figma-color-border, #ccc); background: var(--figma-color-bg, #fff); color: inherit; padding: 4px; }
+</style>
+</head>
+<body>
+  <h1>NEXUS Design Exporter</h1>
+  <div class="muted" id="file">Lecture seule — aucune modification du fichier.</div>
+
+  <fieldset>
+    <legend>Pages</legend>
+    <div id="pages" class="muted">Chargement…</div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Contenu</legend>
+    <label><input type="checkbox" id="rest" checked> Arbre complet JSON_REST_V1 (positions, dimensions, styles, prototypes)</label>
+    <label><input type="checkbox" id="screens" checked> Rendus PNG des écrans et états
+      <select id="scale"><option value="1">1×</option><option value="2" selected>2×</option><option value="3">3×</option></select></label>
+    <label><input type="checkbox" id="variants" checked> Rendus PNG des variantes de composants</label>
+    <label><input type="checkbox" id="svg" checked> Icônes et illustrations (SVG)</label>
+    <label><input type="checkbox" id="images" checked> Images sources (photos, bitmaps)</label>
+    <div class="muted">Toujours inclus : variables, styles, composants, instances, réactions, graphe de navigation, superpositions, défilements, animations.</div>
+  </fieldset>
+
+  <div class="row">
+    <button id="start" class="primary" disabled>Exporter en ZIP</button>
+    <button id="cancel" disabled>Annuler</button>
+  </div>
+
+  <fieldset>
+    <legend>Calques en SVG (illustrations composées)</legend>
+    <div class="muted">Un nom ou début de nom de calque par ligne ; pages cochées ci-dessus.</div>
+    <textarea id="svgLayers" rows="3">CJ / Aperçu réel
+Digital Experience / Présentation produit</textarea>
+    <div class="row"><button id="startSvg" disabled>Exporter ces calques en SVG</button></div>
+  </fieldset>
+
+  <p id="status" class="muted">Prêt.</p>
+  <progress id="bar" value="0" max="1"></progress>
+  <div id="log"></div>
+  <div class="row"><button id="close">Fermer</button></div>
+<!--UI_SCRIPT-->
+</body>
+</html>

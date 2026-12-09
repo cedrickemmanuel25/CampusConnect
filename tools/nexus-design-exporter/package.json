@@ -1,0 +1,20 @@
+{
+  "name": "nexus-design-exporter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Plugin Figma local (lecture seule) : exporte maquettes, prototypes, composants, variables et ressources de CAMPUS CONNECT — NEXUS 2027 en archive ZIP.",
+  "license": "UNLICENSED",
+  "scripts": {
+    "build": "node build.mjs",
+    "watch": "node build.mjs --watch",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "devDependencies": {
+    "@figma/plugin-typings": "^1.143.0",
+    "esbuild": "^0.28.2",
+    "typescript": "~5.9"
+  },
+  "dependencies": {
+    "fflate": "^0.8.4"
+  }
+}
